@@ -6,6 +6,7 @@ import { snapshot, normalizeSavedSnapshot } from "./snapshot";
 import { bundleProblems } from "./preflight";
 import { contentContainer } from "./slots";
 import { inspectPartialRecipe, partialRecipeProblems } from "./recovery";
+import { managedPageKey } from "./presentation";
 import policies from "../recipes/composition-policies.json";
 type Node = any;
 
@@ -228,8 +229,9 @@ export async function installCompositions(
       "Library masters - Components",
       "Library masters - Rich text",
     ]) {
-      if (engine.index.pages[key]) {
-        const page = await engine.api.getNodeByIdAsync(engine.index.pages[key]);
+      const pageId = engine.index.pages[managedPageKey(engine.index, key)];
+      if (pageId) {
+        const page = await engine.api.getNodeByIdAsync(pageId);
         if (!page || page.type !== "PAGE")
           throw Error(
             "Restore the managed source page before installation: " + key,
@@ -265,8 +267,9 @@ export async function installCompositions(
         (recipe.package.replace("@frontify/fondue/", "") === "rte"
           ? "Rich text"
           : "Components");
-      const page = engine.index.pages[key]
-        ? await engine.api.getNodeByIdAsync(engine.index.pages[key])
+      const pageId = engine.index.pages[managedPageKey(engine.index, key)];
+      const page = pageId
+        ? await engine.api.getNodeByIdAsync(pageId)
         : await engine.page(key);
       if (!page || page.type !== "PAGE") throw Error("Source page is missing.");
       if ("loadAsync" in page) await page.loadAsync();

@@ -19,14 +19,14 @@ test("page group labels distinguish browsing from sources and repeat without rep
       key === "Thumbnail" ? "Thumbnail" : "Fondue / " + key;
   const ids = { ...f.index.pages };
   const first = await syncManagedPageNames(f.api, f.index);
-  assert.equal(first.mutatedNodeIds.length, 6);
-  assert.equal(f.nodes.get(ids.Components).name, "Library / Components");
-  assert.equal(f.nodes.get(ids.Examples).name, "Library / Examples");
+  assert.equal(first.mutatedNodeIds.length, 7);
+  assert.equal(f.nodes.get(ids.Components).name, "🧩 Library / Components");
+  assert.equal(f.nodes.get(ids.Examples).name, "🖼️ Library / Examples");
   assert.equal(
     f.nodes.get(ids["Library masters - Icons"]).name,
-    "Source components / Icons",
+    "🔤 Source components / Icons",
   );
-  assert.equal(f.nodes.get(ids.Thumbnail).name, "Thumbnail");
+  assert.equal(f.nodes.get(ids.Thumbnail).name, "🔎 Thumbnail");
   assert.deepEqual(f.index.pages, ids);
   assert.deepEqual(
     (await syncManagedPageNames(f.api, f.index)).mutatedNodeIds,
@@ -302,4 +302,61 @@ test("native HUG resize behavior still wraps thirty Link profiles into a compact
     "native previews occupy multiple rows",
   );
   assert.equal(Object.keys(f.index.presentationInstances!).length, 30);
+});
+
+test("documentation panels retain content width and local copy while wrapping long text with padded section bounds", async () => {
+  const f = setup(1);
+  const first = await syncCuratedGalleries(f.api, f.bundle, f.index, f.save);
+  const guide = f.nodes.get(first.sections[0].guideId);
+  const text = guide.children[0];
+  const ids = guide.children.map((child: any) => child.id);
+  const originalHeight = f.section.height;
+  const copy =
+    "A longer designer-owned explanation that must remain fully readable. ".repeat(
+      120,
+    );
+  text.characters = copy;
+  text.fontName = { family: "Designer local font", style: "Regular" };
+  const localFont = text.fontName;
+  const loadedFonts: string[] = [];
+  const load = f.api.loadFontAsync.bind(f.api);
+  f.api.loadFontAsync = async (font) => {
+    loadedFonts.push(font.family + "/" + font.style);
+    await load(font);
+  };
+  const again = await syncCuratedGalleries(f.api, f.bundle, f.index, f.save);
+  assert.equal(again.sections[0].guideId, guide.id);
+  assert.deepEqual(
+    guide.children.map((child: any) => child.id),
+    ids,
+  );
+  assert.equal(text.characters, copy);
+  assert.deepEqual(text.fontName, localFont);
+  assert.ok(loadedFonts.includes("Designer local font/Regular"));
+  assert.equal(guide.width, 408);
+  assert.equal(text.width, 360);
+  assert.equal(guide.counterAxisSizingMode, "FIXED");
+  assert.equal(guide.primaryAxisSizingMode, "AUTO");
+  assert.equal(guide.clipsContent, false);
+  assert.equal(guide.fills[0].boundVariables.color.id, "v:color-surface-dim");
+  assert.deepEqual(guide.strokes, []);
+  assert.equal(guide.boundVariables.cornerRadius.id, "v:border-radius-x-large");
+  for (const field of [
+    "paddingTop",
+    "paddingRight",
+    "paddingBottom",
+    "paddingLeft",
+  ])
+    assert.equal(guide.boundVariables[field].id, "v:spacing-large");
+  assert.equal(guide.boundVariables.itemSpacing.id, "v:spacing-medium");
+  for (const child of guide.children) {
+    assert.equal(child.textAutoResize, "HEIGHT");
+    assert.equal(child.layoutSizingHorizontal, "FILL");
+    assert.ok(child.y + child.height <= guide.height - 24);
+  }
+  assert.ok(f.section.height > originalHeight);
+  const document = f.nodes.get(
+    f.index.presentationNodes!["gallery/components/Link/document"],
+  );
+  assert.ok(document.y + document.height < f.section.height);
 });

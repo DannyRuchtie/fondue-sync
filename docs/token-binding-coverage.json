@@ -45,17 +45,17 @@
     "constantOrigin": "Reviewed source-controlled native recipe definitions, not additional exported upstream CSS variables."
   },
   "counts": {
-    "layers": 16757,
+    "layers": 17591,
     "existingBindings": 2312,
-    "addedReleasedBindings": 9257,
-    "addedConstantBindings": 35450,
-    "framePaddingBindings": 28600,
-    "gapBindings": 7135,
-    "radiusBindings": 7969,
-    "borderWidthBindings": 1003,
+    "addedReleasedBindings": 9738,
+    "addedConstantBindings": 37008,
+    "framePaddingBindings": 29904,
+    "gapBindings": 7461,
+    "radiusBindings": 8358,
+    "borderWidthBindings": 1023,
     "derivedVariables": 37,
     "exceptions": 0,
-    "notApplicable": 430
+    "notApplicable": 499
   },
   "derivedVariables": [
     {
@@ -95,7 +95,7 @@
             "role": "border-width"
           }
         ],
-        "occurrences": 23
+        "occurrences": 32
       }
     },
     {
@@ -644,7 +644,7 @@
             "role": "radius"
           }
         ],
-        "occurrences": 7102
+        "occurrences": 7428
       }
     },
     {
@@ -950,7 +950,7 @@
             "role": "radius"
           }
         ],
-        "occurrences": 123
+        "occurrences": 129
       }
     },
     {
@@ -1723,7 +1723,7 @@
             "role": "spacing"
           }
         ],
-        "occurrences": 26709
+        "occurrences": 27888
       }
     },
     {
@@ -1835,9 +1835,14 @@
             "path": "patterns/ProductionPageHeader/page=colors;viewport=observed-desktop/page-header/tabs",
             "value": 128,
             "role": "spacing"
+          },
+          {
+            "path": "patterns/ProductionPageHeader/page=fonts;viewport=designed-tablet/page-header/tabs",
+            "value": 128,
+            "role": "spacing"
           }
         ],
-        "occurrences": 2
+        "occurrences": 4
       }
     },
     {
@@ -1883,7 +1888,7 @@
             "role": "spacing"
           }
         ],
-        "occurrences": 4
+        "occurrences": 6
       }
     },
     {
@@ -1988,7 +1993,7 @@
             "role": "spacing"
           }
         ],
-        "occurrences": 492
+        "occurrences": 512
       }
     },
     {
@@ -2040,7 +2045,7 @@
             "role": "spacing"
           }
         ],
-        "occurrences": 45
+        "occurrences": 53
       }
     },
     {
@@ -2068,9 +2073,14 @@
             "path": "patterns/ProductionPageHeader/page=colors;viewport=observed-mobile/page-header/tabs",
             "value": 254,
             "role": "spacing"
+          },
+          {
+            "path": "patterns/ProductionPageHeader/page=fonts;viewport=designed-mobile/page-header/tabs",
+            "value": 254,
+            "role": "spacing"
           }
         ],
-        "occurrences": 1
+        "occurrences": 2
       }
     },
     {
@@ -2318,7 +2328,7 @@
             "role": "spacing"
           }
         ],
-        "occurrences": 295
+        "occurrences": 300
       }
     },
     {
@@ -4353,6 +4363,132 @@
       "classification": "not-applicable"
     },
     {
+      "path": "patterns/ProductionNavigationRail/page=guidelines;height=768/rail/navigation-search",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "patterns/ProductionNavigationRail/page=guidelines;height=768/rail/brand-navigation/nav-essentials",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "patterns/ProductionNavigationRail/page=guidelines;height=768/rail/brand-navigation/nav-guidelines",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "patterns/ProductionNavigationRail/page=guidelines;height=768/rail/brand-navigation/nav-libraries",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "patterns/ProductionNavigationRail/page=guidelines;height=768/rail/brand-navigation/nav-projects",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "patterns/ProductionNavigationRail/page=guidelines;height=768/rail/brand-navigation/nav-newsletters",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "patterns/ProductionNavigationRail/page=essentials;height=768/rail/navigation-search",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "patterns/ProductionNavigationRail/page=essentials;height=768/rail/brand-navigation/nav-essentials",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "patterns/ProductionNavigationRail/page=essentials;height=768/rail/brand-navigation/nav-guidelines",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "patterns/ProductionNavigationRail/page=essentials;height=768/rail/brand-navigation/nav-libraries",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "patterns/ProductionNavigationRail/page=essentials;height=768/rail/brand-navigation/nav-projects",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "patterns/ProductionNavigationRail/page=essentials;height=768/rail/brand-navigation/nav-newsletters",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "patterns/ProductionNavigationRail/page=libraries;height=768/rail/navigation-search",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "patterns/ProductionNavigationRail/page=libraries;height=768/rail/brand-navigation/nav-essentials",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "patterns/ProductionNavigationRail/page=libraries;height=768/rail/brand-navigation/nav-guidelines",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "patterns/ProductionNavigationRail/page=libraries;height=768/rail/brand-navigation/nav-libraries",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "patterns/ProductionNavigationRail/page=libraries;height=768/rail/brand-navigation/nav-projects",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "patterns/ProductionNavigationRail/page=libraries;height=768/rail/brand-navigation/nav-newsletters",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
       "path": "patterns/ProductionNavigationRail/page=agentic;height=997/rail/agentic-navigation/overview",
       "field": "radius",
       "value": 4,
@@ -4633,6 +4769,76 @@
       "classification": "not-applicable"
     },
     {
+      "path": "patterns/ProductionPageHeader/page=guidelines;viewport=designed-tablet/page-header/title-action/new-action-group",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "patterns/ProductionPageHeader/page=brands;viewport=designed-tablet/page-header/title-action/new-action-group",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "patterns/ProductionPageHeader/page=fonts;viewport=designed-tablet/page-header/title-action/add",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "patterns/ProductionPageHeader/page=fonts;viewport=designed-tablet/page-header/tabs/tab-colors",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "patterns/ProductionPageHeader/page=fonts;viewport=designed-tablet/page-header/tabs/tab-fonts",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "patterns/ProductionPageHeader/page=libraries;viewport=designed-tablet/page-header/title-action/title-tabs/library-tabs/selected-tab",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "patterns/ProductionPageHeader/page=libraries;viewport=designed-tablet/page-header/title-action/new-action-group",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "patterns/ProductionPageHeader/page=colors;viewport=designed-tablet/page-header/title-action/add",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "patterns/ProductionPageHeader/page=colors;viewport=designed-tablet/page-header/tabs/tab-colors",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "patterns/ProductionPageHeader/page=colors;viewport=designed-tablet/page-header/tabs/tab-fonts",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
       "path": "patterns/ProductionPageHeader/page=colors;viewport=observed-mobile/page-header/title-action/add",
       "field": "radius",
       "value": 4,
@@ -4648,6 +4854,27 @@
     },
     {
       "path": "patterns/ProductionPageHeader/page=colors;viewport=observed-mobile/page-header/tabs/tab-fonts",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "patterns/ProductionPageHeader/page=fonts;viewport=designed-mobile/page-header/title-action/add",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "patterns/ProductionPageHeader/page=fonts;viewport=designed-mobile/page-header/tabs/tab-colors",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "patterns/ProductionPageHeader/page=fonts;viewport=designed-mobile/page-header/tabs/tab-fonts",
       "field": "radius",
       "value": 4,
       "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
@@ -4794,6 +5021,34 @@
       "classification": "not-applicable"
     },
     {
+      "path": "patterns/ProductionSearchToolbar/page=guidelines;viewport=designed-tablet/search-toolbar/sort-view/view-controls/grid-selected",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "patterns/ProductionSearchToolbar/page=guidelines;viewport=designed-tablet/search-toolbar/sort-view/view-controls/list",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "patterns/ProductionSearchToolbar/page=libraries;viewport=designed-tablet/search-toolbar/sort-view/view-controls/grid-selected",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "patterns/ProductionSearchToolbar/page=libraries;viewport=designed-tablet/search-toolbar/sort-view/view-controls/list",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
       "path": "patterns/ProductionSearchToolbar/page=guidelines;viewport=observed-mobile/search-toolbar/sort-view/view-controls/grid-selected",
       "field": "radius",
       "value": 4,
@@ -4850,6 +5105,20 @@
       "classification": "not-applicable"
     },
     {
+      "path": "patterns/ProductionBrandCard/brand=brand-spruce;viewport=tablet/brand-card/banner",
+      "field": "radius",
+      "value": 8,
+      "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "patterns/ProductionBrandCard/brand=brand-spruce;viewport=tablet/brand-card/footer/brand-thumbnail",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
       "path": "patterns/ProductionBrandCard/brand=brand-spruce;viewport=mobile/brand-card/banner",
       "field": "radius",
       "value": 8,
@@ -4886,6 +5155,20 @@
     },
     {
       "path": "patterns/ProductionBrandCard/brand=brand-orbit;viewport=desktop/brand-card/footer/brand-thumbnail",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "patterns/ProductionBrandCard/brand=brand-orbit;viewport=tablet/brand-card/banner",
+      "field": "radius",
+      "value": 8,
+      "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "patterns/ProductionBrandCard/brand=brand-orbit;viewport=tablet/brand-card/footer/brand-thumbnail",
       "field": "radius",
       "value": 4,
       "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
@@ -4948,6 +5231,13 @@
       "classification": "not-applicable"
     },
     {
+      "path": "patterns/ProductionGuidelineCard/viewport=tablet/guideline-card/banner",
+      "field": "radius",
+      "value": 8,
+      "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
       "path": "patterns/ProductionGuidelineCard/viewport=mobile/guideline-card/banner",
       "field": "radius",
       "value": 8,
@@ -4977,6 +5267,20 @@
     },
     {
       "path": "patterns/ProductionLibraryCard/viewport=desktop/library-card/footer/library-thumbnail",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "patterns/ProductionLibraryCard/viewport=tablet/library-card/banner",
+      "field": "radius",
+      "value": 8,
+      "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "patterns/ProductionLibraryCard/viewport=tablet/library-card/footer/library-thumbnail",
       "field": "radius",
       "value": 4,
       "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
@@ -5026,6 +5330,41 @@
     },
     {
       "path": "patterns/ProductionNotificationsDrawer/viewport=desktop/notification-drawer/notification-list/notification-notification-2/copy/target-actions/open",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "patterns/ProductionNotificationsDrawer/viewport=tablet/notification-drawer/notification-header/tabs/unread/count",
+      "field": "radius",
+      "value": 9999,
+      "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "patterns/ProductionNotificationsDrawer/viewport=tablet/notification-drawer/notification-list/notification-notification-1/copy/target-actions/view",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "patterns/ProductionNotificationsDrawer/viewport=tablet/notification-drawer/notification-list/notification-notification-1/copy/target-actions/open",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "patterns/ProductionNotificationsDrawer/viewport=tablet/notification-drawer/notification-list/notification-notification-2/copy/target-actions/view",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "patterns/ProductionNotificationsDrawer/viewport=tablet/notification-drawer/notification-list/notification-notification-2/copy/target-actions/open",
       "field": "radius",
       "value": 4,
       "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
@@ -5165,6 +5504,104 @@
       "classification": "not-applicable"
     },
     {
+      "path": "patterns/ProductionUserMenu/viewport=tablet/user-menu/profile/profile-actions/edit-action",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "patterns/ProductionUserMenu/viewport=tablet/user-menu/profile/profile-actions/logout-action",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "patterns/ProductionUserMenu/viewport=tablet/user-menu/group-rows-0/row-0/menu-item-0-0/tile",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "patterns/ProductionUserMenu/viewport=tablet/user-menu/group-rows-0/row-0/menu-item-0-1/tile",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "patterns/ProductionUserMenu/viewport=tablet/user-menu/group-rows-0/row-1/menu-item-1-0/tile",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "patterns/ProductionUserMenu/viewport=tablet/user-menu/group-rows-1/row-0/menu-item-0-0/tile",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "patterns/ProductionUserMenu/viewport=tablet/user-menu/group-rows-1/row-0/menu-item-0-1/tile",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "patterns/ProductionUserMenu/viewport=tablet/user-menu/group-rows-1/row-1/menu-item-1-0/tile",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "patterns/ProductionUserMenu/viewport=tablet/user-menu/group-rows-1/row-1/menu-item-1-1/tile",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "patterns/ProductionUserMenu/viewport=tablet/user-menu/group-rows-1/row-2/menu-item-2-0/tile",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "patterns/ProductionUserMenu/viewport=tablet/user-menu/group-rows-1/row-2/menu-item-2-1/tile",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "patterns/ProductionUserMenu/viewport=tablet/user-menu/group-rows-2/row-0/menu-item-0-0/tile",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "patterns/ProductionUserMenu/viewport=tablet/user-menu/group-rows-2/row-0/menu-item-0-1/tile",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "patterns/ProductionUserMenu/viewport=tablet/user-menu/group-rows-2/row-1/menu-item-1-0/tile",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
       "path": "patterns/ProductionUserMenu/viewport=mobile/user-menu/profile/profile-actions/edit-action",
       "field": "radius",
       "value": 4,
@@ -5270,6 +5707,13 @@
       "classification": "not-applicable"
     },
     {
+      "path": "patterns/ProductionAccountSettingsDrawer/viewport=tablet/account-settings/settings-content/guideline-features/admin",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
       "path": "patterns/ProductionAccountSettingsDrawer/viewport=mobile/account-settings/settings-content/guideline-features/admin",
       "field": "radius",
       "value": 4,
@@ -5292,6 +5736,27 @@
     },
     {
       "path": "patterns/ProductionHelpDialog/viewport=desktop/help-dialog/help-rows/help-row-2/icon-tile",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "patterns/ProductionHelpDialog/viewport=tablet/help-dialog/help-rows/help-row-0/icon-tile",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "patterns/ProductionHelpDialog/viewport=tablet/help-dialog/help-rows/help-row-1/icon-tile",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "patterns/ProductionHelpDialog/viewport=tablet/help-dialog/help-rows/help-row-2/icon-tile",
       "field": "radius",
       "value": 4,
       "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
@@ -5326,6 +5791,13 @@
       "classification": "not-applicable"
     },
     {
+      "path": "patterns/ProductionGuidelinesEmpty/viewport=tablet/empty-panel/create",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
       "path": "patterns/ProductionGuidelinesEmpty/viewport=mobile/empty-panel/create",
       "field": "radius",
       "value": 4,
@@ -5340,7 +5812,28 @@
       "classification": "not-applicable"
     },
     {
+      "path": "patterns/ProductionFontsEmpty/viewport=tablet/empty-panel/create",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "patterns/ProductionFontsEmpty/viewport=mobile/empty-panel/create",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
       "path": "patterns/ProductionObservedLibraryCard/viewport=desktop/library-card/cover",
+      "field": "radius",
+      "value": 8,
+      "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "patterns/ProductionObservedLibraryCard/viewport=tablet/library-card/cover",
       "field": "radius",
       "value": 8,
       "reason": "Not an independent native corner property on componentInstance; its arc/vector/source component already defines the geometry.",

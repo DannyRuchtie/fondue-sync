@@ -2,12 +2,12 @@
   "release": "13.11.1",
   "policy": "Exact effective font family, size, weight, line height, letter spacing and case. CSS font stacks remain unchanged; native family aliases resolve only through confirmed font availability.",
   "counts": {
-    "textLayers": 3367,
-    "releasedStyleMatches": 3255,
+    "textLayers": 3378,
+    "releasedStyleMatches": 3260,
     "existingExactStyles": 2519,
     "derivedStyles": 13,
     "derivedVariables": 7,
-    "layerBindings": 16827
+    "layerBindings": 16882
   },
   "derivedStyles": [
     {

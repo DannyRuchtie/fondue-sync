@@ -274,21 +274,27 @@ export async function syncColorsPage(
     "color-primary-default",
     contentWidth,
   );
+  const headerGuide = await ctx.documentationPanel(
+    "colors/header/documentation",
+    header,
+    contentWidth - 2 * ctx.number("spacing-large"),
+  );
+  header.insertChild(1, headerGuide);
   await ctx.text(
     "colors/header/guide",
-    header,
+    headerGuide,
     "Choose a semantic role for components. Use raw hue ramps when authoring or extending tokens.",
     "text-body-medium-default",
     "color-primary-default",
-    contentWidth,
+    contentWidth - 2 * ctx.number("spacing-large"),
   );
   await ctx.text(
     "colors/header/modes",
-    header,
+    headerGuide,
     "Light and Dark previews use the exact shared variables and source modes.",
     "text-body-small-default",
     "color-secondary-default",
-    contentWidth,
+    contentWidth - 2 * ctx.number("spacing-large"),
   );
   const groupIds: string[] = [];
   async function groupHeader(key: string, name: string, usage: string) {
@@ -302,13 +308,19 @@ export async function syncColorsPage(
       "color-primary-default",
       contentWidth,
     );
+    const guide = await ctx.documentationPanel(
+      key + "/usage/panel",
+      root,
+      contentWidth - 2 * ctx.number("spacing-large"),
+    );
+    root.insertChild(1, guide);
     await ctx.text(
       key + "/usage",
-      root,
+      guide,
       usage,
       "text-body-medium-default",
       "color-secondary-default",
-      contentWidth,
+      contentWidth - 2 * ctx.number("spacing-large"),
     );
     return root;
   }

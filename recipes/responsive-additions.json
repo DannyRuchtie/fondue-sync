@@ -1,0 +1,252 @@
+{
+  "schemaVersion": 1,
+  "originalExamples": [
+    {
+      "id": "examples/production-brands-populated-wide",
+      "rootSha256": "3eeefe4c158537c1c71f8cb07cc3bb8d3fdbce0fe5edc8631eca0298d5ce3b88"
+    },
+    {
+      "id": "examples/production-brands-populated-desktop",
+      "rootSha256": "cacd04bdd0b353ade81aea49c2173bbd731dc375e749c479821d0e8abc8901be"
+    },
+    {
+      "id": "examples/production-brands-populated-mobile",
+      "rootSha256": "866fc8bf65be3de6d66cecaee7ecbc131cd77ca08df7353faad1d141d604bfe3"
+    },
+    {
+      "id": "examples/production-guidelines-populated-wide",
+      "rootSha256": "183e0ddc88ec12590e21a024d077795f285571ae8167848e245afaab203c9cd6"
+    },
+    {
+      "id": "examples/production-guidelines-populated-desktop",
+      "rootSha256": "9a1bf83b7be71e4e8b487057fc8f7a580e1b8b6a061fb64bbaa47e631ce62097"
+    },
+    {
+      "id": "examples/production-guidelines-populated-mobile",
+      "rootSha256": "1fa6bf390415dcd051246452f9706d50d3d230c22498b7ac9463dc1f6d5aaaee"
+    },
+    {
+      "id": "examples/production-libraries-populated-wide",
+      "rootSha256": "adee5ac00bc5d6f99cc013e3ffd1facf14184ca75b33b74a40a860ad13b1dd9d"
+    },
+    {
+      "id": "examples/production-libraries-populated-desktop",
+      "rootSha256": "d9bbc04f39676093cc3e6fb977ace5580260b0c3175e8036b37e9355b01d35c1"
+    },
+    {
+      "id": "examples/production-libraries-populated-mobile",
+      "rootSha256": "ea6dd2b113395a3ab256a4d4a8342d93d12e57b2307d50b03677fe396e1435ba"
+    },
+    {
+      "id": "examples/production-libraries-empty-wide",
+      "rootSha256": "7ca12c4aa0ee49298f92b2df030b22b388347be79b5de90ae2b0a433ec411215"
+    },
+    {
+      "id": "examples/production-libraries-empty-tablet",
+      "rootSha256": "df9e3c72c5374a29d06ae8eea3ac57c112d142bb8816b0a8bc45e9be679dd952"
+    },
+    {
+      "id": "examples/production-libraries-empty-mobile",
+      "rootSha256": "3b48e187bb19f013ba5f9c7e905f36481f80f462342510af9a7ea386f993fa94"
+    },
+    {
+      "id": "examples/production-notifications-desktop",
+      "rootSha256": "93065c0a1722b53e9438eab296ae7033a8eb8834ebcc4356273ba7e7c2b705ed"
+    },
+    {
+      "id": "examples/production-account-settings-desktop",
+      "rootSha256": "7865e01eecc28bf2c2596216b4106af317543ad7511285f5ad1d7fe8f3abadb9"
+    },
+    {
+      "id": "examples/production-user-menu-desktop",
+      "rootSha256": "eb1ba47842765b8dea36c28260a2120ec67ee2daa612ea2b92ec515718433867"
+    },
+    {
+      "id": "examples/production-help-desktop",
+      "rootSha256": "8ca90e508ca7b9fb5a136d2f53c71235d9877b6374e5283f1190fe38330bc8f9"
+    },
+    {
+      "id": "examples/production-search-blank-desktop",
+      "rootSha256": "1fc242957a305f5c66e470c6616021f0e0ffbc332e9326982650d353399dfeac"
+    },
+    {
+      "id": "examples/production-brand-library-loaded-desktop",
+      "rootSha256": "6de265f526ac29f5cdc685b87a6dfa3123d5a51162ba6e4107527dbb84223773"
+    },
+    {
+      "id": "examples/production-essentials-colors-collapsed-desktop",
+      "rootSha256": "62b88f74195bea5e91e464c17c27b4d46cbf8704d97e84d8824b3bc6a7bdb493"
+    },
+    {
+      "id": "examples/production-essentials-colors-expanded-desktop",
+      "rootSha256": "b379d2b54815049f194c8fc1eeaaa1ceb2ccd5fd26dbb4a1d23bdafd4efafe37"
+    },
+    {
+      "id": "examples/production-notifications-mobile",
+      "rootSha256": "8a670523d9b337ae138a4ce2e63623dab547f45e814177665252d9a5e1aeb269"
+    },
+    {
+      "id": "examples/production-account-settings-mobile",
+      "rootSha256": "351a7565800f7285fecf7f5b1a457bc3978fb5ba3e920d9c48e8e8753b20de8a"
+    },
+    {
+      "id": "examples/production-user-menu-mobile",
+      "rootSha256": "8a53088428a248bfc6991c51682d5d14f564077790492002a37f8fcf1f9544fe"
+    },
+    {
+      "id": "examples/production-help-mobile",
+      "rootSha256": "21676a3591c24b2fb3532c79b42c563cfe0438eb0c027150187a6024b7d16f64"
+    },
+    {
+      "id": "examples/production-search-blank-mobile",
+      "rootSha256": "510e7698ae79124f7c5ac48c6396f9bcc09bc10c3d7567a0b90ce12ae10195e4"
+    },
+    {
+      "id": "examples/production-brand-library-loaded-mobile",
+      "rootSha256": "e0ff608a6e27539fa26c284172802bb11df1c59a6c2dadcefc7a708dce9d4f3d"
+    },
+    {
+      "id": "examples/production-essentials-colors-collapsed-mobile",
+      "rootSha256": "aafb31b243f994fbcb6b2d4899d20fa88b7571e32a158806fc33cce168a7af36"
+    },
+    {
+      "id": "examples/production-essentials-colors-expanded-mobile",
+      "rootSha256": "63e03737d27ac6aa9d1e00465f59cb1f2d67a055f470b5614d6f96507619b77a"
+    },
+    {
+      "id": "examples/production-search-results-desktop",
+      "rootSha256": "0609bf2756bb4cbe1f5609a09c85e09757aa95a209c43bf747fd495e483d0208"
+    },
+    {
+      "id": "examples/production-brand-guidelines-empty-desktop",
+      "rootSha256": "2c234065de07c60591dbbde2d100ac942511b7aba6f745e3a83617f4bf582577"
+    },
+    {
+      "id": "examples/production-essentials-fonts-empty-desktop",
+      "rootSha256": "9da75ec4dbbdb6bc312bc31b771fa5d8d252d88639d73059cd02499aa5b077be"
+    },
+    {
+      "id": "examples/production-agentic-hub-desktop",
+      "rootSha256": "658551d83ad5bf84a79814729364baca649d1021c51a86e3e2a9e47c58b8d7c9"
+    },
+    {
+      "id": "examples/production-agentic-hub-tablet",
+      "rootSha256": "8d896c4304896373c6415ede744b81132227cc3733e8a5b6c80f55fa23dde86c"
+    },
+    {
+      "id": "examples/production-agentic-hub-mobile",
+      "rootSha256": "bb846827c30ceb18796026100394969f3a0ca9000304a0eb26627531cd5a4ccb"
+    }
+  ],
+  "examples": [
+    "examples/production-brands-populated-tablet",
+    "examples/production-guidelines-populated-tablet",
+    "examples/production-libraries-populated-tablet",
+    "examples/production-libraries-empty-desktop",
+    "examples/production-notifications-tablet",
+    "examples/production-account-settings-tablet",
+    "examples/production-user-menu-tablet",
+    "examples/production-help-tablet",
+    "examples/production-search-blank-tablet",
+    "examples/production-brand-library-loaded-tablet",
+    "examples/production-essentials-colors-collapsed-tablet",
+    "examples/production-essentials-colors-expanded-tablet",
+    "examples/production-search-results-tablet",
+    "examples/production-brand-guidelines-empty-tablet",
+    "examples/production-essentials-fonts-empty-tablet",
+    "examples/production-search-results-mobile",
+    "examples/production-brand-guidelines-empty-mobile",
+    "examples/production-essentials-fonts-empty-mobile"
+  ],
+  "patterns": [
+    {
+      "id": "patterns/ProductionNavigationRail",
+      "variants": [
+        "page=guidelines;height=768",
+        "page=brands;height=768",
+        "page=essentials;height=768",
+        "page=libraries;height=768"
+      ]
+    },
+    {
+      "id": "patterns/ProductionPageHeader",
+      "variants": [
+        "page=guidelines;viewport=designed-tablet",
+        "page=brands;viewport=designed-tablet",
+        "page=fonts;viewport=designed-tablet",
+        "page=libraries;viewport=designed-tablet",
+        "page=colors;viewport=designed-tablet",
+        "page=fonts;viewport=designed-mobile"
+      ]
+    },
+    {
+      "id": "patterns/ProductionSearchToolbar",
+      "variants": [
+        "page=guidelines;viewport=designed-tablet",
+        "page=brands;viewport=designed-tablet",
+        "page=fonts;viewport=designed-tablet",
+        "page=libraries;viewport=designed-tablet",
+        "page=colors;viewport=designed-tablet",
+        "page=fonts;viewport=designed-mobile"
+      ]
+    },
+    {
+      "id": "patterns/ProductionBrandCard",
+      "variants": [
+        "brand=brand-spruce;viewport=tablet",
+        "brand=brand-orbit;viewport=tablet"
+      ]
+    },
+    {
+      "id": "patterns/ProductionGuidelineCard",
+      "variants": ["viewport=tablet"]
+    },
+    {
+      "id": "patterns/ProductionLibraryCard",
+      "variants": ["viewport=tablet"]
+    },
+    {
+      "id": "patterns/ProductionNotificationsDrawer",
+      "variants": ["viewport=tablet"]
+    },
+    {
+      "id": "patterns/ProductionUserMenu",
+      "variants": ["viewport=tablet"]
+    },
+    {
+      "id": "patterns/ProductionAccountSettingsDrawer",
+      "variants": ["viewport=tablet"]
+    },
+    {
+      "id": "patterns/ProductionHelpDialog",
+      "variants": ["viewport=tablet"]
+    },
+    {
+      "id": "patterns/ProductionGlobalSearch",
+      "variants": [
+        "viewport=tablet;state=blank",
+        "viewport=tablet;state=results",
+        "viewport=mobile;state=results"
+      ]
+    },
+    {
+      "id": "patterns/ProductionGuidelinesEmpty",
+      "variants": ["viewport=tablet"]
+    },
+    {
+      "id": "patterns/ProductionFontsEmpty",
+      "variants": ["viewport=tablet", "viewport=mobile"]
+    },
+    {
+      "id": "patterns/ProductionObservedLibraryCard",
+      "variants": ["viewport=tablet"]
+    },
+    {
+      "id": "patterns/ProductionEssentialsPaletteList",
+      "variants": [
+        "viewport=tablet;state=collapsed",
+        "viewport=tablet;state=expanded"
+      ]
+    }
+  ]
+}

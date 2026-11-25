@@ -9,6 +9,7 @@
     "typecheck": "tsc --noEmit",
     "test": "tsx --test tests/*.test.ts",
     "verify": "npm run bundle && npm run typecheck && npm test && npm run build",
+    "responsive:export": "node scripts/export-responsive-examples.mjs",
     "source": "node scripts/prepare-source.mjs",
     "push:service": "node scripts/push-service.mjs",
     "format": "prettier --write src scripts tests recipes fixtures .github package.json tsconfig.json",

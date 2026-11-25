@@ -44,7 +44,7 @@ const walkPatterns = (node: any, fn: (n: any) => void) => {
   for (const child of root.children ?? []) walkPatterns(child, fn);
 };
 test("production examples cover three observed pages at desktop and mobile widths with explicit empty-state profiles", () => {
-  assert.equal(screens.length, 12);
+  assert.equal(screens.length, 16);
   assert.equal(patterns.length, 8);
   const ids = new Set(patterns.map((p: any) => p.id));
   for (const page of ["brands", "guidelines", "libraries"])
@@ -67,7 +67,10 @@ test("production examples cover three observed pages at desktop and mobile width
       }
     });
     assert.ok(instances >= 3);
-    assert.ok(s.productionReference.method.includes("Read-only"));
+    assert.ok(
+      s.productionReference.method.includes("Read-only") ||
+        s.productionReference.evidence === "designed-adaptation",
+    );
   }
   for (const p of patterns) {
     assert.ok(p.documentation.origin.includes("Authored"));
@@ -295,11 +298,11 @@ test("reviewed production affordances retain measured search, footer and empty-p
 
 test("additional observed product surfaces preserve the original twelve IDs and exclude a Marketplace screen", async () => {
   assert.equal(additionalPatterns.length, 10);
-  assert.equal(additionalScreens.length, 22);
+  assert.equal(additionalScreens.length, 36);
   assert.ok(additionalPatterns.every((p: any) => p.variants.length <= 30));
   assert.ok(!additionalScreens.some((s: any) => /marketplace/i.test(s.name)));
   const all = [...screens, ...additionalScreens];
-  assert.equal(new Set(all.map((s: any) => s.id)).size, 34);
+  assert.equal(new Set(all.map((s: any) => s.id)).size, 52);
   for (const screen of additionalScreens)
     assert.ok([1728, 1024, 390].includes(screen.width));
 });
@@ -479,8 +482,8 @@ test("all observed example navigation and shared chrome resolve library instance
       }
     }
   }
-  assert.equal(rails, 13);
-  assert.equal(bars, 9);
+  assert.equal(rails, 24);
+  assert.equal(bars, 12);
 });
 
 test("navigation search composes base input and preserves its keyboard shortcut", () => {
@@ -503,4 +506,116 @@ test("navigation search composes base input and preserves its keyboard shortcut"
     checked++;
   }
   assert.ok(checked > 0);
+});
+
+test("every production scenario has desktop, tablet and mobile counterparts while all original layouts remain intact", async () => {
+  const { createHash } = await import("node:crypto");
+  const bundle = JSON.parse(
+    fs.readFileSync(
+      new URL("../bundles/fondue-13.11.1.json", import.meta.url),
+      "utf8",
+    ),
+  );
+  const manifest = JSON.parse(
+    fs.readFileSync(
+      new URL("../recipes/responsive-additions.json", import.meta.url),
+      "utf8",
+    ),
+  );
+  const scenarios = new Map<string, any[]>();
+  for (const example of [...screens, ...additionalScreens]) {
+    const scenario = example.name.replace(/ \/ \d+px$/, "");
+    scenarios.set(scenario, [...(scenarios.get(scenario) ?? []), example]);
+  }
+  assert.equal(scenarios.size, 16);
+  for (const [scenario, examples] of scenarios) {
+    for (const profile of ["desktop", "tablet", "mobile"]) {
+      const found = examples.filter(
+        (e) => e.productionReference.profile === profile,
+      );
+      assert.equal(found.length, 1, scenario + "/" + profile);
+      assert.equal(found[0].root.width, found[0].width);
+      assert.equal(
+        found[0].width,
+        profile === "mobile"
+          ? 390
+          : screens.includes(found[0])
+            ? profile === "desktop"
+              ? 1440
+              : 768
+            : profile === "desktop"
+              ? 1728
+              : 1024,
+      );
+    }
+  }
+  for (const original of manifest.originalExamples) {
+    const example = bundle.examples.find((e: any) => e.id === original.id);
+    assert.ok(example, original.id);
+    assert.equal(
+      createHash("sha256").update(JSON.stringify(example.root)).digest("hex"),
+      original.rootSha256,
+      original.id,
+    );
+  }
+  for (const id of manifest.examples) {
+    const example = bundle.examples.find((e: any) => e.id === id);
+    assert.equal(
+      example.productionReference.evidence,
+      "designed-adaptation",
+      id,
+    );
+    assert.match(
+      example.documentation.purpose,
+      /[Dd]esigned responsive adaptation/,
+    );
+  }
+});
+
+test("new responsive content uses viewport-specific wrapping, columns and bounded overlays", () => {
+  const tabletBrands = screens.find(
+    (e: any) => e.id === "examples/production-brands-populated-tablet",
+  );
+  const main = tabletBrands.root.children.find((n: any) => n.id === "main");
+  const grid = main.children.find((n: any) => n.id === "content").children[0];
+  assert.equal(grid.layout, "VERTICAL");
+  assert.equal(grid.width, 463);
+  const tabletMenu = additionalScreens.find(
+    (e: any) => e.id === "examples/production-user-menu-tablet",
+  );
+  const menu = tabletMenu.root.children.find((n: any) => n.id === "menu");
+  assert.equal(menu.y, 24);
+  assert.ok(menu.y + resolvePattern(menu).height <= tabletMenu.height);
+  const tabletPalette = additionalPatterns
+    .find((r: any) => r.name === "ProductionEssentialsPaletteList")
+    .variants.find(
+      (v: any) => v.props.viewport === "tablet" && v.props.state === "expanded",
+    ).root;
+  walk(tabletPalette, (node: any) => {
+    if (node.id === "columns") {
+      assert.equal(node.width, 671);
+      assert.equal(
+        node.children.reduce((sum: number, c: any) => sum + c.width, 0) + 48,
+        node.width,
+      );
+    }
+  });
+  const mobileSearch = additionalPatterns
+    .find((r: any) => r.name === "ProductionGlobalSearch")
+    .variants.find(
+      (v: any) => v.props.viewport === "mobile" && v.props.state === "results",
+    ).root;
+  assert.equal(mobileSearch.width, 358);
+  let boundedTitles = 0;
+  walk(mobileSearch, (node: any) => {
+    if (node.id === "title") {
+      assert.equal(node.width, 226);
+      boundedTitles++;
+    }
+  });
+  assert.equal(boundedTitles, 3);
+  const fonts = additionalPatterns
+    .find((r: any) => r.name === "ProductionFontsEmpty")
+    .variants.find((v: any) => v.props.viewport === "mobile").root;
+  assert.equal(fonts.width, 342);
 });

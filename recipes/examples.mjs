@@ -740,7 +740,7 @@ const brandCard = (brand, profile) => {
 make(
   "BrandCard",
   demo.brands.slice(0, 2).flatMap((brand) =>
-    ["wide", "desktop", "mobile"].map((viewport) => ({
+    ["wide", "desktop", "tablet", "mobile"].map((viewport) => ({
       props: { brand: brand.id, viewport },
       root: brandCard(brand, viewport),
     })),
@@ -786,7 +786,7 @@ const guideCard = (profile) => {
 };
 make(
   "GuidelineCard",
-  ["wide", "desktop", "mobile"].map((viewport) => ({
+  ["wide", "desktop", "tablet", "mobile"].map((viewport) => ({
     props: { viewport },
     root: guideCard(viewport),
   })),
@@ -837,7 +837,7 @@ const libraryCard = (profile) => {
 };
 make(
   "LibraryCard",
-  ["wide", "desktop", "mobile"].map((viewport) => ({
+  ["wide", "desktop", "tablet", "mobile"].map((viewport) => ({
     props: { viewport },
     root: libraryCard(viewport),
   })),
@@ -1050,7 +1050,7 @@ const screen = (page, viewport, state = "populated") => {
         ]
       : [
           frame("card-grid", cards, {
-            layout: mobile ? "VERTICAL" : "HORIZONTAL",
+            layout: mobile || viewport === "tablet" ? "VERTICAL" : "HORIZONTAL",
             gap: 16,
             width: mobile ? 342 : p.main - 48,
           }),
@@ -1079,6 +1079,9 @@ const screen = (page, viewport, state = "populated") => {
       bindings: { fills: S.surface },
     },
   );
+  const designed =
+    (viewport === "tablet" && state !== "empty") ||
+    (viewport === "desktop" && state === "empty");
   return {
     id,
     name:
@@ -1098,6 +1101,13 @@ const screen = (page, viewport, state = "populated") => {
     fixture: demo.datasetId,
     productionReference: {
       ...observation,
+      ...(designed
+        ? {
+            method:
+              "Designed responsive adaptation of observed production layouts; not independently observed at this viewport.",
+            evidence: "designed-adaptation",
+          }
+        : { evidence: "observed-reference" }),
       profile: viewport,
       viewport: { width: p.width, height: p.height },
       cardGrid: mobile
@@ -1110,6 +1120,11 @@ const screen = (page, viewport, state = "populated") => {
       state,
     },
     limitations: [
+      ...(designed
+        ? [
+            "Designed responsive adaptation, not verified production parity. Tablet retains the rail and uses one full-width card column; desktop empty state reuses the existing desktop shell.",
+          ]
+        : []),
       "Editable native component-instance composition; no live data, routing or executable actions.",
       "Fictional names and records use approved real Frontify media in editable native image fills; private viewport screenshots are never embedded.",
       ...(mobile && page !== "brands"
@@ -1124,7 +1139,9 @@ const screen = (page, viewport, state = "populated") => {
         : []),
     ],
     documentation: docs(
-      "Measured production " +
+      (designed
+        ? "Designed responsive adaptation of production "
+        : "Measured production ") +
         page +
         " " +
         state +
@@ -1165,9 +1182,11 @@ const screen = (page, viewport, state = "populated") => {
 };
 export const screens = [
   ...["brands", "guidelines", "libraries"].flatMap((page) =>
-    ["wide", "desktop", "mobile"].map((viewport) => screen(page, viewport)),
+    ["wide", "desktop", "tablet", "mobile"].map((viewport) =>
+      screen(page, viewport),
+    ),
   ),
-  ...["wide", "tablet", "mobile"].map((viewport) =>
+  ...["wide", "desktop", "tablet", "mobile"].map((viewport) =>
     screen("libraries", viewport, "empty"),
   ),
 ];

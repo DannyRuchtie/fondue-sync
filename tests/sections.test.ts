@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { organizeSections, type SectionIndex } from "../src/sections";
 import type { Bundle } from "../src/schema";
 
@@ -363,6 +364,168 @@ test("strict native sections resize without constraints, pack variable bounds an
         child.x + child.width <= section.width &&
           child.y + child.height <= section.height,
       );
+});
+
+test("all released example scenarios share rows with descending viewport widths and stable identities", async () => {
+  const f = fixture();
+  const released: Bundle = JSON.parse(
+    readFileSync(
+      new URL("../bundles/fondue-13.11.1.json", import.meta.url),
+      "utf8",
+    ),
+  );
+  // Deliberately scramble the input: layout must not depend on recipe insertion order.
+  f.bundle.examples = [...released.examples!].reverse();
+  for (const example of f.bundle.examples)
+    f.own(
+      "example:" + example.id,
+      "example",
+      "Examples",
+      example.root.width,
+      example.root.height,
+    );
+  const local = f.node("FRAME", "Local practice frame", 500, 200);
+  local.x = 125;
+  local.y = 300;
+  f.page("Examples").appendChild(local);
+  const result = await organizeSections(
+    f.api,
+    f.bundle,
+    f.index,
+    f.save,
+    f.metadata,
+  );
+  const scenarios = new Map<string, { section: any; viewport: number }[]>();
+  for (const example of f.bundle.examples) {
+    const [, scenario, viewport] = /^(.*) \/ (\d+)px$/.exec(example.name)!;
+    const section = f.nodes.get(f.index.sections![example.id]);
+    const entries = scenarios.get(scenario) ?? [];
+    entries.push({ section, viewport: Number(viewport) });
+    scenarios.set(scenario, entries);
+    assert.equal(section.name, example.name);
+    assert.equal(
+      f.nodes.get(f.index.assets["example:" + example.id].id).parent.id,
+      section.id,
+    );
+    assert.ok(section.y >= local.y + local.height + 160);
+  }
+  let previousBottom = 0;
+  for (const scenario of [...scenarios.keys()].sort((a, b) =>
+    a.localeCompare(b, "en"),
+  )) {
+    const entries = scenarios
+      .get(scenario)!
+      .sort((a, b) => b.viewport - a.viewport);
+    assert.equal(entries[0].section.x, 0);
+    assert.ok(entries[0].section.y >= previousBottom);
+    for (let i = 1; i < entries.length; i++) {
+      assert.equal(entries[i].section.y, entries[0].section.y);
+      assert.equal(
+        entries[i].section.x,
+        entries[i - 1].section.x + entries[i - 1].section.width + 160,
+      );
+    }
+    previousBottom =
+      Math.max(...entries.map(({ section }) => section.y + section.height)) +
+      160;
+  }
+  const before = JSON.stringify({
+    index: f.index,
+    sections: result.sections.map(({ id }) => {
+      const { x, y, width, height } = f.nodes.get(id);
+      return { id, x, y, width, height };
+    }),
+  });
+  const repeated = await organizeSections(
+    f.api,
+    f.bundle,
+    f.index,
+    f.save,
+    f.metadata,
+  );
+  assert.equal(
+    JSON.stringify({
+      index: f.index,
+      sections: repeated.sections.map(({ id }) => {
+        const { x, y, width, height } = f.nodes.get(id);
+        return { id, x, y, width, height };
+      }),
+    }),
+    before,
+  );
+  assert.equal(local.x, 125);
+  assert.equal(local.y, 300);
+  const right = Math.max(
+    ...result.sections.map(({ id }) => {
+      const section = f.nodes.get(id);
+      return section.x + section.width;
+    }),
+  );
+  const demo = f.node("FRAME", "Slot practice", 1000, 30000);
+  demo.x = right + 160;
+  demo.y = 0;
+  f.page("Examples").appendChild(demo);
+  await organizeSections(f.api, f.bundle, f.index, f.save, f.metadata);
+  for (const { id } of result.sections) {
+    const section = f.nodes.get(id);
+    const original = JSON.parse(before).sections.find(
+      (item: any) => item.id === id,
+    );
+    assert.equal(
+      section.y,
+      original.y,
+      "Nonintersecting local column must not shift examples",
+    );
+  }
+  assert.equal(demo.x, right + 160);
+  assert.equal(demo.y, 0);
+});
+
+test("example rows support four numeric viewports, standalone names and width wrapping while other pages keep two columns", async () => {
+  const f = fixture();
+  const add = (id: string, name: string, width = 240) => {
+    f.bundle.examples!.push({
+      id,
+      name,
+      root: { id: "root", kind: "frame", name },
+    });
+    f.own("example:" + id, "example", "Examples", width);
+  };
+  for (const viewport of [390, 1024, 768, 1920])
+    add(
+      "size-" + viewport,
+      "Example / A / Nested scenario / " + viewport + "px",
+      viewport,
+    );
+  add("legacy", "Example / B / Legacy");
+  add("non-viewport", "Example / C / 390px detail");
+  add("oversized", "Example / D / 1920px", 16000);
+  add("after-oversized", "Example / D / 390px");
+  add("wrap-wide", "Example / E / 1920px", 10000);
+  add("wrap-small", "Example / E / 390px", 5000);
+  for (const name of ["A", "B", "C"]) f.recipe("components/" + name, name);
+  await organizeSections(f.api, f.bundle, f.index, f.save, f.metadata);
+  const section = (id: string) => f.nodes.get(f.index.sections![id]);
+  const sizes = [1920, 1024, 768, 390].map((viewport) =>
+    section("size-" + viewport),
+  );
+  for (let i = 1; i < sizes.length; i++) {
+    assert.equal(sizes[i].y, sizes[0].y);
+    assert.ok(sizes[i].x > sizes[i - 1].x);
+  }
+  assert.ok(section("legacy").y > sizes[0].y);
+  assert.ok(section("non-viewport").y > section("legacy").y);
+  for (const [previous, next] of [
+    ["oversized", "after-oversized"],
+    ["wrap-wide", "wrap-small"],
+  ]) {
+    assert.equal(section(next).x, 0);
+    assert.ok(
+      section(next).y >= section(previous).y + section(previous).height + 160,
+    );
+  }
+  assert.equal(section("components/A").y, section("components/B").y);
+  assert.ok(section("components/C").y > section("components/B").y);
 });
 
 test("section ownership/type preflight rejects bad ledger before changing any asset", async () => {

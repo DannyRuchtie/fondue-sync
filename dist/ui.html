@@ -280,6 +280,7 @@
           Generator coverage and candidate content regions. This is separate
           from the file's sync and publication state.
         </p>
+        <p id="composition-review-summary" class="muted"></p>
         <label
           >Find component <input id="composition-search" type="search"
         /></label>
@@ -298,6 +299,7 @@
                 <th>Component</th>
                 <th>Regions</th>
                 <th>Status</th>
+                <th>Conditional review</th>
               </tr>
             </thead>
             <tbody id="composition-rows"></tbody>
@@ -536,17 +538,47 @@
       function showComposition() {
         const query = el("composition-search").value.toLowerCase();
         el("composition-rows").replaceChildren();
+        const required = compositionRows.filter((row) => row.entryRecipeId);
+        const conditional = compositionRows.filter(
+          (row) => row.conditionalReview && row.state !== "Not in source",
+        );
+        const scope = compositionRows.filter(
+          (row) => row.scopeReview && row.state !== "Not in source",
+        );
+        el("composition-review-summary").textContent =
+          `${required.filter((row) => row.state === "Available").length} of ${required.length} configured slot families available. ${conditional.length} additional family candidates for conditional review; ${scope.length} existing-family region for scope review. Review candidates are not installed slots.`;
         for (const row of compositionRows.filter((row) =>
-          (row.name + " " + row.state + " " + row.regions.join(" "))
+          (
+            row.name +
+            " " +
+            row.state +
+            " " +
+            row.regions.join(" ") +
+            " " +
+            (row.conditionalReview ? "Conditional review " : "") +
+            JSON.stringify(row.conditionalReview ?? row.scopeReview ?? "")
+          )
             .toLowerCase()
             .includes(query),
         )) {
           const tr = document.createElement("tr");
+          const review = row.conditionalReview ?? row.scopeReview;
+          const reviewText = review
+            ? (row.conditionalReview
+                ? "Conditional candidate: "
+                : "Existing-family scope: ") +
+              review.regions.join(", ") +
+              ". " +
+              review.reason +
+              " " +
+              review.preferredApproach
+            : "—";
           tr.title = row.reason;
           for (const text of [
             row.package + " / " + row.name,
             row.regions.join(", ") || "—",
             row.state,
+            reviewText,
           ]) {
             const td = document.createElement("td");
             td.textContent = text;

@@ -27,7 +27,12 @@ import { organizeSections } from "./sections";
 import { syncColorsPage } from "./colors";
 import { planCuratedGalleries, syncCuratedGalleries } from "./galleries";
 import { uniqueSentences } from "./documentation";
-import { managedPageName, syncManagedPageNames } from "./presentation";
+import {
+  managedPageKey,
+  managedPageName,
+  syncManagedPageNames,
+  syncDocumentationPanels,
+} from "./presentation";
 type Index = {
   schema: 1 | 2;
   fontWarnings?: string[];
@@ -44,6 +49,7 @@ type Index = {
   sectionGuides?: Record<string, string>;
   presentationNodes?: Record<string, string>;
   presentationInstances?: Record<string, string>;
+  responsiveSupport?: Record<string, string>;
   galleryMoveAudits?: {
     release: string;
     moves: {
@@ -104,6 +110,7 @@ export class SyncEngine {
   appliedPropertyDefaults = new Set<string>();
   compositionReplacements = new Set<string>();
   compositionRemovals = new Map<string, Set<string>>();
+  useResponsiveSupport = false;
   lastSavedIndex: string | undefined;
   shardPayloads = new Map<number, string>();
   shardFor(id: string) {
@@ -309,10 +316,10 @@ export class SyncEngine {
     };
   }
   async page(key: string): Promise<PageNode> {
-    let page = this.index.pages[key]
-      ? await this.api.getNodeByIdAsync(this.index.pages[key])
-      : null;
-    if (page && page.type !== "PAGE")
+    key = managedPageKey(this.index, key);
+    const ref = this.index.pages[key];
+    let page = ref ? await this.api.getNodeByIdAsync(ref) : null;
+    if (ref && (!page || page.type !== "PAGE"))
       throw Error("Managed page identity changed");
     if (!page) {
       page = this.api.createPage();
@@ -872,9 +879,32 @@ export class SyncEngine {
           "Native component dependency not yet synchronized: " +
             choice.recipe.id,
         );
-      const main = set.children.find(
+      let main = set.children.find(
         (c) => read(c, "variant") === choice.variant.id,
       );
+      const supportKey = choice.recipe.id + "::" + choice.variant.id;
+      const supportId = this.index.responsiveSupport?.[supportKey];
+      if (
+        supportId &&
+        ((!existing && this.useResponsiveSupport) ||
+          (existing &&
+            read(
+              await existing.getMainComponentAsync(),
+              "responsive-support-key",
+            ) === supportKey))
+      ) {
+        main = (await this.api.getNodeByIdAsync(supportId)) as
+          ComponentNode | undefined;
+        if (!main || read(main, "responsive-support-key") !== supportKey)
+          throw Error(
+            "Responsive source support identity changed: " + supportKey,
+          );
+        if (
+          !this.useResponsiveSupport &&
+          read(main, "responsive-support-source") !== canonical(choice.variant)
+        )
+          throw Error("Responsive support needs source review: " + supportKey);
+      }
       if (!main || main.type !== "COMPONENT")
         throw Error("Variant identity missing: " + choice.variant.id);
       if (!node) {
@@ -945,14 +975,19 @@ export class SyncEngine {
           if (actual) collectAnatomy(child, actual, path);
         }
       };
-      collectAnatomy(choice.variant.root, node);
       for (const key of overridePaths) {
+        // Instance swaps can rebase sibling descendant IDs in native Figma.
+        // Resolve the live anatomy again after every awaited override.
+        anatomy.length = 0;
+        collectAnatomy(choice.variant.root, node);
         const matches =
           key === "__root__"
             ? [anatomy[0]]
             : anatomy.filter(
                 (item) => item.path === key || item.path.endsWith("/" + key),
               );
+        if (!matches.length && def.instanceOverrides?.[key]?.visible === false)
+          continue;
         if (matches.length !== 1)
           throw Error(
             "No unique native anatomy override " +
@@ -1767,7 +1802,7 @@ export class SyncEngine {
       "Product patterns",
       "Examples",
     ]) {
-      const id = this.index.pages[key];
+      const id = this.index.pages[managedPageKey(this.index, key)];
       if (!id) continue;
       const page = await this.api.getNodeByIdAsync(id);
       if (!page || page.type !== "PAGE") continue;
@@ -2143,12 +2178,14 @@ export class SyncEngine {
     // conflicted source assets must not be moved into a seemingly complete library.
     if (errors.length === 0) {
       try {
+        await syncManagedPageNames(this.api, this.index);
         const organization =
           this.bundle.provenance.consumerPresentation === 1
             ? await this.organizeConsumerLibrary()
             : await organizeSections(this.api, this.bundle, this.index, () =>
                 this.save(),
               );
+        await syncDocumentationPanels(this.api, this.index, () => this.save());
         for (const warning of organization.warnings) {
           if (!this.warnings.includes(warning)) this.warnings.push(warning);
         }
@@ -2212,6 +2249,7 @@ export class SyncEngine {
       this.index,
       () => this.save(),
     );
+    await syncDocumentationPanels(this.api, this.index, () => this.save());
     return {
       warnings: [
         ...colors.warnings,

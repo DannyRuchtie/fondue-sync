@@ -183,3 +183,35 @@ test("repeat paint assignments retain exact resolved colors and alpha in explici
   );
   assert.notDeepEqual(sample.fills[0].color, { r: 0, g: 0, b: 0 });
 });
+
+test("color guidance uses the shared rounded padded panel without replacing existing text or clipping long local copy", async () => {
+  const f = presentationFixture();
+  await syncColorsPage(f.api, f.source, f.index, f.save);
+  const key = "colors/semantic/text-icons";
+  const usageId = f.index.presentationNodes![key + "/usage"];
+  const usage = f.nodes.get(usageId);
+  const panel = f.nodes.get(f.index.presentationNodes![key + "/usage/panel"]);
+  const root = f.nodes.get(f.index.presentationNodes![key]);
+  const oldHeight = root.height;
+  const local =
+    "Use this longer custom explanation with enough room below every line. ".repeat(
+      100,
+    );
+  usage.characters = local;
+  const count = f.stats().nodeCount;
+  await syncColorsPage(f.api, f.source, f.index, f.save);
+  assert.equal(f.stats().nodeCount, count);
+  assert.equal(f.index.presentationNodes![key + "/usage"], usageId);
+  assert.equal(usage.parent.id, panel.id);
+  assert.equal(usage.characters, local);
+  assert.equal(panel.fills[0].boundVariables.color.id, "v:color-surface-dim");
+  assert.equal(panel.boundVariables.cornerRadius.id, "v:border-radius-x-large");
+  assert.equal(panel.boundVariables.paddingBottom.id, "v:spacing-large");
+  assert.equal(panel.primaryAxisSizingMode, "AUTO");
+  assert.equal(usage.textAutoResize, "HEIGHT");
+  assert.equal(usage.layoutSizingHorizontal, "FILL");
+  assert.ok(usage.y + usage.height <= panel.height - 24);
+  assert.ok(root.height > oldHeight);
+  const grid = f.nodes.get(f.index.presentationNodes![key + "/grid"]);
+  assert.ok(grid.y >= panel.y + panel.height + 24);
+});

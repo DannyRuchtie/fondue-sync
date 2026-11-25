@@ -35,9 +35,25 @@ export function createAdditionalExamples(c) {
     : [];
   const profiles = {
     desktop: { width: 1728, height: 997, mobile: false, main: 1471 },
-    tablet: { width: 1024, height: 768, mobile: false, main: 767 },
+    tablet: {
+      width: 1024,
+      height: 768,
+      mobile: false,
+      tablet: true,
+      main: 767,
+    },
     mobile: { width: 390, height: 844, mobile: true, main: 390 },
   };
+  const profileFor = (p) =>
+    p.tablet ? "tablet" : p.mobile ? "mobile" : "desktop";
+  const isDesigned = (id, profile) =>
+    (profile === "tablet" && id !== "agentic-hub") ||
+    (profile === "mobile" &&
+      [
+        "search-results",
+        "brand-guidelines-empty",
+        "essentials-fonts-empty",
+      ].includes(id));
   const sourceReference = {
     method:
       "Read-only signed-in production UI inspection; native reconstruction with synthetic records and approved source image assets.",
@@ -141,7 +157,7 @@ export function createAdditionalExamples(c) {
       documentation: docs(purpose),
       limitations: [
         "Static editable composition; no live account records or executable controls.",
-        "Only observed states/viewports are represented; intermediate responsive behavior is not established.",
+        "New tablet profiles and narrow results/fonts-empty profiles are designed responsive adaptations unless explicitly observed; intermediate breakpoint behavior is not established.",
         ...limitations,
       ],
       variants: variants.map(({ props, root }) => ({
@@ -371,19 +387,19 @@ export function createAdditionalExamples(c) {
       return use(
         "content",
         "GuidelinesEmpty",
-        { viewport: p.mobile ? "mobile" : "desktop" },
+        { viewport: profileFor(p) },
         { width: p.main - 48 },
       );
     if (page === "fonts")
       return use(
         "content",
         "FontsEmpty",
-        { viewport: p.mobile ? "mobile" : "desktop" },
+        { viewport: profileFor(p) },
         { width: p.main - 48 },
       );
     if (page === "libraries")
       return use("library", "ObservedLibraryCard", {
-        viewport: p.mobile ? "mobile" : "desktop",
+        viewport: profileFor(p),
       });
     return frame(
       "brand-grid",
@@ -394,7 +410,7 @@ export function createAdditionalExamples(c) {
           "BrandCard",
           {
             brand: b.id,
-            viewport: "observed-" + (p.mobile ? "mobile" : "desktop"),
+            viewport: "observed-" + profileFor(p),
           },
           { ...r, width: p.mobile ? 342 : 271.8 },
         );
@@ -429,7 +445,9 @@ export function createAdditionalExamples(c) {
         ),
       );
     }
-    const viewport = "observed-" + (p.mobile ? "mobile" : "desktop");
+    const viewport =
+      (p.tablet || (p.mobile && page === "fonts") ? "designed-" : "observed-") +
+      profileFor(p);
     const headerRoot = baseHeader(page, p),
       toolbarRoot = baseToolbar(page, p);
     const header = shared(
@@ -490,6 +508,7 @@ export function createAdditionalExamples(c) {
     { state = "observed", limitations = [] } = {},
   ) {
     const p = profiles[profile];
+    const designed = isDesigned(id, profile);
     screens.push({
       id: "examples/production-" + id + "-" + profile,
       name: "Production / " + label + " / " + p.width + "px",
@@ -498,18 +517,30 @@ export function createAdditionalExamples(c) {
       fixture: demo.datasetId,
       productionReference: {
         ...sourceReference,
+        ...(designed
+          ? {
+              method:
+                "Designed responsive adaptation of observed production surfaces; not independently observed at this viewport.",
+              evidence: "designed-adaptation",
+            }
+          : { evidence: "observed-reference" }),
         profile,
         viewport: { width: p.width, height: p.height },
         state,
       },
       documentation: docs(
-        "Observed " +
+        (designed ? "Designed responsive adaptation: " : "Observed ") +
           label +
           " at " +
           p.width +
           "px; synthetic editable content.",
       ),
       limitations: [
+        ...(designed
+          ? [
+              "Designed responsive adaptation; not verified production parity. Rail is retained on tablet, bottom navigation on mobile; content and overlays use viewport-specific bounds.",
+            ]
+          : []),
         "Static native composition; controls do not connect to account services.",
         "Approved source image assets replace private viewport images; fixture names and actors are fictional.",
         ...limitations,
@@ -692,7 +723,7 @@ export function createAdditionalExamples(c) {
   }
   add(
     "NotificationsDrawer",
-    ["desktop", "mobile"].map((viewport) => ({
+    ["desktop", "tablet", "mobile"].map((viewport) => ({
       props: { viewport },
       root: notifications(profiles[viewport]),
     })),
@@ -857,7 +888,7 @@ export function createAdditionalExamples(c) {
   }
   add(
     "UserMenu",
-    ["desktop", "mobile"].map((viewport) => ({
+    ["desktop", "tablet", "mobile"].map((viewport) => ({
       props: { viewport },
       root: userMenu(profiles[viewport]),
     })),
@@ -1014,7 +1045,7 @@ export function createAdditionalExamples(c) {
   }
   add(
     "AccountSettingsDrawer",
-    ["desktop", "mobile"].map((viewport) => ({
+    ["desktop", "tablet", "mobile"].map((viewport) => ({
       props: { viewport },
       root: account(profiles[viewport]),
     })),
@@ -1103,7 +1134,7 @@ export function createAdditionalExamples(c) {
   }
   add(
     "HelpDialog",
-    ["desktop", "mobile"].map((viewport) => ({
+    ["desktop", "tablet", "mobile"].map((viewport) => ({
       props: { viewport },
       root: help(profiles[viewport]),
     })),
@@ -1164,30 +1195,39 @@ export function createAdditionalExamples(c) {
                           [
                             row(
                               "title",
-                              a.name
-                                .split(/(brand)/i)
-                                .filter(Boolean)
-                                .map((segment, i) =>
-                                  segment.toLowerCase() === "brand"
-                                    ? frame(
-                                        "match-" + i,
-                                        [
-                                          inst("text", "Heading", segment, {
-                                            size: "medium",
-                                            weight: "strong",
-                                            color: "default",
-                                          }),
-                                        ],
-                                        {
-                                          bindings: {
-                                            fills:
-                                              "color-container-warning-default",
-                                          },
-                                        },
-                                      )
-                                    : title("segment-" + i, segment),
-                                ),
-                              { gap: 0 },
+                              p.mobile
+                                ? [
+                                    title("name", a.name, "medium", {
+                                      width: w - 132,
+                                    }),
+                                  ]
+                                : a.name
+                                    .split(/(brand)/i)
+                                    .filter(Boolean)
+                                    .map((segment, i) =>
+                                      segment.toLowerCase() === "brand"
+                                        ? frame(
+                                            "match-" + i,
+                                            [
+                                              inst("text", "Heading", segment, {
+                                                size: "medium",
+                                                weight: "strong",
+                                                color: "default",
+                                              }),
+                                            ],
+                                            {
+                                              bindings: {
+                                                fills:
+                                                  "color-container-warning-default",
+                                              },
+                                            },
+                                          )
+                                        : title("segment-" + i, segment),
+                                    ),
+                              {
+                                gap: 0,
+                                ...(p.mobile ? { width: w - 132 } : {}),
+                              },
                             ),
                             text("metadata", a.metadata, w - 132, 12, 400, {
                               lineHeight: 16,
@@ -1228,6 +1268,18 @@ export function createAdditionalExamples(c) {
       {
         props: { viewport: "desktop", state: "results" },
         root: globalSearch(profiles.desktop, "results"),
+      },
+      {
+        props: { viewport: "tablet", state: "blank" },
+        root: globalSearch(profiles.tablet, "blank"),
+      },
+      {
+        props: { viewport: "tablet", state: "results" },
+        root: globalSearch(profiles.tablet, "results"),
+      },
+      {
+        props: { viewport: "mobile", state: "results" },
+        root: globalSearch(profiles.mobile, "results"),
       },
     ],
     "Observed input-only blank search and three-row results state with synthetic asset metadata.",
@@ -1413,7 +1465,7 @@ export function createAdditionalExamples(c) {
   }
   add(
     "GuidelinesEmpty",
-    ["desktop", "mobile"].map((viewport) => ({
+    ["desktop", "tablet", "mobile"].map((viewport) => ({
       props: { viewport },
       root: emptyPanel("guidelines", profiles[viewport]),
     })),
@@ -1428,6 +1480,14 @@ export function createAdditionalExamples(c) {
       {
         props: { viewport: "desktop" },
         root: emptyPanel("fonts", profiles.desktop),
+      },
+      {
+        props: { viewport: "tablet" },
+        root: emptyPanel("fonts", profiles.tablet),
+      },
+      {
+        props: { viewport: "mobile" },
+        root: emptyPanel("fonts", profiles.mobile),
       },
     ],
     "Observed Essentials fonts-empty state; brand font setup is distinct from application UI typography.",
@@ -1474,7 +1534,7 @@ export function createAdditionalExamples(c) {
   }
   add(
     "ObservedLibraryCard",
-    ["desktop", "mobile"].map((viewport) => ({
+    ["desktop", "tablet", "mobile"].map((viewport) => ({
       props: { viewport },
       root: observedLibrary(profiles[viewport]),
     })),
@@ -1490,7 +1550,8 @@ export function createAdditionalExamples(c) {
         primaryAlign: "CENTER",
         counterAlign: "MIN",
       });
-    const colWidths = [218, 104, 144, 246];
+    const colWidths = p.tablet ? [168, 104, 144, 207] : [218, 104, 144, 246];
+    const tableWidth = p.tablet ? width - 48 : 760;
     return frame(
       "palettes",
       demo.palettes.map((palette, index) => {
@@ -1558,7 +1619,7 @@ export function createAdditionalExamples(c) {
                   32,
                 ),
               ),
-              { gap: 16, width: 760, height: 32 },
+              { gap: 16, width: tableWidth, height: 32 },
             ),
             ...palette.colors.map((color, i) =>
               row(
@@ -1567,19 +1628,27 @@ export function createAdditionalExamples(c) {
                   cell(
                     "preview-cell",
                     {
-                      ...rect("preview", 218, 72, S.surface),
+                      ...rect("preview", colWidths[0], 72, S.surface),
                       fill: color.hex,
                       bindings: {},
                       radius: 4,
                       paintRole: "brand-palette-content",
                     },
-                    218,
+                    colWidths[0],
                   ),
-                  cell("name-cell", title("name", color.name), 104),
-                  cell("rgba-cell", body("rgba", color.rgba, "small"), 144),
-                  cell("hex-cell", body("hex", color.hex, "small"), 246),
+                  cell("name-cell", title("name", color.name), colWidths[1]),
+                  cell(
+                    "rgba-cell",
+                    body("rgba", color.rgba, "small"),
+                    colWidths[2],
+                  ),
+                  cell(
+                    "hex-cell",
+                    body("hex", color.hex, "small"),
+                    colWidths[3],
+                  ),
                 ],
-                { gap: 16, width: 760, height: 88 },
+                { gap: 16, width: tableWidth, height: 88 },
               ),
             ),
             row(
@@ -1588,25 +1657,25 @@ export function createAdditionalExamples(c) {
                 cell(
                   "preview-cell",
                   frame("tile", [icon("plus", "plus", 16)], {
-                    width: 218,
+                    width: colWidths[0],
                     height: 48,
                     primaryAlign: "CENTER",
                     counterAlign: "CENTER",
                     bindings: { fills: S.surface },
                   }),
-                  218,
+                  colWidths[0],
                   48,
                 ),
                 cell(
                   "name-cell",
                   body("label", "Add color", "small", "weak"),
-                  104,
+                  colWidths[1],
                   48,
                 ),
-                cell("rgba-cell", [], 144, 48),
-                cell("hex-cell", [], 246, 48),
+                cell("rgba-cell", [], colWidths[2], 48),
+                cell("hex-cell", [], colWidths[3], 48),
               ],
-              { gap: 16, width: 760, height: 48 },
+              { gap: 16, width: tableWidth, height: 48 },
             ),
           ],
           { width: width - 48, gap: 8 },
@@ -1629,7 +1698,7 @@ export function createAdditionalExamples(c) {
   }
   add(
     "EssentialsPaletteList",
-    ["desktop", "mobile"].flatMap((viewport) =>
+    ["desktop", "tablet", "mobile"].flatMap((viewport) =>
       ["collapsed", "expanded"].map((state) => ({
         props: { viewport, state },
         root: paletteList(profiles[viewport], state),
@@ -2082,7 +2151,7 @@ export function createAdditionalExamples(c) {
     ],
   );
 
-  for (const viewport of ["desktop", "mobile"]) {
+  for (const viewport of ["desktop", "tablet", "mobile"]) {
     const p = profiles[viewport];
     screen(
       "notifications",
@@ -2121,7 +2190,11 @@ export function createAdditionalExamples(c) {
         shell(p.mobile ? "libraries" : "brands", p),
         p,
         use("menu", "UserMenu", { viewport }),
-        { x: p.mobile ? 0 : 273, y: p.mobile ? 0 : 376, backdrop: false },
+        {
+          x: p.mobile ? 0 : 273,
+          y: p.mobile ? 0 : p.tablet ? 24 : 376,
+          backdrop: false,
+        },
       ),
     );
     screen(
@@ -2203,6 +2276,35 @@ export function createAdditionalExamples(c) {
     shell("fonts", profiles.desktop),
     { state: "empty" },
   );
+  for (const viewport of ["tablet", "mobile"]) {
+    const p = profiles[viewport];
+    screen(
+      "search-results",
+      "Global search results",
+      viewport,
+      overlay(
+        shell("fonts", p),
+        p,
+        use("search", "GlobalSearch", { viewport, state: "results" }),
+        { x: p.mobile ? 16 : (p.width - 600) / 2, y: 80, overRail: true },
+      ),
+      { state: "results" },
+    );
+    screen(
+      "brand-guidelines-empty",
+      "Brand guidelines empty",
+      viewport,
+      shell("guidelines", p),
+      { state: "empty" },
+    );
+    screen(
+      "essentials-fonts-empty",
+      "Essentials fonts empty",
+      viewport,
+      shell("fonts", p),
+      { state: "empty" },
+    );
+  }
   for (const viewport of ["desktop", "tablet", "mobile"]) {
     const p = profiles[viewport];
     const agenticBar = c.bottom("brands");

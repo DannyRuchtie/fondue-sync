@@ -34,6 +34,19 @@
     "regions": [],
     "reason": "Chart data and generated marks are not arbitrary slot content; review accessory content separately.",
     "slots": [],
+    "conditionalReview": {
+      "regions": [
+        "Rich title / icon"
+      ],
+      "reason": "ChartHeading permits a ReactNode title and icon, plus a text description.",
+      "preferredApproach": "Text properties and icon swaps cover ordinary headings; consider a content region only for confirmed rich-title compositions.",
+      "source": [
+        {
+          "path": "packages/charts/src/components/ChartHeading/ChartHeading.tsx",
+          "line": 7
+        }
+      ]
+    },
     "recipeIds": [
       "charts/ChartHeading"
     ]
@@ -47,6 +60,23 @@
     "regions": [],
     "reason": "Chart data and generated marks are not arbitrary slot content; review accessory content separately.",
     "slots": [],
+    "conditionalReview": {
+      "regions": [
+        "Repeated entries"
+      ],
+      "reason": "Legend repeats names with corresponding series markers and colors.",
+      "preferredApproach": "Prefer entries from the chart series data; consider linked repeatable items only for a manually composed specimen.",
+      "source": [
+        {
+          "path": "packages/charts/src/components/common/components/Legend.tsx",
+          "line": 9
+        },
+        {
+          "path": "packages/charts/src/components/common/components/Legend.tsx",
+          "line": 18
+        }
+      ]
+    },
     "recipeIds": [
       "charts/Legend"
     ]
@@ -99,6 +129,23 @@
     "regions": [],
     "reason": "Chart data and generated marks are not arbitrary slot content; review accessory content separately.",
     "slots": [],
+    "conditionalReview": {
+      "regions": [
+        "Repeated value rows"
+      ],
+      "reason": "Chart tooltip content repeats typed data entries with values and optional series metadata.",
+      "preferredApproach": "Prefer chart/sample data; consider linked rows only for independently editable specimens, not unrestricted application content.",
+      "source": [
+        {
+          "path": "packages/charts/src/components/common/components/Tooltip/TooltipContent.tsx",
+          "line": 14
+        },
+        {
+          "path": "packages/charts/src/components/common/components/Tooltip/TooltipContent.tsx",
+          "line": 49
+        }
+      ]
+    },
     "recipeIds": [
       "charts/Tooltip"
     ]
@@ -177,6 +224,19 @@
         "name": "Items"
       }
     ],
+    "scopeReview": {
+      "regions": [
+        "Header action"
+      ],
+      "reason": "Accordion.Slot accepts a named action in the header; the current configured contracts cover repeated items and expanded content.",
+      "preferredApproach": "Review the header action as an extension of the existing Accordion family; it is not an additional slot family.",
+      "source": [
+        {
+          "path": "packages/components/src/components/Accordion/Accordion.tsx",
+          "line": 414
+        }
+      ]
+    },
     "recipeIds": [
       "components/Accordion",
       "components/Accordion.borderless",
@@ -203,6 +263,24 @@
     "regions": [],
     "reason": "Source-defined control anatomy or data-driven display; editable properties are the first choice.",
     "slots": [],
+    "conditionalReview": {
+      "regions": [
+        "Preview parts",
+        "Metadata / actions"
+      ],
+      "reason": "Preview accepts at most four image/icon parts; Metadata accepts React children.",
+      "preferredApproach": "Preserve the four-part preview bound and source input anatomy; prefer media swaps and text properties before richer metadata/action composition.",
+      "source": [
+        {
+          "path": "packages/components/src/components/AssetInput/AssetInputPreview.tsx",
+          "line": 9
+        },
+        {
+          "path": "packages/components/src/components/AssetInput/AssetInputMetadata.tsx",
+          "line": 7
+        }
+      ]
+    },
     "recipeIds": [
       "components/AssetInput",
       "components/AssetInput.Placeholder",
@@ -1162,6 +1240,20 @@
     "regions": [],
     "reason": "Use text, boolean, variant and instance-swap properties for the defined anatomy.",
     "slots": [],
+    "conditionalReview": {
+      "regions": [
+        "Secondary content",
+        "Hover content"
+      ],
+      "reason": "Tag exposes ReactNode secondary and hover content; plain label editing is already a text property.",
+      "preferredApproach": "Keep labels as TEXT and icon/dismiss properties; review richer secondary/hover content only.",
+      "source": [
+        {
+          "path": "packages/components/src/components/Tag/Tag.tsx",
+          "line": 59
+        }
+      ]
+    },
     "recipeIds": [
       "components/Tag/controls-001",
       "components/Tag/controls-002"
@@ -1201,6 +1293,19 @@
     "regions": [],
     "reason": "Use text, boolean, variant and instance-swap properties for the defined anatomy.",
     "slots": [],
+    "conditionalReview": {
+      "regions": [
+        "Actions / decorator"
+      ],
+      "reason": "Textarea.Slot accepts React children in left/right decorator regions.",
+      "preferredApproach": "Keep value, placeholder and state properties; review a bounded decorator/action region for confirmed compound use cases.",
+      "source": [
+        {
+          "path": "packages/components/src/components/Textarea/Textarea.tsx",
+          "line": 324
+        }
+      ]
+    },
     "recipeIds": [
       "components/Textarea/controls-001",
       "components/Textarea/controls-002",
@@ -1224,6 +1329,20 @@
     "regions": [],
     "reason": "Use text, boolean, variant and instance-swap properties for the defined anatomy.",
     "slots": [],
+    "conditionalReview": {
+      "regions": [
+        "Left adornment",
+        "Right adornment"
+      ],
+      "reason": "TextFieldSlot accepts arbitrary React children in named left/right regions.",
+      "preferredApproach": "Keep text and icon properties for ordinary inputs; review named regions only for compound adornments that a swap cannot express.",
+      "source": [
+        {
+          "path": "packages/components/src/components/TextInput/TextInput.tsx",
+          "line": 187
+        }
+      ]
+    },
     "recipeIds": [
       "components/TextInput/controls-001",
       "components/TextInput/controls-002",

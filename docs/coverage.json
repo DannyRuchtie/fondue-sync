@@ -1,6 +1,6 @@
 {
   "release": "13.11.1",
-  "fingerprint": "3740f345e4e7019d8de33b499133c05cd3b0afd43b6eac40342b79cbda64c9d6",
+  "fingerprint": "0b449044caa912930461aead3a7735f1ad2fdbf93816b3a7490d24c15282abc3",
   "counts": {
     "tokens": 443,
     "releasedTokens": 373,
@@ -15,10 +15,10 @@
     "opticalIconAssets": 2099,
     "inventory": 54,
     "recipes": 276,
-    "variants": 2802,
-    "examples": 34,
+    "variants": 2835,
+    "examples": 52,
     "imageAssets": 6,
-    "imageReferences": 92,
+    "imageReferences": 112,
     "imageEncodedBytes": 2060971,
     "productPatterns": 18,
     "documentedSets": 276,

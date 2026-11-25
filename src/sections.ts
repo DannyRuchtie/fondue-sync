@@ -1,6 +1,6 @@
 import type { Bundle, Recipe } from "./schema";
 import { read as readMetadata, write as writeMetadata } from "./metadata";
-import { managedPageName } from "./presentation";
+import { managedPageName, managedPageKey } from "./presentation";
 
 /** Presentation ledger. Asset IDs and applied snapshots remain owned by SyncEngine. */
 export type SectionIndex = {
@@ -62,14 +62,6 @@ function width(node: SceneNode) {
 function bottom(node: SceneNode) {
   return finite(node.y, 0) + height(node);
 }
-function pageKey(index: SectionIndex, wanted: string) {
-  const normalize = (text: string) => text.toLowerCase().replace(/\s/g, "");
-  return (
-    Object.keys(index.pages).find(
-      (key) => normalize(key) === normalize(wanted),
-    ) ?? wanted
-  );
-}
 function captionText(example: NonNullable<Bundle["examples"]>[number]) {
   const docs = example.documentation;
   return [
@@ -86,6 +78,15 @@ function captionText(example: NonNullable<Bundle["examples"]>[number]) {
         values.indexOf(value) === index,
     )
     .join("\n\n");
+}
+
+// Only a trailing viewport suffix is structural; other slashes belong to the scenario.
+// Legacy/custom examples without it remain standalone scenarios with their full name.
+function exampleLayout(name: string) {
+  const match = /^(.*?)\s*\/\s*([1-9]\d*)px\s*$/.exec(name);
+  return match && match[1].trim()
+    ? { scenario: match[1].trim(), viewport: Number(match[2]) }
+    : { scenario: name, viewport: 0 };
 }
 
 /** Group existing native assets by type and put each existing usage guide beside its set.
@@ -194,7 +195,7 @@ export async function organizeSections(
         sections.set(group.key, node as SectionNode);
       }
     }
-    const key = pageKey(index, group.page),
+    const key = managedPageKey(index, group.page),
       pageId = index.pages[key];
     if (pageId && !pages.has(key)) {
       const node = await resolve(pageId);
@@ -282,10 +283,20 @@ export async function organizeSections(
   });
   index.sections ??= {};
   index.sectionGuides ??= {};
-  const sorted = [...groups.values()].sort(
-    (a, b) =>
-      a.page.localeCompare(b.page, "en") || a.name.localeCompare(b.name, "en"),
-  );
+  const sorted = [...groups.values()].sort((a, b) => {
+    const pageOrder = a.page.localeCompare(b.page, "en");
+    if (pageOrder) return pageOrder;
+    if (a.example && b.example) {
+      const left = exampleLayout(a.name),
+        right = exampleLayout(b.name);
+      return (
+        left.scenario.localeCompare(right.scenario, "en") ||
+        right.viewport - left.viewport ||
+        a.name.localeCompare(b.name, "en")
+      );
+    }
+    return a.name.localeCompare(b.name, "en");
+  });
   const recognized = new Set(
     sorted.flatMap((group) =>
       group.pairs.flatMap((pair) => [
@@ -297,7 +308,7 @@ export async function organizeSections(
   for (const id of Object.values(index.sections)) recognized.add(id);
   for (const id of Object.values(index.sectionGuides)) recognized.add(id);
   for (const group of sorted) {
-    const key = pageKey(index, group.page);
+    const key = managedPageKey(index, group.page);
     let page = pages.get(key);
     if (!page) {
       page = api.createPage();
@@ -425,22 +436,29 @@ export async function organizeSections(
       height: section.height,
     });
   }
-  // Variable-size packing: at most two section columns, and oversized families get a row
-  // of their own. Unrelated page nodes stay at exactly their existing positions.
+  // Examples keep each scenario together, widest viewport first, with a fresh row per
+  // scenario. Other pages retain two-column packing. All rows respect the page width;
+  // oversized sections get their own row. Unrelated page nodes stay in place.
   for (const page of pages.values()) {
     const owned = report.sections.filter(
       (section) => section.pageId === page.id,
     );
-    const outsiders = page.children.filter((node) => !recognized.has(node.id));
-    let y = outsiders.length
-      ? Math.max(0, ...outsiders.map(bottom)) + SECTION_GAP
-      : 0;
-    let x = 0,
+    let y = 0,
+      x = 0,
       rowHeight = 0,
       columns = 0;
+    let previousScenario: string | undefined;
     for (const item of owned) {
       const section = sections.get(item.key)!;
-      if (columns && (columns >= 2 || x + item.width > PAGE_WIDTH)) {
+      const group = groups.get(item.key)!,
+        scenario = group.example
+          ? exampleLayout(group.name).scenario
+          : undefined;
+      if (
+        columns &&
+        ((group.example ? scenario !== previousScenario : columns >= 2) ||
+          x + item.width > PAGE_WIDTH)
+      ) {
         y += rowHeight + SECTION_GAP;
         x = 0;
         rowHeight = 0;
@@ -451,6 +469,7 @@ export async function organizeSections(
       x += item.width + SECTION_GAP;
       rowHeight = Math.max(rowHeight, item.height);
       columns++;
+      previousScenario = scenario;
       if (item.width > PAGE_WIDTH) {
         y += rowHeight + SECTION_GAP;
         x = 0;
@@ -458,6 +477,23 @@ export async function organizeSections(
         columns = 0;
       }
     }
+    const examplePage =
+      owned.length > 0 && owned.every((item) => groups.get(item.key)!.example);
+    const right = Math.max(
+      0,
+      ...owned.map((item) => sections.get(item.key)!.x + item.width),
+    );
+    const outsiders = page.children.filter(
+      (node) =>
+        !recognized.has(node.id) &&
+        (!examplePage || (node.x < right && node.x + width(node) > 0)),
+    );
+    // Reserve space only for local content crossing the example rows' horizontal area.
+    // A separate demo column to the right keeps its position without shifting production.
+    const offset = outsiders.length
+      ? Math.max(0, ...outsiders.map(bottom)) + SECTION_GAP
+      : 0;
+    for (const item of owned) sections.get(item.key)!.y += offset;
   }
   save();
   return report;

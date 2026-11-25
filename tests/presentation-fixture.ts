@@ -18,11 +18,15 @@ export function presentationFixture() {
   const index: GalleryIndex = { assets: {}, pages: {} };
   const auditAtMove: any[] = [];
   let saves = 0;
-  const scalar = (variable: any) => {
-    const value = Object.values(variable.valuesByMode).find(
-      (v) => typeof v === "number",
-    );
-    return typeof value === "number" ? value : 0;
+  const scalar = (variable: any, seen = new Set<string>()): number => {
+    if (!variable || seen.has(variable.id)) return 0;
+    seen.add(variable.id);
+    const values = Object.values(variable.valuesByMode);
+    const value = values.find((entry) => typeof entry === "number");
+    if (typeof value === "number") return value;
+    const alias = values.find((entry: any) => entry?.alias) as
+      { alias: string } | undefined;
+    return alias ? scalar(variables.get("v:" + alias.alias), seen) : 0;
   };
   for (const token of source.tokens) {
     const v = {
@@ -143,6 +147,14 @@ export function presentationFixture() {
         child.parent = this;
         this.children.push(child);
       },
+      insertChild(at: number, child: any) {
+        if (child.parent) {
+          const previous = child.parent.children.indexOf(child);
+          if (previous >= 0) child.parent.children.splice(previous, 1);
+        }
+        child.parent = this;
+        this.children.splice(at, 0, child);
+      },
       resize(w: number, h: number) {
         assert.ok(w > 0 && h > 0);
         this._w = w;
@@ -233,6 +245,11 @@ export function presentationFixture() {
           let y = top,
             max = 0;
           for (const c of n.children) {
+            if (
+              c.layoutSizingHorizontal === "FILL" &&
+              n.counterAxisSizingMode === "FIXED"
+            )
+              c._w = Math.max(1, n._w - left - right);
             c._x = left;
             c._y = y;
             y += c.height + gap;

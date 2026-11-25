@@ -1,4 +1,4 @@
-import type { Bundle } from "./schema";
+import type { Bundle, CompositionReview } from "./schema";
 export function compositionOverview(
   bundle: Bundle,
   policies?: Record<
@@ -14,6 +14,8 @@ export function compositionOverview(
         when?: Record<string, string>;
       }[];
       entryRecipeId?: string;
+      conditionalReview?: CompositionReview;
+      scopeReview?: CompositionReview;
     }
   >,
 ): NonNullable<Bundle["composition"]>;

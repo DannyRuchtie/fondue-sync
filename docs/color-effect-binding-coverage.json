@@ -245,6 +245,102 @@
     },
     {
       "kind": "fixture-artwork",
+      "path": "patterns/ProductionEssentialsPaletteList/viewport=tablet;state=collapsed/palettes/palette-palette-core/swatches/swatch-0",
+      "field": "fill",
+      "value": "#0C284F"
+    },
+    {
+      "kind": "fixture-artwork",
+      "path": "patterns/ProductionEssentialsPaletteList/viewport=tablet;state=collapsed/palettes/palette-palette-core/swatches/swatch-1",
+      "field": "fill",
+      "value": "#E3EBF6"
+    },
+    {
+      "kind": "fixture-artwork",
+      "path": "patterns/ProductionEssentialsPaletteList/viewport=tablet;state=collapsed/palettes/palette-palette-core/swatches/swatch-2",
+      "field": "fill",
+      "value": "#4F5969"
+    },
+    {
+      "kind": "fixture-artwork",
+      "path": "patterns/ProductionEssentialsPaletteList/viewport=tablet;state=collapsed/palettes/palette-palette-core/swatches/swatch-3",
+      "field": "fill",
+      "value": "#FFFFFF"
+    },
+    {
+      "kind": "fixture-artwork",
+      "path": "patterns/ProductionEssentialsPaletteList/viewport=tablet;state=collapsed/palettes/palette-palette-core/swatches/swatch-4",
+      "field": "fill",
+      "value": "#005EFF"
+    },
+    {
+      "kind": "fixture-artwork",
+      "path": "patterns/ProductionEssentialsPaletteList/viewport=tablet;state=collapsed/palettes/palette-palette-accent/swatches/swatch-0",
+      "field": "fill",
+      "value": "#B86769"
+    },
+    {
+      "kind": "fixture-artwork",
+      "path": "patterns/ProductionEssentialsPaletteList/viewport=tablet;state=collapsed/palettes/palette-palette-accent/swatches/swatch-1",
+      "field": "fill",
+      "value": "#FFF56D"
+    },
+    {
+      "kind": "fixture-artwork",
+      "path": "patterns/ProductionEssentialsPaletteList/viewport=tablet;state=collapsed/palettes/palette-palette-accent/swatches/swatch-2",
+      "field": "fill",
+      "value": "#CE9484"
+    },
+    {
+      "kind": "fixture-artwork",
+      "path": "patterns/ProductionEssentialsPaletteList/viewport=tablet;state=expanded/palettes/palette-palette-core/swatches/swatch-0",
+      "field": "fill",
+      "value": "#0C284F"
+    },
+    {
+      "kind": "fixture-artwork",
+      "path": "patterns/ProductionEssentialsPaletteList/viewport=tablet;state=expanded/palettes/palette-palette-core/swatches/swatch-1",
+      "field": "fill",
+      "value": "#E3EBF6"
+    },
+    {
+      "kind": "fixture-artwork",
+      "path": "patterns/ProductionEssentialsPaletteList/viewport=tablet;state=expanded/palettes/palette-palette-core/swatches/swatch-2",
+      "field": "fill",
+      "value": "#4F5969"
+    },
+    {
+      "kind": "fixture-artwork",
+      "path": "patterns/ProductionEssentialsPaletteList/viewport=tablet;state=expanded/palettes/palette-palette-core/swatches/swatch-3",
+      "field": "fill",
+      "value": "#FFFFFF"
+    },
+    {
+      "kind": "fixture-artwork",
+      "path": "patterns/ProductionEssentialsPaletteList/viewport=tablet;state=expanded/palettes/palette-palette-core/swatches/swatch-4",
+      "field": "fill",
+      "value": "#005EFF"
+    },
+    {
+      "kind": "fixture-artwork",
+      "path": "patterns/ProductionEssentialsPaletteList/viewport=tablet;state=expanded/palettes/palette-palette-accent/color-table/color-0/preview-cell/preview",
+      "field": "fill",
+      "value": "#B86769"
+    },
+    {
+      "kind": "fixture-artwork",
+      "path": "patterns/ProductionEssentialsPaletteList/viewport=tablet;state=expanded/palettes/palette-palette-accent/color-table/color-1/preview-cell/preview",
+      "field": "fill",
+      "value": "#FFF56D"
+    },
+    {
+      "kind": "fixture-artwork",
+      "path": "patterns/ProductionEssentialsPaletteList/viewport=tablet;state=expanded/palettes/palette-palette-accent/color-table/color-2/preview-cell/preview",
+      "field": "fill",
+      "value": "#CE9484"
+    },
+    {
+      "kind": "fixture-artwork",
       "path": "patterns/ProductionEssentialsPaletteList/viewport=mobile;state=collapsed/palettes/palette-palette-core/swatches/swatch-0",
       "field": "fill",
       "value": "#0C284F"

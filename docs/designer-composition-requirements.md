@@ -1,10 +1,12 @@
 # Designer composition requirements
 
-Reviewed **6 November 2026** against the locally bundled **Fondue 13.11.1** inventory: **54 component families** across components, charts and rich text. Variants and compound parts are grouped under their family; the updated bundle contains 276 component sets.
+Reviewed **25 November 2026** against the locally bundled **Fondue 13.11.1** inventory: **54 component families** across components, charts and rich text. Variants and compound parts are grouped under their family; the updated bundle contains 276 component sets.
 
 The goal is that a designer can build a realistic screen with linked library instances: add the segments they need, arrange their own list items, and put the appropriate form or components inside a flyout. They should be able to do this without detaching the surrounding component.
 
-This requirements overview is based on the current source anatomy and designer workflows. It covers **21 families that need editable composition when offered as linked containers**, **3 chart helpers needing a composition/data decision**, and **30 families served by properties, data or runtime configuration**. All 21 required families are implemented and installed in the live library. Native checks cover linked insertion, required slot regions in 635 matching source variants and the structured editing helpers. See the [implementation checklist](slot-implementation-checklist.md) for the separate code, native and published-consumer status.
+This requirements overview is based on the current source anatomy and designer workflows. The registry contains **21 configured slot families, 20 fixed families, 11 data-driven families and 2 code-only families**. The existing 21 configured families are implemented and installed in the live library; the recorded native checks cover their required regions in **635 source variants**, linked insertion and structured editing helpers. See the [implementation checklist](slot-implementation-checklist.md) for the separate code, native and published-consumer status.
+
+A further **7 family candidates need conditional review**: TextInput, Textarea, AssetInput, Tag, and the ChartHeading, Legend and chart Tooltip helpers. These candidates remain within the fixed/data-driven counts above. They are not approved new slot families, implemented regions or additional native coverage. Accordion also has one unmodelled header-action region to review within its existing configured family. The plugin and generated overview show these reviews separately from slot availability.
 
 ## Recommended approach
 
@@ -60,9 +62,22 @@ For Box/Flex/Grid-style layouts, use a normal auto-layout frame with library var
 
 **Tabs and trees:** a collection slot alone is insufficient. Define the relationship between each tab and panel, and between each tree node and its children. Shared helpers should make these relationships easy to preserve.
 
+## Conditional composition reviews
+
+These four component families stay property-driven by default. Arbitrary source children identify a review boundary; they do not automatically require a new unrestricted slot.
+
+| Component family | Source-backed boundary | Review decision |
+|---|---|---|
+| **TextInput** | `TextFieldSlot` takes React children in named left/right regions ([source](https://github.com/Frontify/fondue/blob/ebcc9b8579a7f862f43a2732f5a5b9c3105e6796/packages/components/src/components/TextInput/TextInput.tsx#L187)) | Keep text and icon properties for ordinary inputs. Review compound adornments that a swap cannot express. |
+| **Textarea** | `Textarea.Slot` takes React children in decorator regions ([source](https://github.com/Frontify/fondue/blob/ebcc9b8579a7f862f43a2732f5a5b9c3105e6796/packages/components/src/components/Textarea/Textarea.tsx#L324)) | Keep value, placeholder and state properties. Review bounded action/decorator composition for a confirmed use case. |
+| **AssetInput** | Preview accepts at most four image/icon parts; Metadata takes React children ([preview](https://github.com/Frontify/fondue/blob/ebcc9b8579a7f862f43a2732f5a5b9c3105e6796/packages/components/src/components/AssetInput/AssetInputPreview.tsx#L9), [metadata](https://github.com/Frontify/fondue/blob/ebcc9b8579a7f862f43a2732f5a5b9c3105e6796/packages/components/src/components/AssetInput/AssetInputMetadata.tsx#L7)) | Preserve the four-part preview bound. Prefer media swaps/text properties; review richer metadata/actions without opening the whole input anatomy. |
+| **Tag** | Secondary and hover content accept React children ([source](https://github.com/Frontify/fondue/blob/ebcc9b8579a7f862f43a2732f5a5b9c3105e6796/packages/components/src/components/Tag/Tag.tsx#L59)) | Plain labels already use TEXT properties. Review only richer secondary/hover composition. |
+
+**Existing Accordion scope:** `Accordion.Slot` permits a named header action ([source](https://github.com/Frontify/fondue/blob/ebcc9b8579a7f862f43a2732f5a5b9c3105e6796/packages/components/src/components/Accordion/Accordion.tsx#L414)). Current contracts cover repeated items and expanded content. The header action is a separate scope review within the existing Accordion family, not an eighth additional family candidate.
+
 ## Chart helpers requiring a decision
 
-The existing generated policy report marks these as data-driven with no slot planned. This review makes their designer-editing needs explicit; the recommendations below are not implemented policy changes.
+These three helpers remain data-driven with **No slot planned**. Their conditional review metadata records the decision below without adding slot contracts or claiming implementation. ChartHeading accepts a rich title/icon ([source](https://github.com/Frontify/fondue/blob/ebcc9b8579a7f862f43a2732f5a5b9c3105e6796/packages/charts/src/components/ChartHeading/ChartHeading.tsx#L7)); Legend repeats series names ([source](https://github.com/Frontify/fondue/blob/ebcc9b8579a7f862f43a2732f5a5b9c3105e6796/packages/charts/src/components/common/components/Legend.tsx#L9)); chart Tooltip repeats typed data entries ([source](https://github.com/Frontify/fondue/blob/ebcc9b8579a7f862f43a2732f5a5b9c3105e6796/packages/charts/src/components/common/components/Tooltip/TooltipContent.tsx#L14)).
 
 | Component family | Designer need | Recommended approach | Slot decision |
 |---|---|---|---|

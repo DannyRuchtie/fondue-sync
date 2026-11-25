@@ -3288,3 +3288,326 @@ test("every required family inserts a linked editable composition; structured ed
   assert.equal(customText.characters, "Keep custom grid content");
   assert.equal((await engine.inspect()).counts.conflict ?? 0, 0);
 });
+
+test("responsive installer appends only missing native variants, retains historical drift and requires external rollback evidence", async () => {
+  const { installResponsivePacket } = await import("../src/responsive-install");
+  // @ts-ignore authored ESM
+  const { componentPropertyGroups } =
+    await import("../src/component-properties.mjs");
+  const { api } = mockApi(true);
+  const bundle = fixture();
+  const engine = new SyncEngine(api, bundle);
+  assert.equal((await engine.sync()).complete, true);
+  const recipe = bundle.recipes[0];
+  const set: any = await engine.resolve(
+    engine.index.assets["recipe:" + recipe.id].id,
+    "recipe",
+  );
+  const originalBaseline = JSON.parse(readMetadata(set, "applied"));
+  const originalChildren = [...set.children];
+  originalChildren[0].description = "Local designer description";
+  const beforeChildren = await Promise.all(
+    originalChildren.map((node: any) => snapshot(node)),
+  );
+  const variant = structuredClone(recipe.variants[0]);
+  variant.id = "tablet";
+  variant.props = { State: "Tablet" };
+  variant.root.width = 768;
+  variant.root.children![0].text = "Tablet copy";
+  recipe.variants.push(variant);
+  const groups = componentPropertyGroups(recipe, () => "unused").filter(
+    (g: any) => g.variantIds.includes(variant.id),
+  );
+  const packet: any = {
+    operation: "variant",
+    bundle,
+    recipeId: recipe.id,
+    variantId: variant.id,
+    labels: groups,
+  };
+  await assert.rejects(
+    installResponsivePacket(api, packet),
+    /Save the matching audit/,
+  );
+  const audit: any = await installResponsivePacket(api, {
+    ...packet,
+    auditOnly: true,
+  });
+  assert.equal(audit.nodes[0].applied, JSON.stringify(originalBaseline));
+  packet.externalRollbackReceipt = "/external/test-rollback-ledger.json";
+  const result: any = await installResponsivePacket(api, packet);
+  assert.equal(result.preservedHistoricalDrift, true);
+  assert.equal(set.children.length, originalChildren.length + 1);
+  for (let i = 0; i < originalChildren.length; i++)
+    assert.equal(await snapshot(originalChildren[i]), beforeChildren[i]);
+  const saved = JSON.parse(readMetadata(set, "applied"));
+  assert.deepEqual(
+    JSON.parse(saved.snapshot).children.slice(0, originalChildren.length),
+    JSON.parse(originalBaseline.snapshot).children,
+  );
+  assert.notEqual(
+    saved.snapshot,
+    await snapshot(set),
+    "Local drift must remain visible after the additive baseline merge",
+  );
+  const storedEngine = new SyncEngine(api, bundle);
+  assert.equal(storedEngine.index.fingerprint, engine.index.fingerprint);
+  assert.equal(storedEngine.index.release, engine.index.release);
+  const repeated: any = await installResponsivePacket(api, packet);
+  assert.equal(repeated.status, "already-installed");
+  assert.equal(set.children.length, originalChildren.length + 1);
+});
+
+test("responsive source support keeps customized canonical mains and routes only new responsive or already-supplemented instances", async () => {
+  const { installResponsiveSupport } =
+    await import("../src/responsive-support");
+  const { api } = mockApi(true);
+  const bundle = fixture();
+  const engine = new SyncEngine(api, bundle);
+  assert.equal((await engine.sync()).complete, true);
+  const recipe = bundle.recipes[0],
+    variant = recipe.variants[0];
+  const set: any = await engine.resolve(
+    engine.index.assets["recipe:" + recipe.id].id,
+    "recipe",
+  );
+  const main = set.children.find(
+    (n: any) => readMetadata(n, "variant") === variant.id,
+  );
+  main.children[0].remove();
+  const customized = await snapshot(set),
+    applied = readMetadata(set, "applied");
+  const result = await installResponsiveSupport(
+    api,
+    bundle,
+    recipe.id,
+    variant.id,
+    ["label"],
+    "/external/rollback.json",
+  );
+  assert.equal(result.status, "installed");
+  assert.equal(await snapshot(set), customized);
+  assert.equal(readMetadata(set, "applied"), applied);
+  const next = new SyncEngine(api, bundle);
+  const def: any = {
+    id: "instance",
+    name: "Instance",
+    kind: "componentInstance",
+    recipeId: recipe.id,
+    variantProps: variant.props,
+  };
+  const ordinary = await next.layer(def, api.currentPage);
+  assert.equal((await ordinary.getMainComponentAsync()).id, main.id);
+  next.useResponsiveSupport = true;
+  const responsive = await next.layer(
+    { ...def, id: "responsive", text: "Responsive copy" },
+    api.currentPage,
+  );
+  assert.equal((await responsive.getMainComponentAsync()).id, result.id);
+  const future = new SyncEngine(api, bundle);
+  await future.layer(
+    { ...def, id: "responsive", text: "Updated copy" },
+    api.currentPage,
+    responsive,
+  );
+  assert.equal((await responsive.getMainComponentAsync()).id, result.id);
+  await future.layer(def, api.currentPage, ordinary);
+  assert.equal((await ordinary.getMainComponentAsync()).id, main.id);
+  assert.equal(await snapshot(set), customized);
+  assert.equal(readMetadata(set, "applied"), applied);
+  const repeated = await installResponsiveSupport(
+    api,
+    bundle,
+    recipe.id,
+    variant.id,
+    ["label"],
+    "/external/rollback.json",
+  );
+  assert.equal(repeated.status, "already-installed");
+});
+
+test("responsive additions restore native auto-exposure changes on old variants before checking preservation", async () => {
+  const { installResponsivePacket } = await import("../src/responsive-install");
+  const { api } = mockApi(true);
+  const bundle = fixture();
+  const engine = new SyncEngine(api, bundle);
+  assert.equal((await engine.sync()).complete, true);
+  const recipe = bundle.recipes[0];
+  const set: any = await engine.resolve(
+    engine.index.assets["recipe:" + recipe.id].id,
+    "recipe",
+  );
+  const disabled = set.children.find(
+    (n: any) => readMetadata(n, "variant") === "disabled",
+  );
+  const oldInstance = disabled.createInstance();
+  set.children[0].appendChild(oldInstance);
+  oldInstance.isExposedInstance = false;
+  const before = await snapshot(set.children[0]);
+  const create = disabled.createInstance.bind(disabled);
+  disabled.createInstance = () => {
+    const instance = create();
+    let exposed = false;
+    Object.defineProperty(instance, "isExposedInstance", {
+      get: () => exposed,
+      set: (value) => {
+        exposed = value;
+        if (value) oldInstance.isExposedInstance = true;
+      },
+    });
+    return instance;
+  };
+  const variant = structuredClone(recipe.variants[0]);
+  variant.id = "tablet-exposure";
+  variant.props = { State: "Tablet" };
+  variant.root.children!.push({
+    id: "linked",
+    name: "Linked",
+    kind: "componentInstance",
+    recipeId: recipe.id,
+    variantProps: { State: "Disabled" },
+  });
+  recipe.variants.push(variant);
+  await installResponsivePacket(api, {
+    operation: "variant",
+    bundle,
+    recipeId: recipe.id,
+    variantId: variant.id,
+    externalRollbackReceipt: "/external/rollback.json",
+  });
+  assert.equal(oldInstance.isExposedInstance, false);
+  assert.equal(await snapshot(set.children[0]), before);
+});
+
+test("responsive zero-border token fills only the absent identity and preserves modes, variables and global release on repeat", async () => {
+  const { installResponsiveToken } = await import("../src/responsive-token");
+  const { api } = mockApi(true);
+  const bundle = fixture();
+  const engine = new SyncEngine(api, bundle);
+  assert.equal((await engine.sync()).complete, true);
+  const before = await Promise.all(
+    Object.values(engine.index.assets)
+      .filter((ref) => ref.kind === "token")
+      .map(async (ref) => [
+        ref.id,
+        await snapshot(await engine.resolve(ref.id, "token")),
+      ]),
+  );
+  const collection = await api.variables.getVariableCollectionByIdAsync(
+    engine.index.collections.Primitives,
+  );
+  const modes = JSON.stringify(collection!.modes);
+  // @ts-ignore controlled mock native discovery surface
+  api.variables.getLocalVariablesAsync = async () => [];
+  bundle.tokens.push({
+    id: "component-constant-border-width-0",
+    name: "component-constants/border-width/0",
+    type: "FLOAT",
+    collection: "Primitives",
+    values: { Value: 0 },
+    css: "0px",
+    scopes: ["STROKE_FLOAT"],
+  });
+  const first = await installResponsiveToken(
+    api,
+    bundle,
+    "/external/rollback.json",
+  );
+  assert.equal(first.status, "installed");
+  assert.equal(JSON.stringify(collection!.modes), modes);
+  for (const [id, saved] of before)
+    assert.equal(await snapshot(await engine.resolve(id, "token")), saved);
+  const variable = await api.variables.getVariableByIdAsync(first.id);
+  assert.deepEqual(variable!.valuesByMode, {
+    [collection!.modes[0].modeId]: 0,
+  });
+  variable!.setValueForMode(collection!.modes[0].modeId, 0.75);
+  const second = await installResponsiveToken(
+    api,
+    bundle,
+    "/external/rollback.json",
+  );
+  assert.equal(second.status, "already-managed");
+  assert.equal(second.id, first.id);
+  assert.equal(variable!.valuesByMode[collection!.modes[0].modeId], 0.75);
+  const stored = new SyncEngine(api, bundle);
+  assert.equal(stored.index.fingerprint, engine.index.fingerprint);
+  assert.equal(stored.index.release, engine.index.release);
+});
+
+test("anatomy overrides resolve fresh sibling text after native icon swaps rebase descendant IDs", async () => {
+  const { api } = mockApi(true);
+  const bundle = fixture();
+  bundle.icons = ["plus", "minus"].map((name) => ({
+    id: "icon:" + name,
+    name,
+    svg: '<svg width="16" height="16"/>',
+    source: name + ".svg",
+  }));
+  const variant = bundle.recipes[0].variants[0];
+  variant.root.children!.unshift({
+    id: "left-icon",
+    name: "Left icon",
+    kind: "instance",
+    iconId: "icon:plus",
+    width: 16,
+    height: 16,
+  });
+  const engine = new SyncEngine(api, bundle);
+  assert.equal((await engine.sync()).complete, true);
+  const style: any = api.createTextStyle();
+  style.fontName = { family: "Diatype", style: "Regular" };
+  style.fontSize = 14;
+  engine.index.assets["style:rebase-test"] = { id: style.id, kind: "style" };
+  variant.root.children!.find((n) => n.id === "label")!.textStyle =
+    "rebase-test";
+  const set: any = await engine.resolve(
+    engine.index.assets["recipe:" + bundle.recipes[0].id].id,
+    "recipe",
+  );
+  const main = set.children.find(
+    (n: any) => readMetadata(n, "variant") === variant.id,
+  );
+  const create = main.createInstance.bind(main);
+  let rebased: any;
+  main.createInstance = () => {
+    const instance = create();
+    const icon = instance.children.find(
+      (n: any) => readMetadata(n, "identity") === "left-icon",
+    );
+    const swap = icon.swapComponent.bind(icon);
+    icon.swapComponent = (target: any) => {
+      swap(target);
+      const stale = instance.children.find(
+        (n: any) => readMetadata(n, "identity") === "label",
+      );
+      stale.setTextStyleIdAsync = async () => {
+        throw Error("Stale native TEXT handle after sibling swap");
+      };
+      stale.remove();
+      rebased = api.createText();
+      rebased.name = "Rebased label";
+      writeMetadata(rebased, "identity", "label");
+      instance.appendChild(rebased);
+    };
+    return instance;
+  };
+  const instance = await engine.layer(
+    {
+      id: "rebase-test",
+      name: "Rebase test",
+      kind: "componentInstance",
+      recipeId: bundle.recipes[0].id,
+      variantProps: variant.props,
+      instanceOverrides: {
+        "left-icon": { iconId: "icon:minus" },
+        label: { text: "Fresh sibling" },
+      },
+    },
+    api.currentPage,
+  );
+  assert.ok(rebased);
+  assert.equal(rebased.parent.id, instance.id);
+  assert.equal(rebased.characters, "Fresh sibling");
+  assert.equal(rebased.textStyleId, style.id);
+});

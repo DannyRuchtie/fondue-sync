@@ -135,6 +135,13 @@ export type Recipe = {
   };
   variants: { id: string; props: Record<string, string>; root: Layer }[];
 };
+export type CompositionReview = {
+  regions: string[];
+  reason: string;
+  preferredApproach: string;
+  source: { path: string; line: number }[];
+};
+
 export type Bundle = {
   schemaVersion: 1;
   release: string;
@@ -176,6 +183,8 @@ export type Bundle = {
     }[];
     recipeIds: string[];
     entryRecipeId?: string;
+    conditionalReview?: CompositionReview;
+    scopeReview?: CompositionReview;
   }[];
   gaps: any[];
   fingerprint: string;

@@ -1,5 +1,9 @@
 import type { Bundle, Recipe } from "./schema";
-import { Presentation, type PresentationIndex } from "./presentation";
+import {
+  Presentation,
+  managedPageKey,
+  type PresentationIndex,
+} from "./presentation";
 import {
   familyDocumentation,
   profileCaption,
@@ -281,7 +285,7 @@ export async function planCuratedGalleries(
         });
     }
     for (const name of [group.consumerPage, group.masterPage]) {
-      const id = index.pages[name];
+      const id = index.pages[managedPageKey(index, name)];
       if (id) {
         const page = await api.getNodeByIdAsync(id);
         if (!page || page.type !== "PAGE")
@@ -295,7 +299,10 @@ export async function planCuratedGalleries(
   }
   const moves = result.flatMap((group) =>
     group.assets
-      .filter((asset) => asset.pageId !== index.pages[group.masterPage])
+      .filter(
+        (asset) =>
+          asset.pageId !== index.pages[managedPageKey(index, group.masterPage)],
+      )
       .map((asset) => ({
         assetKey: asset.assetKey,
         nodeId: asset.nodeId,
@@ -447,17 +454,10 @@ export async function syncCuratedGalleries(
       "spacing-x-large",
     );
     const gallery = await ctx.frame("gallery/" + group.key + "/grid", body);
-    const guide = await ctx.frame(
+    const guide = await ctx.documentationPanel(
       "gallery/" + group.key + "/guide",
       body,
-      "",
-      "surface",
-    );
-    ctx.auto(
-      guide,
-      "VERTICAL",
-      "component-constant-spacing-0",
-      "spacing-medium",
+      360,
     );
     const recipes = bundle.recipes.filter((r) =>
       group.recipeIds.includes(r.id),
