@@ -118,6 +118,8 @@ export type Recipe = {
   /** Authorizes owned primitive-to-base-instance composition upgrades beneath stable mains. */
   compositionPolicy?: 1;
   componentPropertyPolicy?: 2;
+  /** Present when this recipe is the native composition of a Storybook story. */
+  story?: { id: string; title: string; name: string; link: string };
   id: string;
   name: string;
   package: string;

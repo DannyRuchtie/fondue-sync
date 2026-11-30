@@ -17,7 +17,10 @@ const files = ["components", "charts", "rte"]
   .flatMap((pkg) => walk(path.join(source, "packages", pkg, "src/components")))
   .filter(
     (p) =>
-      /\.tsx?$/.test(p) && !/(tests|__tests__|stories|\.spec\.|\.ct\.)/.test(p),
+      /\.tsx?$/.test(p) &&
+      !/(?:^|\/)(?:tests|__tests__)(?:\/|$)|\.(?:stories|test|spec|ct)\./.test(
+        path.relative(source, p),
+      ),
   );
 // Resolve finite local type aliases without executing upstream code. Imported,
 // generic and open-ended types remain explicit exclusions, never false passes.

@@ -3732,3 +3732,102 @@ test("compatible update still blocks missing managed assets before changing the 
   assert.ok(result.errors.some((e) => e.includes("Update stopped")));
   assert.equal(nodes.size, before);
 });
+
+async function storyFixture() {
+  const bundle = structuredClone(releaseBundle) as unknown as Bundle;
+  const ids = new Set(
+    bundle.recipes.filter((recipe) => recipe.story).map((recipe) => recipe.id),
+  );
+  const dependencies = (node: any) => {
+    if (node.recipeId) ids.add(node.recipeId);
+    for (const child of node.children ?? []) dependencies(child);
+  };
+  let count = -1;
+  while (count !== ids.size) {
+    count = ids.size;
+    for (const recipe of bundle.recipes)
+      if (ids.has(recipe.id))
+        for (const variant of recipe.variants) dependencies(variant.root);
+  }
+  bundle.recipes = bundle.recipes.filter((recipe) => ids.has(recipe.id));
+  const iconIds = new Set<string>();
+  const walk = (node: any) => {
+    if (node.iconId) iconIds.add(node.iconId);
+    for (const override of Object.values(node.instanceOverrides ?? {}))
+      if ((override as any).iconId) iconIds.add((override as any).iconId);
+    for (const child of node.children ?? []) walk(child);
+  };
+  bundle.recipes.forEach((recipe) =>
+    recipe.variants.forEach((variant) => walk(variant.root)),
+  );
+  bundle.icons = bundle.icons.filter((icon) => iconIds.has(icon.id));
+  bundle.examples = [];
+  bundle.inventory = [];
+  bundle.gaps = [];
+  const mock = mockApi(true);
+  const previous = structuredClone(bundle);
+  previous.recipes = previous.recipes.filter((recipe) => !recipe.story);
+  const engine = new SyncEngine(mock.api, previous);
+  const report = await engine.sync();
+  assert.equal(report.complete, true, report.errors.join("\n"));
+  engine.bundle = bundle;
+  return { ...mock, engine, bundle };
+}
+test("story installation adds only missing stories and leaves existing library parts untouched", async () => {
+  const { engine, bundle } = await storyFixture();
+  engine.index.fingerprint = "previous-reviewed-file";
+  engine.save();
+  const stories = bundle.recipes.filter((recipe) => recipe.story);
+  assert.ok(stories.length >= 11);
+  const refs = structuredClone(engine.index.assets);
+  const before = new Map<string, string>();
+  for (const [id, ref] of Object.entries(refs)) {
+    const asset = await engine.resolve(ref.id, ref.kind);
+    before.set(id, await snapshot(asset));
+  }
+  const installed = await engine.installStories();
+  assert.equal(installed.complete, true, installed.errors.join("\n"));
+  assert.equal(installed.createdRecipeIds.length, stories.length);
+  assert.equal(engine.index.fingerprint, "previous-reviewed-file");
+  for (const [id, ref] of Object.entries(refs)) {
+    assert.deepEqual(engine.index.assets[id], ref, id);
+    const asset = await engine.resolve(ref.id, ref.kind);
+    assert.equal(await snapshot(asset), before.get(id), id);
+  }
+  const repeated = await engine.installStories();
+  assert.equal(repeated.complete, true, repeated.errors.join("\n"));
+  assert.equal(repeated.createdRecipeIds.length, 0);
+});
+test("story installation stops when a required library part is missing", async () => {
+  const { engine, bundle } = await storyFixture();
+  const part = engine.index.assets["recipe:components/Card.Title"];
+  assert.ok(part);
+  delete engine.index.assets["recipe:components/Card.Title"];
+  const installed = await engine.installStories();
+  assert.equal(installed.complete, false);
+  assert.equal(installed.createdRecipeIds.length, 0);
+  assert.match(installed.errors.join("\n"), /Card.*Title|first/);
+  assert.ok(bundle.recipes.some((recipe) => recipe.story));
+});
+
+test("story retry preserves a locally edited pending story and its baseline", async () => {
+  const { engine } = await storyFixture();
+  const initial = await engine.installStories();
+  assert.equal(initial.complete, true, initial.errors.join("\n"));
+  const ref = engine.index.assets["recipe:" + initial.createdRecipeIds[0]];
+  const story = await engine.resolve(ref.id, ref.kind);
+  const baseline = JSON.parse(readMetadata(story, "applied"));
+  baseline.definition = JSON.stringify({
+    ...JSON.parse(baseline.definition),
+    pending: true,
+  });
+  const saved = JSON.stringify(baseline);
+  writeMetadata(story, "applied", saved);
+  story.name = "Keep this local edit";
+
+  const repeated = await engine.installStories();
+  assert.equal(repeated.complete, false);
+  assert.match(repeated.errors.join("\n"), /Pending story has local changes/);
+  assert.equal(readMetadata(story, "applied"), saved);
+  assert.equal(story.name, "Keep this local edit");
+});

@@ -409,7 +409,18 @@
       "components/Card.ActionButton",
       "components/Card.BannerImage",
       "components/Card.ThumbnailImage",
-      "components/Card.Editable"
+      "components/Card.Editable",
+      "components/Card/stories/Default",
+      "components/Card/stories/WithBadges",
+      "components/Card/stories/SmallBannerWithImages",
+      "components/Card/stories/SmallBannerWithIcon",
+      "components/Card/stories/BannerIconWithThumbnail",
+      "components/Card/stories/WithThumbnailImage",
+      "components/Card/stories/MultipleBannerImages",
+      "components/Card/stories/WithoutBanner",
+      "components/Card/stories/LinkOnly",
+      "components/Card/stories/NonInteractive",
+      "components/Card/stories/FullExample"
     ],
     "entryRecipeId": "components/Card.Editable"
   },

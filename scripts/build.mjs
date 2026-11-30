@@ -33,8 +33,8 @@ await writeFile(
   "dist/manifest.json",
   JSON.stringify(
     {
-      name: "Fondue Sync",
-      id: "fondue-sync-development",
+      name: "Fondue Sync (stories)",
+      id: "fondue-sync-stories-development",
       api: "1.0.0",
       main: "code.js",
       ui: "ui.html",

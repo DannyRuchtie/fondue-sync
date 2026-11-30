@@ -102,6 +102,82 @@
       #checkpoint {
         font-size: 11px;
       }
+      .card-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .state {
+        font-size: 11px;
+        padding: 2px 8px;
+        border-radius: 20px;
+        border: 1px solid #bbb;
+      }
+      .state[data-state="ok"] {
+        border-color: #1a7f37;
+        color: #1a7f37;
+      }
+      .state[data-state="changes"] {
+        border-color: #bf8700;
+        color: #9a6700;
+      }
+      .state[data-state="empty"] {
+        border-color: #666;
+      }
+      .small {
+        font-size: 11px;
+      }
+      h2 {
+        font-size: 14px;
+        margin: 0 0 6px;
+      }
+      .step button {
+        width: 100%;
+      }
+      .steps {
+        list-style: none;
+        margin: 8px 0;
+        padding: 0;
+        display: grid;
+        gap: 10px;
+      }
+      .steps li {
+        display: grid;
+        gap: 3px;
+      }
+      .steps button {
+        text-align: left;
+      }
+      .more {
+        margin: 16px 0;
+      }
+      .more summary {
+        font-weight: 600;
+        margin-bottom: 8px;
+      }
+      .tool {
+        margin: 12px 0;
+      }
+      .tool button {
+        width: 100%;
+      }
+      .more details {
+        margin: 12px 0;
+      }
+      #result-counts {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 2px 12px;
+        margin: 8px 0;
+      }
+      #result-counts dt {
+        font-weight: 600;
+        text-align: right;
+      }
+      #result-counts dd {
+        margin: 0;
+      }
       [hidden] {
         display: none !important;
       }
@@ -199,167 +275,212 @@
         <p id="progress-timing" class="muted"></p>
         <p id="checkpoint" role="status" class="muted"></p>
       </div>
+
       <div class="card">
-        <strong>Library file</strong>
+        <div class="card-head">
+          <strong>Your library</strong>
+          <span class="state" id="state-badge" data-state="unknown"
+            >Checking…</span
+          >
+        </div>
         <p id="status" class="muted">
           Open a dedicated Fondue library Design file.
         </p>
+        <div id="counts" class="muted small"></div>
+      </div>
+
+      <div class="card step" id="first-run" hidden>
+        <h2>Start here</h2>
         <p class="muted">
-          Components are grouped by category and family, such as Buttons /
-          Button. Enable Show subfolders in Assets to browse these folders.
+          This file has no Fondue library yet. Import creates the variables,
+          styles, icons and components.
         </p>
-        <div id="counts"></div>
+        <button class="primary" data-action="import">Import Fondue</button>
       </div>
-      <button class="primary" data-action="import">Import Fondue</button>
-      <div class="row">
-        <button data-action="organize">Organize components</button>
+
+      <div class="card step" id="update-flow">
+        <h2>Update the library</h2>
+        <ol class="steps">
+          <li>
+            <button data-action="compare">1 · Check for changes</button>
+            <span class="muted"
+              >Shows what would change. Nothing is changed yet.</span
+            >
+          </li>
+          <li>
+            <button data-action="update">2 · Apply update</button>
+            <span class="muted"
+              >Applies the changes. A recovery version is saved first.</span
+            >
+          </li>
+          <li>
+            <button data-action="validate">3 · Verify result</button>
+            <span class="muted"
+              >Checks that the library matches the release.</span
+            >
+          </li>
+        </ol>
+        <p class="muted small">
+          Then publish the library through Figma. Designers accept the update in
+          their own files.
+        </p>
       </div>
-      <p class="muted">
-        Organize applies category folders, arranges source components and adds
-        missing linked overview previews, preserving existing component styling
-        and content.
-      </p>
-      <div class="row">
-        <button data-action="compare">Compare</button
-        ><button data-action="update">Update library</button
-        ><button data-action="validate">Validate</button>
+
+      <div class="card step">
+        <h2>Add Storybook stories</h2>
+        <p class="muted">
+          Adds the available Card pilot stories to the source components as
+          reusable Figma components. The plugin saves a recovery version first.
+        </p>
+        <button class="primary" data-action="install-stories">
+          Add stories
+        </button>
+        <p id="story-result" class="muted"></p>
       </div>
-      <button data-action="update-compatible">
-        Update compatible assets · preserve local edits
-      </button>
-      <p class="muted">
-        This option preserves conflicted assets and dependent recipes. Existing
-        examples and guide copy stay unchanged; missing overview previews are
-        added where safe. Unresolved differences remain reported.
-      </p>
-      <p class="muted">
-        Import and Update first save a recovery version. If interrupted, close
-        the plugin and restore the matching “Before Fondue” version in Figma’s
-        Version History. Restoring affects the whole file, including later edits
-        by collaborators.
-      </p>
+
+      <div class="card" id="result" hidden>
+        <h2>Result</h2>
+        <p id="result-headline"></p>
+        <dl id="result-counts"></dl>
+        <p id="result-next" class="muted"></p>
+      </div>
       <div id="log" aria-live="polite"></div>
-      <details>
-        <summary>Compose with slots</summary>
-        <button data-action="install-compositions">
-          Install missing editable components
-        </button>
-        <p class="muted">
-          Adds editable components using existing library variables, styles and
-          linked parts. Existing components and their local changes are reused.
-          A recovery version is saved first.
-        </p>
-        <label
-          >Editable component
-          <select id="composition-entry"></select
-        ></label>
-        <button data-action="compose-insert-family">
-          Insert editable component
-        </button>
-        <p>
-          Select a control, row or cell on the canvas. These actions edit its
-          contents.
-        </p>
-        <label
-          >Segments
-          <input
-            id="segment-count"
-            type="number"
-            min="2"
-            max="10"
-            value="5"
-            style="width: 64px"
-        /></label>
-        <div class="row">
-          <button data-action="compose-insert-segments">Insert control</button>
-          <button data-action="compose-add-segment">Add segment</button>
-          <button data-action="compose-select-segment">Select segment</button>
+
+      <details class="more">
+        <summary>More tools</summary>
+        <div class="tool">
+          <button data-action="organize">Organize into folders</button>
+          <p class="muted">
+            Groups components by category (Buttons / Button) and adds missing
+            overview previews. Keeps existing styling and content.
+          </p>
         </div>
-        <div class="row">
-          <button data-action="compose-insert-table">Insert table</button>
-          <button data-action="compose-add-row">Add row</button>
-          <button data-action="compose-add-column">Add column</button>
-        </div>
-        <button data-action="compose-match-column-width">
-          Match column width
-        </button>
-        <div class="row">
-          <button data-action="compose-add-radio">Add radio option</button
-          ><button data-action="compose-select-radio">
-            Select radio option
+        <div class="tool">
+          <button data-action="update-compatible">
+            Update, keep my local edits
           </button>
+          <p class="muted">
+            Like Apply update, but skips anything that was edited in this file.
+            Skipped items stay listed in the result.
+          </p>
         </div>
-        <div class="row">
-          <button data-action="compose-add-tab-pair">Add tab pair</button
-          ><button data-action="compose-select-tab-pair">
-            Select tab pair
+        <details>
+          <summary>Editable components (slots)</summary>
+          <button data-action="install-compositions">
+            Install missing editable components
           </button>
-        </div>
-        <div class="row">
-          <button data-action="compose-add-tree-child">Add tree child</button
-          ><button data-action="compose-add-tree-sibling">
-            Add tree sibling
+          <p class="muted">
+            Adds editable components using existing library variables, styles
+            and linked parts. Existing components and their local changes are
+            reused. A recovery version is saved first.
+          </p>
+          <label
+            >Editable component
+            <select id="composition-entry"></select
+          ></label>
+          <button data-action="compose-insert-family">
+            Insert editable component
           </button>
-        </div>
-        <div class="row">
-          <button data-action="compose-add-grid-cell">Add grid cell</button
-          ><button data-action="compose-reflow-grid">Reflow grid</button>
-        </div>
-        <p class="muted">
-          Resize a cell, then use Match column width to apply that width to its
-          column. Insert actions require the editable components to be installed
-          in this library.
-        </p>
-        <p id="composition-result" role="status" aria-live="polite"></p>
+          <p>
+            Select a control, row or cell on the canvas. These actions edit its
+            contents.
+          </p>
+          <label
+            >Segments
+            <input
+              id="segment-count"
+              type="number"
+              min="2"
+              max="10"
+              value="5"
+              style="width: 64px"
+          /></label>
+          <div class="row">
+            <button data-action="compose-insert-segments">
+              Insert control
+            </button>
+            <button data-action="compose-add-segment">Add segment</button>
+            <button data-action="compose-select-segment">Select segment</button>
+          </div>
+          <div class="row">
+            <button data-action="compose-insert-table">Insert table</button>
+            <button data-action="compose-add-row">Add row</button>
+            <button data-action="compose-add-column">Add column</button>
+          </div>
+          <button data-action="compose-match-column-width">
+            Match column width
+          </button>
+          <div class="row">
+            <button data-action="compose-add-radio">Add radio option</button
+            ><button data-action="compose-select-radio">
+              Select radio option
+            </button>
+          </div>
+          <div class="row">
+            <button data-action="compose-add-tab-pair">Add tab pair</button
+            ><button data-action="compose-select-tab-pair">
+              Select tab pair
+            </button>
+          </div>
+          <div class="row">
+            <button data-action="compose-add-tree-child">Add tree child</button
+            ><button data-action="compose-add-tree-sibling">
+              Add tree sibling
+            </button>
+          </div>
+          <div class="row">
+            <button data-action="compose-add-grid-cell">Add grid cell</button
+            ><button data-action="compose-reflow-grid">Reflow grid</button>
+          </div>
+          <p class="muted">
+            Resize a cell, then use Match column width to apply that width to
+            its column. Insert actions require the editable components to be
+            installed in this library.
+          </p>
+          <p id="composition-result" role="status" aria-live="polite"></p>
+        </details>
+        <details>
+          <summary>Component composition overview</summary>
+          <p class="muted">
+            Generator coverage and candidate content regions. This is separate
+            from the file's sync and publication state.
+          </p>
+          <p id="composition-review-summary" class="muted"></p>
+          <label
+            >Find component <input id="composition-search" type="search"
+          /></label>
+          <p>
+            <a
+              href="https://github.com/DannyRuchtie/fondue-sync/blob/main/recipes/composition-policies.json"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Maintain composition policies</a
+            >
+          </p>
+          <div style="overflow: auto">
+            <table>
+              <thead>
+                <tr>
+                  <th>Component</th>
+                  <th>Regions</th>
+                  <th>Status</th>
+                  <th>Conditional review</th>
+                </tr>
+              </thead>
+              <tbody id="composition-rows"></tbody>
+            </table>
+          </div>
+        </details>
+        <details>
+          <summary>Coverage and limitations</summary>
+          <pre id="gaps"></pre>
+        </details>
       </details>
-      <details>
-        <summary>Component composition overview</summary>
-        <p class="muted">
-          Generator coverage and candidate content regions. This is separate
-          from the file's sync and publication state.
-        </p>
-        <p id="composition-review-summary" class="muted"></p>
-        <label
-          >Find component <input id="composition-search" type="search"
-        /></label>
-        <p>
-          <a
-            href="https://github.com/DannyRuchtie/fondue-sync/blob/main/recipes/composition-policies.json"
-            target="_blank"
-            rel="noopener noreferrer"
-            >Maintain composition policies</a
-          >
-        </p>
-        <div style="overflow: auto">
-          <table>
-            <thead>
-              <tr>
-                <th>Component</th>
-                <th>Regions</th>
-                <th>Status</th>
-                <th>Conditional review</th>
-              </tr>
-            </thead>
-            <tbody id="composition-rows"></tbody>
-          </table>
-        </div>
-      </details>
-      <details>
-        <summary>Coverage and limitations</summary>
-        <pre id="gaps"></pre>
-      </details>
-      <p class="muted">
-        Publish this file through Figma’s library publishing flow. Designers
-        enable the published library in their own files and accept updates
-        there.
+      <p class="muted small">
+        Recovery: if an update is interrupted, close the plugin and restore the
+        matching “Before Fondue” version in Figma’s Version History. Restoring
+        affects the whole file, including later edits by collaborators.
       </p>
-      <details>
-        <summary>Future: connected prototypes</summary>
-        <p>
-          Screen → real Fondue code and Frontify data is a later phase. This
-          plugin currently builds and updates library assets.
-        </p>
-      </details>
     </section>
     <section id="push-panel" role="tabpanel" aria-labelledby="push-tab" hidden>
       <p>
@@ -639,6 +760,44 @@
         }
       }
       el("composition-search").oninput = showComposition;
+      const COUNT_LABELS = {
+        update: ["To update", "Will change when you apply the update."],
+        create: ["New", "Will be added."],
+        conflict: ["Edited here", "Changed in this file; kept as is."],
+        missing: ["Missing", "Expected in this file but not found."],
+        archived: ["Removed upstream", "No longer in Fondue; kept here."],
+        retained: ["Kept", "Left untouched."],
+        overviewPending: [
+          "Previews to add",
+          "Overview previews not yet added.",
+        ],
+      };
+      function showResult(r) {
+        const counts = r.counts ?? {};
+        const problems = (r.errors?.length ?? 0) + (counts.conflict ?? 0);
+        el("result").hidden = false;
+        el("result-headline").textContent = r.complete
+          ? "Everything matches the release."
+          : r.errors?.length
+            ? r.errors.length + " problem(s) need attention before updating."
+            : "Review the changes below before applying the update.";
+        el("result-counts").replaceChildren();
+        for (const [key, count] of Object.entries(counts)) {
+          if (!count) continue;
+          const [label, hint] = COUNT_LABELS[key] ?? [key, ""];
+          const dt = document.createElement("dt");
+          dt.textContent = String(count);
+          const dd = document.createElement("dd");
+          dd.textContent = label + (hint ? " · " + hint : "");
+          el("result-counts").appendChild(dt);
+          el("result-counts").appendChild(dd);
+        }
+        el("result-next").textContent = r.complete
+          ? "Next: publish the library through Figma."
+          : problems
+            ? "Tip: “Update, keep my local edits” under More tools skips edited items. To add only the stories, use “Add stories”."
+            : "Next: apply the update, then verify it.";
+      }
       function buttons(disabled) {
         document
           .querySelectorAll("#sync-panel button")
@@ -723,13 +882,32 @@
               "Previous update errors:\n" + m.lastErrors.join("\n");
           el("release").textContent =
             "Fondue " + m.release + " · " + m.fingerprint.slice(0, 8);
-          el("status").textContent = m.applied
-            ? (m.appliedFingerprint === m.fingerprint
-                ? "Managed bundle synchronized: "
-                : "Changes available; last managed sync: ") + m.applied
-            : m.hasManagedAssets
-              ? "Import started. Compare and Update library to resume."
-              : "Ready to import into this file.";
+          const state =
+            !m.hasManagedAssets && !m.applied
+              ? "empty"
+              : m.applied && m.appliedFingerprint === m.fingerprint
+                ? "ok"
+                : "changes";
+          el("status").textContent =
+            state === "empty"
+              ? "Not imported yet. This file has no Fondue library."
+              : state === "ok"
+                ? "Up to date with Fondue " + m.applied + "."
+                : m.applied
+                  ? "Changes are available. Last synced: Fondue " +
+                    m.applied +
+                    ". Use “Check for changes” to see them."
+                  : "An import was started. Check for changes, then apply the update to continue.";
+          el("state-badge").textContent =
+            state === "empty"
+              ? "Not imported"
+              : state === "ok"
+                ? "Up to date"
+                : "Changes available";
+          if (el("state-badge").dataset)
+            el("state-badge").dataset.state = state;
+          el("first-run").hidden = state !== "empty";
+          el("update-flow").hidden = state === "empty";
           el("counts").textContent =
             `${m.counts.tokens} variables · ${m.counts.styles} styles · ${m.counts.icons} icons · ${m.counts.recipes} component sets`;
           el("gaps").textContent = JSON.stringify(m.gaps, null, 2);
@@ -746,6 +924,21 @@
         if (m.type === "composition-result") {
           el("composition-result").textContent = m.message;
           el("progress").textContent = "Composition updated";
+        }
+        if (m.type === "story-install-report") {
+          el("story-result").textContent = m.report.complete
+            ? "Stories installed: " +
+              m.report.createdRecipeIds.length +
+              " added, " +
+              m.report.resumedRecipeIds.length +
+              " resumed. Review them in Library masters - Components."
+            : m.report.errors.join("\n");
+          el("progress").textContent =
+            "Story installation: " +
+            m.report.createdRecipeIds.length +
+            " created, " +
+            m.report.resumedRecipeIds.length +
+            " resumed.";
         }
         if (m.type === "composition-install-report") {
           el("composition-result").textContent = m.report.complete
@@ -795,6 +988,7 @@
               ]
                 .filter(Boolean)
                 .join("\n");
+          showResult(r);
           el("log").replaceChildren();
           const pre = document.createElement("pre");
           pre.textContent = JSON.stringify(
@@ -807,7 +1001,12 @@
             null,
             2,
           );
-          el("log").appendChild(pre);
+          const details = document.createElement("details");
+          const summary = document.createElement("summary");
+          summary.textContent = "Technical details";
+          details.appendChild(summary);
+          details.appendChild(pre);
+          el("log").appendChild(details);
           for (const action of r.actions.filter(
             (a) => a.action === "conflict" || a.action === "missing",
           )) {

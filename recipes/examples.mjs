@@ -1872,8 +1872,15 @@ export function normalizeProductionComposition(root, family = "") {
           20: "x-large",
           24: "xx-large",
         }[node.fontSize] ?? "medium";
+      // The original text colour lives on the Text component's `color` variant.
+      // Keeping its fill binding would paint the instance frame, hiding the text.
+      const {
+        bindings: _textBindings,
+        fill: _textFill,
+        ...frame
+      } = geometry(node);
       return {
-        ...geometry(node),
+        ...frame,
         kind: "componentInstance",
         componentName: "Text",
         componentRole: "text",

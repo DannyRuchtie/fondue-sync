@@ -1,6 +1,7 @@
 import { componentPropertyGroups } from "./component-properties.mjs";
 import { contentContainer, ensureContentSlot } from "./slots";
 import { installCompositions } from "./install-compositions";
+import { installStories } from "./install-stories";
 import {
   applyApprovedImageMigration,
   imageMigrationProblems,
@@ -85,6 +86,9 @@ export type Report = {
 export class SyncEngine {
   async installCompositions(progress?: (message: string) => void) {
     return installCompositions(this, progress);
+  }
+  async installStories(progress?: (message: string) => void) {
+    return installStories(this, progress);
   }
   fontTimeoutMs = 15000;
   async fontRequest<T>(request: Promise<T>): Promise<T> {
@@ -1636,7 +1640,7 @@ export class SyncEngine {
     for (const item of adoption) write(item.node, "identity", item.identity);
     return adoption.map((item) => item.node.id);
   }
-  async applyRecipe(recipe: Recipe, set: any) {
+  async applyRecipe(recipe: Recipe, set: any, onValidated?: () => void) {
     await applyApprovedImageMigration(
       this.api,
       set,
@@ -1658,6 +1662,7 @@ export class SyncEngine {
       },
     );
     await this.recoverPendingRecipe(set, recipe);
+    onValidated?.();
     set.clipsContent = false;
     set.name = recipe.assetName ?? recipe.name;
     let description =

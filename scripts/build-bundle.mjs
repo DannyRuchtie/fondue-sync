@@ -1,3 +1,5 @@
+import { extractStories } from "./story-extract.mjs";
+import { buildStoryRecipes } from "../recipes/stories.mjs";
 import {
   componentCategory,
   componentAssetName,
@@ -416,6 +418,21 @@ export async function build(source = path.join(root, ".cache/release")) {
     "slot-layouts",
   ])
     slotRecipes.push(...(await import(`../recipes/${module}.mjs`)).default);
+  const stories = extractStories(
+    files(path.join(source, "packages/components/src/components")).filter((f) =>
+      /\.stories\.tsx$/.test(f),
+    ),
+    source,
+  );
+  const baseForStories = [
+    ...baseRecipes,
+    ...overrides,
+    ...mediaRecipes,
+    ...composableRecipes,
+    ...slotRecipes,
+    ...examplePatterns,
+  ];
+  const storyBuild = buildStoryRecipes(stories, baseForStories, icons);
   const recipes = [
     ...baseRecipes.filter(
       (r) => !families.has(normalize(r.package) + ":" + r.name.split("/")[0]),
@@ -425,6 +442,7 @@ export async function build(source = path.join(root, ".cache/release")) {
     ...composableRecipes,
     ...slotRecipes,
     ...examplePatterns,
+    ...storyBuild.recipes,
   ];
   for (const r of recipes) {
     const category = componentCategory(r);
@@ -467,6 +485,7 @@ export async function build(source = path.join(root, ".cache/release")) {
           read(path.relative(source, nested).split(path.sep).join("/"));
     }
     if (
+      !r.story &&
       !r.package.includes("fondue-sync") &&
       !inventory.some(
         (i) =>
@@ -526,7 +545,13 @@ export async function build(source = path.join(root, ".cache/release")) {
   const compoundMap = new Map();
   for (const file of files(
     path.join(source, "packages/components/src/components"),
-  ).filter((f) => /\.tsx?$/.test(f) && !/(tests|stories)/.test(f))) {
+  ).filter(
+    (f) =>
+      /\.tsx?$/.test(f) &&
+      !/(?:^|\/)(?:tests|__tests__)(?:\/|$)|\.(?:stories|test|spec|ct)\./.test(
+        path.relative(source, f),
+      ),
+  )) {
     const rel = path.relative(source, file).split(path.sep).join("/");
     for (const m of fs
       .readFileSync(file, "utf8")
@@ -544,14 +569,6 @@ export async function build(source = path.join(root, ".cache/release")) {
   const compounds = [...compoundMap.values()].sort((a, b) =>
     a.name.localeCompare(b.name, "en"),
   );
-  const stories = files(path.join(source, "packages/components/src/components"))
-    .filter((f) => /\.stories\.tsx$/.test(f))
-    .map((file) => ({
-      source: path.relative(source, file).split(path.sep).join("/"),
-      names: [
-        ...fs.readFileSync(file, "utf8").matchAll(/export\s+const\s+(\w+)/g),
-      ].map((m) => m[1]),
-    }));
   const bundle = {
     schemaVersion: 1,
     release: RELEASE,
@@ -626,6 +643,7 @@ export async function build(source = path.join(root, ".cache/release")) {
             "slot-collections",
             "slot-content",
             "slot-layouts",
+            "stories",
           ]
             .concat(
               fs.existsSync(additionalFile) ? ["additional-examples"] : [],
@@ -662,6 +680,10 @@ export async function build(source = path.join(root, ".cache/release")) {
     inventory,
     compounds,
     stories,
+    storyCoverage: {
+      rendered: storyBuild.recipes.map((r) => r.id),
+      skipped: storyBuild.skipped,
+    },
     gaps,
   };
   const imageCoverage = enrichImageReferences(

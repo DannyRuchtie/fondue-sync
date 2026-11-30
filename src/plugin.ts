@@ -82,6 +82,22 @@ figma.ui.onmessage = async (message: {
       post("composition-install-report", { report });
       return;
     }
+    if (message.type === "install-stories") {
+      post("progress", {
+        text: "Saving a recovery version before installing stories…",
+      });
+      const report = await withCheckpoint(
+        figma,
+        "update",
+        bundle.release,
+        async (checkpoint) => {
+          post("checkpoint", { checkpoint });
+          return engine.installStories((text) => post("progress", { text }));
+        },
+      );
+      post("story-install-report", { report });
+      return;
+    }
     if (message.type.startsWith("compose-")) {
       post(
         "composition-result",
