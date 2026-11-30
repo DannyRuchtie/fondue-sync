@@ -1,6 +1,6 @@
 # Push selected Fondue changes
 
-Fondue Sync has two tabs: **Sync** imports and updates the released library; **Push changes** proposes changes from the current selection to `Frontify/fondue` as a draft pull request.
+Fondue Sync has two tabs: **Sync** imports and updates the released library; **Push changes** proposes reviewed changes from the current selection as a draft pull request. Styles and tokens go to `Frontify/fondue`; the reviewed compact Card composition goes to `DannyRuchtie/fondue-sync`.
 
 ## Implementation and agent workstreams
 
@@ -51,6 +51,8 @@ Configuration:
 | Environment variable   | Purpose                                                                                        |
 | ---------------------- | ---------------------------------------------------------------------------------------------- |
 | `FONDUE_GITHUB_TOKEN`  | GitHub App installation or repository-scoped token; server-side only                           |
+| `FONDUE_SYNC_GITHUB_TOKEN` | A separate GitHub token scoped to the Fondue Sync repository for compact Card proposals; server-side only |
+| `FONDUE_SYNC_PUSH_BASE` | Fondue Sync target branch; defaults to `main` |
 | `FONDUE_SOURCE_ROOT`   | Fondue source checkout; defaults to sibling `../source`                                        |
 | `FONDUE_BASELINE_ROOT` | Pinned imported source; defaults to `.cache/release`                                           |
 | `FONDUE_PUSH_BASE`     | Target branch; defaults to `main`                                                              |
@@ -58,6 +60,17 @@ Configuration:
 | `FIGMA_ACCESS_TOKEN`   | Needed only for proposals that build new/changed tokens through the existing upstream pipeline |
 
 The development UI and manifest use `http://localhost:3848`. Keep that default port for this build. Published distribution requires a separately deployed authenticated service and an explicit manifest domain; this implementation is a desktop development workflow.
+
+## Compact Card structural proposal
+
+Start the same companion with `FONDUE_SYNC_GITHUB_TOKEN` configured for `DannyRuchtie/fondue-sync` (Contents and Pull requests write permissions). For only this workflow, a token for `Frontify/fondue` is not required. Keep the GitHub token in the companion environment; enter only the companion pairing secret in Figma.
+
+1. Open **Push changes → Propose a library variant** in a testing file with the published Fondue library available. **Insert compact Card proposal** creates a new selected wrapper containing an icon and no-icon specimen, with the verified linked ThumbnailIcon, variables and text styles. It doesn't modify library mains or existing layouts.
+2. Select just the **Card / Compact · proposal** wrapper and choose **Review selected object**. This first template deliberately rejects structural or visual edits to the proposal rather than guessing how to translate them. Moving the wrapper is fine. Generic specimen labels are not a data export of the design file.
+3. **Preview PR diff** reads the exact target branch and generates a deterministic insertion in `recipes/patterns.mjs`. The reviewed recipe adds a separate `Card / Compact` profile, thumbnail on/off and default/hover/active specimens. The route allows exactly this one recipe path; request input does not contain source code or choose a destination. No branch is created by previewing.
+4. Acknowledge the diff and choose **Create draft PR**. Selection changes invalidate review, and the companion rechecks the exact target and reviewed file before any GitHub write. The draft contains the authored recipe only: run `npm run verify` on the PR branch, include the generated artifacts, and verify both thumbnail states in Figma before merging. Build and sync the approved change, then publish separately if authorized.
+
+The proposal specimen does not itself install a reusable library component. Adding the PR recipe through the usual bundle pipeline preserves existing Card mains and instances; regional brand logos remain content choices, not variants.
 
 ## Token ownership and generated outputs
 

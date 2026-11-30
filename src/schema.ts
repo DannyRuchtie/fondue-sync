@@ -165,6 +165,8 @@ export type Bundle = {
     bindings?: any;
     documentation?: any;
   }[];
+  /** Formerly generated alternate viewports; keep existing archive identities, never render them. */
+  archivedExampleIds?: string[];
   fixtures?: Record<string, any>;
   inventory: any[];
   composition?: {

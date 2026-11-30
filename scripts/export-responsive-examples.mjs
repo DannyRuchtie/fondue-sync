@@ -239,7 +239,10 @@ for (const addition of manifest.patterns) {
     operations.push(packet);
   }
 }
-for (const exampleId of manifest.examples) {
+const activeExampleIds = manifest.examples.filter((id) =>
+  bundle.examples.some((example) => example.id === id),
+);
+for (const exampleId of activeExampleIds) {
   const example = bundle.examples.find((e) => e.id === exampleId);
   const subset = packetBundle([example.root]);
   subset.examples = [example];
@@ -322,7 +325,7 @@ await fs.writeFile(
     {
       runtimeBytes: Buffer.byteLength(runtime),
       originalExamples: manifest.originalExamples,
-      newExamples: manifest.examples,
+      newExamples: activeExampleIds,
       patternAdditions: manifest.patterns,
       files,
     },
@@ -338,6 +341,6 @@ console.log(
     maxCallBytes: Math.max(...files.map((f) => f.bytes)),
     maxCallCharacters: Math.max(...files.map((f) => f.characters ?? f.bytes)),
     variants: manifest.patterns.reduce((sum, r) => sum + r.variants.length, 0),
-    examples: manifest.examples.length,
+    examples: activeExampleIds.length,
   }),
 );

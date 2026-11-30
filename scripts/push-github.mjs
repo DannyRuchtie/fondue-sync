@@ -1,12 +1,16 @@
 import { createHash } from "node:crypto";
 
 export const REPOSITORY = "Frontify/fondue";
+export const SYNC_REPOSITORY = "DannyRuchtie/fondue-sync";
+export const COMPACT_RECIPE_PATH = "recipes/patterns.mjs";
 export function digest(value) {
   return createHash("sha256")
     .update(typeof value === "string" ? value : JSON.stringify(value))
     .digest("hex");
 }
-export function validPath(path) {
+export function validPath(path, repository = REPOSITORY) {
+  if (repository === SYNC_REPOSITORY) return path === COMPACT_RECIPE_PATH;
+  if (repository !== REPOSITORY) return false;
   return (
     typeof path === "string" &&
     !path.includes("\\") &&
@@ -23,8 +27,8 @@ export function createGitHubClient({
   repository = REPOSITORY,
   base = "main",
 }) {
-  if (repository !== REPOSITORY)
-    throw Error("Only Frontify/fondue is supported.");
+  if (![REPOSITORY, SYNC_REPOSITORY].includes(repository))
+    throw Error("Unsupported Fondue PR destination.");
   if (!token)
     throw Error(
       "Set FONDUE_GITHUB_TOKEN or GITHUB_TOKEN on the companion service.",
@@ -52,12 +56,13 @@ export function createGitHubClient({
   }
   return {
     base,
+    repository,
     async head() {
       return (await request(`/git/ref/heads/${encodeURIComponent(base)}`))
         .object.sha;
     },
     async read(path, sha) {
-      if (!validPath(path)) throw Error(`Disallowed path: ${path}`);
+      if (!validPath(path, repository)) throw Error(`Disallowed path: ${path}`);
       const result = await request(
         `/contents/${path.split("/").map(encodeURIComponent).join("/")}?ref=${encodeURIComponent(sha)}`,
         "GET",
@@ -70,9 +75,16 @@ export function createGitHubClient({
       return Buffer.from(result.content, "base64").toString("utf8");
     },
     async createDraft(review) {
+      if (review.repository && review.repository !== repository)
+        throw Error("Reviewed repository does not match the PR destination.");
+      if (
+        !review.files.length ||
+        review.files.some(({ path }) => !validPath(path, repository))
+      )
+        throw Error("Review contains a disallowed source path.");
       const branch = `fondue-sync/${review.fingerprint.slice(0, 24)}`;
       const existing = await request(
-        `/pulls?head=Frontify:${encodeURIComponent(branch)}&base=${encodeURIComponent(base)}&state=open`,
+        `/pulls?head=${repository.split("/")[0]}:${encodeURIComponent(branch)}&base=${encodeURIComponent(base)}&state=open`,
       );
       const baseSha = await this.head();
       if (existing.length) {
@@ -104,7 +116,8 @@ export function createGitHubClient({
       if (baseSha !== review.baseSha)
         throw Error("The target branch changed. Preview the proposal again.");
       for (const file of review.files) {
-        if (!validPath(file.path)) throw Error(`Disallowed path: ${file.path}`);
+        if (!validPath(file.path, repository))
+          throw Error(`Disallowed path: ${file.path}`);
         if ((await this.read(file.path, baseSha)) !== file.before)
           throw Error(
             `Source conflict in ${file.path}. Preview again against the current source.`,

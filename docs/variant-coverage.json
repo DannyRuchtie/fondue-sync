@@ -1,0 +1,1245 @@
+{
+  "release": "13.11.1",
+  "sourceCommit": "ebcc9b8579a7f862f43a2732f5a5b9c3105e6796",
+  "definition": "Audit of direct and local-alias string-literal visual properties across components, charts and rte. Imported/open-ended types need manual review. A represented value is not proof of exhaustive compound permutations.",
+  "filesAudited": 583,
+  "axes": [
+    {
+      "source": "packages/components/src/components/Accordion/Accordion.tsx",
+      "family": "Accordion",
+      "property": "variant",
+      "sourceValues": [
+        "default",
+        "pill"
+      ],
+      "representedValues": [
+        "default",
+        "pill"
+      ],
+      "missingValues": [],
+      "scope": "Value coverage only; does not certify every compound component or combination."
+    },
+    {
+      "source": "packages/components/src/components/AssetInput/AssetInputRoot.tsx",
+      "family": "AssetInput",
+      "property": "orientation",
+      "sourceValues": [
+        "horizontal",
+        "vertical"
+      ],
+      "representedValues": [
+        "horizontal",
+        "vertical"
+      ],
+      "missingValues": [],
+      "scope": "Value coverage only; does not certify every compound component or combination."
+    },
+    {
+      "source": "packages/components/src/components/Badge/Badge.tsx",
+      "family": "Badge",
+      "property": "emphasis",
+      "sourceValues": [
+        "strong",
+        "weak"
+      ],
+      "representedValues": [
+        "strong",
+        "weak"
+      ],
+      "missingValues": [],
+      "scope": "Value coverage only; does not certify every compound component or combination."
+    },
+    {
+      "source": "packages/components/src/components/Badge/Badge.tsx",
+      "family": "Badge",
+      "property": "variant",
+      "sourceValues": [
+        "default",
+        "positive",
+        "highlight",
+        "warning",
+        "negative"
+      ],
+      "representedValues": [
+        "default",
+        "positive",
+        "highlight",
+        "warning",
+        "negative"
+      ],
+      "missingValues": [],
+      "scope": "Value coverage only; does not certify every compound component or combination."
+    },
+    {
+      "source": "packages/components/src/components/Badge/Badge.tsx",
+      "family": "Badge",
+      "property": "size",
+      "sourceValues": [
+        "default",
+        "small"
+      ],
+      "representedValues": [
+        "default",
+        "small"
+      ],
+      "missingValues": [],
+      "scope": "Value coverage only; does not certify every compound component or combination."
+    },
+    {
+      "source": "packages/components/src/components/Button/Button.tsx",
+      "family": "Button",
+      "property": "variant",
+      "sourceValues": [
+        "default",
+        "positive",
+        "negative",
+        "danger",
+        "loud"
+      ],
+      "representedValues": [
+        "default",
+        "positive",
+        "negative",
+        "danger",
+        "loud"
+      ],
+      "missingValues": [],
+      "scope": "Value coverage only; does not certify every compound component or combination."
+    },
+    {
+      "source": "packages/components/src/components/Button/Button.tsx",
+      "family": "Button",
+      "property": "emphasis",
+      "sourceValues": [
+        "default",
+        "weak",
+        "strong"
+      ],
+      "representedValues": [
+        "default",
+        "weak",
+        "strong"
+      ],
+      "missingValues": [],
+      "scope": "Value coverage only; does not certify every compound component or combination."
+    },
+    {
+      "source": "packages/components/src/components/Button/Button.tsx",
+      "family": "Button",
+      "property": "size",
+      "sourceValues": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "representedValues": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "missingValues": [],
+      "scope": "Value coverage only; does not certify every compound component or combination."
+    },
+    {
+      "source": "packages/components/src/components/Button/Button.tsx",
+      "family": "Button",
+      "property": "rounding",
+      "sourceValues": [
+        "medium",
+        "full"
+      ],
+      "representedValues": [
+        "medium",
+        "full"
+      ],
+      "missingValues": [],
+      "scope": "Value coverage only; does not certify every compound component or combination."
+    },
+    {
+      "source": "packages/components/src/components/Button/Button.tsx",
+      "family": "Button",
+      "property": "aspect",
+      "sourceValues": [
+        "default",
+        "square"
+      ],
+      "representedValues": [
+        "default",
+        "square"
+      ],
+      "missingValues": [],
+      "scope": "Value coverage only; does not certify every compound component or combination."
+    },
+    {
+      "source": "packages/components/src/components/Card/CardBanner.tsx",
+      "family": "Card",
+      "property": "size",
+      "sourceValues": [
+        "small",
+        "large"
+      ],
+      "representedValues": [
+        "small",
+        "large"
+      ],
+      "missingValues": [],
+      "scope": "Value coverage only; does not certify every compound component or combination."
+    },
+    {
+      "source": "packages/components/src/components/Card/CardBanner.tsx",
+      "family": "Card",
+      "property": "variant",
+      "sourceValues": [
+        "default",
+        "primary",
+        "warning",
+        "error",
+        "success"
+      ],
+      "representedValues": [
+        "primary",
+        "warning",
+        "error",
+        "success",
+        "default"
+      ],
+      "missingValues": [],
+      "scope": "Value coverage only; does not certify every compound component or combination."
+    },
+    {
+      "source": "packages/components/src/components/Checkbox/Checkbox.tsx",
+      "family": "Checkbox",
+      "property": "size",
+      "sourceValues": [
+        "default",
+        "large"
+      ],
+      "representedValues": [
+        "default",
+        "large"
+      ],
+      "missingValues": [],
+      "scope": "Value coverage only; does not certify every compound component or combination."
+    },
+    {
+      "source": "packages/components/src/components/Checkbox/Checkbox.tsx",
+      "family": "Checkbox",
+      "property": "emphasis",
+      "sourceValues": [
+        "default",
+        "weak"
+      ],
+      "representedValues": [
+        "default",
+        "weak"
+      ],
+      "missingValues": [],
+      "scope": "Value coverage only; does not certify every compound component or combination."
+    },
+    {
+      "source": "packages/components/src/components/Dialog/Dialog.tsx",
+      "family": "Dialog",
+      "property": "size",
+      "sourceValues": [
+        "fit",
+        "fullscreen"
+      ],
+      "representedValues": [],
+      "missingValues": [
+        "fit",
+        "fullscreen"
+      ],
+      "scope": "Value coverage only; does not certify every compound component or combination.",
+      "review": "Native fit/fullscreen size adapter is not implemented; fullscreen depends on a viewport container."
+    },
+    {
+      "source": "packages/components/src/components/Divider/Divider.tsx",
+      "family": "Divider",
+      "property": "variant",
+      "sourceValues": [
+        "noline",
+        "dashed",
+        "solid"
+      ],
+      "representedValues": [
+        "solid",
+        "dashed",
+        "noline"
+      ],
+      "missingValues": [],
+      "scope": "Value coverage only; does not certify every compound component or combination."
+    },
+    {
+      "source": "packages/components/src/components/Divider/Divider.tsx",
+      "family": "Divider",
+      "property": "color",
+      "sourceValues": [
+        "weak",
+        "default",
+        "strong"
+      ],
+      "representedValues": [
+        "weak",
+        "default",
+        "strong"
+      ],
+      "missingValues": [],
+      "scope": "Value coverage only; does not certify every compound component or combination."
+    },
+    {
+      "source": "packages/components/src/components/Divider/Divider.tsx",
+      "family": "Divider",
+      "property": "direction",
+      "sourceValues": [
+        "horizontal",
+        "vertical"
+      ],
+      "representedValues": [
+        "horizontal",
+        "vertical"
+      ],
+      "missingValues": [],
+      "scope": "Value coverage only; does not certify every compound component or combination."
+    },
+    {
+      "source": "packages/components/src/components/Dropdown/Dropdown.tsx",
+      "family": "Dropdown",
+      "property": "align",
+      "sourceValues": [
+        "start",
+        "center",
+        "end"
+      ],
+      "representedValues": [],
+      "missingValues": [
+        "start",
+        "center",
+        "end"
+      ],
+      "scope": "Value coverage only; does not certify every compound component or combination.",
+      "review": "Trigger-relative placement requires a composed trigger/menu fixture; content-only menu does not expose alignment."
+    },
+    {
+      "source": "packages/components/src/components/Dropdown/Dropdown.tsx",
+      "family": "Dropdown",
+      "property": "emphasis",
+      "sourceValues": [
+        "default",
+        "danger"
+      ],
+      "representedValues": [
+        "default",
+        "danger"
+      ],
+      "missingValues": [],
+      "scope": "Value coverage only; does not certify every compound component or combination."
+    },
+    {
+      "source": "packages/components/src/components/Flyout/Flyout.tsx",
+      "family": "Flyout",
+      "property": "align",
+      "sourceValues": [
+        "start",
+        "center",
+        "end"
+      ],
+      "representedValues": [],
+      "missingValues": [
+        "start",
+        "center",
+        "end"
+      ],
+      "scope": "Value coverage only; does not certify every compound component or combination.",
+      "review": "Trigger-relative placement and collision behavior require a screen-context fixture."
+    },
+    {
+      "source": "packages/components/src/components/Heading/Heading.tsx",
+      "family": "Heading",
+      "property": "color",
+      "sourceValues": [
+        "default",
+        "weak",
+        "x-weak",
+        "disabled",
+        "negative",
+        "positive",
+        "warning",
+        "interactive"
+      ],
+      "representedValues": [
+        "default",
+        "weak",
+        "disabled",
+        "negative",
+        "positive",
+        "warning",
+        "interactive",
+        "x-weak"
+      ],
+      "missingValues": [],
+      "scope": "Value coverage only; does not certify every compound component or combination."
+    },
+    {
+      "source": "packages/components/src/components/Heading/Heading.tsx",
+      "family": "Heading",
+      "property": "size",
+      "sourceValues": [
+        "medium",
+        "large",
+        "x-large",
+        "xx-large"
+      ],
+      "representedValues": [
+        "medium",
+        "large",
+        "x-large",
+        "xx-large"
+      ],
+      "missingValues": [],
+      "scope": "Value coverage only; does not certify every compound component or combination."
+    },
+    {
+      "source": "packages/components/src/components/Heading/Heading.tsx",
+      "family": "Heading",
+      "property": "weight",
+      "sourceValues": [
+        "default",
+        "strong"
+      ],
+      "representedValues": [
+        "default",
+        "strong"
+      ],
+      "missingValues": [],
+      "scope": "Value coverage only; does not certify every compound component or combination."
+    },
+    {
+      "source": "packages/components/src/components/Label/Label.tsx",
+      "family": "Label",
+      "property": "variant",
+      "sourceValues": [
+        "default",
+        "strong"
+      ],
+      "representedValues": [
+        "default",
+        "strong"
+      ],
+      "missingValues": [],
+      "scope": "Value coverage only; does not certify every compound component or combination."
+    },
+    {
+      "source": "packages/components/src/components/Link/Link.tsx",
+      "family": "Link",
+      "property": "size",
+      "sourceValues": [
+        "xx-small",
+        "x-small",
+        "small",
+        "medium",
+        "large",
+        "x-large",
+        "xx-large"
+      ],
+      "representedValues": [
+        "xx-small",
+        "x-small",
+        "small",
+        "medium",
+        "large",
+        "x-large",
+        "xx-large"
+      ],
+      "missingValues": [],
+      "scope": "Value coverage only; does not certify every compound component or combination."
+    },
+    {
+      "source": "packages/components/src/components/Link/Link.tsx",
+      "family": "Link",
+      "property": "weight",
+      "sourceValues": [
+        "regular",
+        "medium",
+        "bold"
+      ],
+      "representedValues": [
+        "regular",
+        "medium",
+        "bold"
+      ],
+      "missingValues": [],
+      "scope": "Value coverage only; does not certify every compound component or combination."
+    },
+    {
+      "source": "packages/components/src/components/Link/Link.tsx",
+      "family": "Link",
+      "property": "color",
+      "sourceValues": [
+        "primary",
+        "secondary",
+        "error",
+        "success",
+        "warning",
+        "highlight"
+      ],
+      "representedValues": [
+        "primary",
+        "secondary",
+        "error",
+        "success",
+        "warning",
+        "highlight"
+      ],
+      "missingValues": [],
+      "scope": "Value coverage only; does not certify every compound component or combination."
+    },
+    {
+      "source": "packages/components/src/components/Link/Link.tsx",
+      "family": "Link",
+      "property": "underline",
+      "sourceValues": [
+        "auto",
+        "always",
+        "hover",
+        "none"
+      ],
+      "representedValues": [
+        "auto",
+        "always",
+        "hover",
+        "none"
+      ],
+      "missingValues": [],
+      "scope": "Value coverage only; does not certify every compound component or combination."
+    },
+    {
+      "source": "packages/components/src/components/LoadingBar/LoadingBar.tsx",
+      "family": "LoadingBar",
+      "property": "variant",
+      "sourceValues": [
+        "default",
+        "positive",
+        "negative"
+      ],
+      "representedValues": [
+        "default",
+        "positive",
+        "negative"
+      ],
+      "missingValues": [],
+      "scope": "Value coverage only; does not certify every compound component or combination."
+    },
+    {
+      "source": "packages/components/src/components/LoadingBar/LoadingBar.tsx",
+      "family": "LoadingBar",
+      "property": "size",
+      "sourceValues": [
+        "small",
+        "medium",
+        "large",
+        "x-large"
+      ],
+      "representedValues": [
+        "small",
+        "medium",
+        "large",
+        "x-large"
+      ],
+      "missingValues": [],
+      "scope": "Value coverage only; does not certify every compound component or combination."
+    },
+    {
+      "source": "packages/components/src/components/LoadingCircle/LoadingCircle.tsx",
+      "family": "LoadingCircle",
+      "property": "variant",
+      "sourceValues": [
+        "progress",
+        "success",
+        "danger"
+      ],
+      "representedValues": [
+        "progress",
+        "success",
+        "danger"
+      ],
+      "missingValues": [],
+      "scope": "Value coverage only; does not certify every compound component or combination."
+    },
+    {
+      "source": "packages/components/src/components/LoadingCircle/LoadingCircle.tsx",
+      "family": "LoadingCircle",
+      "property": "size",
+      "sourceValues": [
+        "xx-small",
+        "x-small",
+        "small",
+        "medium",
+        "large"
+      ],
+      "representedValues": [
+        "xx-small",
+        "x-small",
+        "small",
+        "medium",
+        "large"
+      ],
+      "missingValues": [],
+      "scope": "Value coverage only; does not certify every compound component or combination."
+    },
+    {
+      "source": "packages/components/src/components/Notice/Notice.tsx",
+      "family": "Notice",
+      "property": "variant",
+      "sourceValues": [
+        "default",
+        "highlight",
+        "positive",
+        "danger",
+        "warning"
+      ],
+      "representedValues": [
+        "default",
+        "highlight",
+        "positive",
+        "danger",
+        "warning"
+      ],
+      "missingValues": [],
+      "scope": "Value coverage only; does not certify every compound component or combination."
+    },
+    {
+      "source": "packages/components/src/components/Notice/Notice.tsx",
+      "family": "Notice",
+      "property": "emphasis",
+      "sourceValues": [
+        "default",
+        "strong",
+        "weak"
+      ],
+      "representedValues": [
+        "default",
+        "strong",
+        "weak"
+      ],
+      "missingValues": [],
+      "scope": "Value coverage only; does not certify every compound component or combination."
+    },
+    {
+      "source": "packages/components/src/components/Notice/Notice.tsx",
+      "family": "Notice",
+      "property": "size",
+      "sourceValues": [
+        "medium",
+        "large"
+      ],
+      "representedValues": [
+        "medium",
+        "large"
+      ],
+      "missingValues": [],
+      "scope": "Value coverage only; does not certify every compound component or combination."
+    },
+    {
+      "source": "packages/components/src/components/OrderableList/OrderableList.tsx",
+      "family": "OrderableList",
+      "property": "direction",
+      "sourceValues": [
+        "vertical",
+        "horizontal"
+      ],
+      "representedValues": [
+        "vertical",
+        "horizontal"
+      ],
+      "missingValues": [],
+      "scope": "Value coverage only; does not certify every compound component or combination."
+    },
+    {
+      "source": "packages/components/src/components/RadioList/RadioList.tsx",
+      "family": "RadioList",
+      "property": "emphasis",
+      "sourceValues": [
+        "default",
+        "highlight"
+      ],
+      "representedValues": [
+        "default",
+        "highlight"
+      ],
+      "missingValues": [],
+      "scope": "Value coverage only; does not certify every compound component or combination."
+    },
+    {
+      "source": "packages/components/src/components/RadioList/RadioList.tsx",
+      "family": "RadioList",
+      "property": "orientation",
+      "sourceValues": [
+        "vertical",
+        "horizontal"
+      ],
+      "representedValues": [
+        "vertical",
+        "horizontal"
+      ],
+      "missingValues": [],
+      "scope": "Value coverage only; does not certify every compound component or combination."
+    },
+    {
+      "source": "packages/components/src/components/Select/components/SelectMenu.tsx",
+      "family": "Select",
+      "property": "align",
+      "sourceValues": [
+        "start",
+        "center",
+        "end"
+      ],
+      "representedValues": [],
+      "missingValues": [
+        "start",
+        "center",
+        "end"
+      ],
+      "scope": "Value coverage only; does not certify every compound component or combination.",
+      "review": "Menu alignment is trigger-relative and is not represented by the selected-value/content-only recipe."
+    },
+    {
+      "source": "packages/components/src/components/SplitButton/SplitButton.tsx",
+      "family": "SplitButton",
+      "property": "emphasis",
+      "sourceValues": [
+        "default",
+        "weak",
+        "strong"
+      ],
+      "representedValues": [
+        "default",
+        "weak",
+        "strong"
+      ],
+      "missingValues": [],
+      "scope": "Value coverage only; does not certify every compound component or combination."
+    },
+    {
+      "source": "packages/components/src/components/SplitButton/SplitButton.tsx",
+      "family": "SplitButton",
+      "property": "size",
+      "sourceValues": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "representedValues": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "missingValues": [],
+      "scope": "Value coverage only; does not certify every compound component or combination."
+    },
+    {
+      "source": "packages/components/src/components/Switch/Switch.tsx",
+      "family": "Switch",
+      "property": "size",
+      "sourceValues": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "representedValues": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "missingValues": [],
+      "scope": "Value coverage only; does not certify every compound component or combination."
+    },
+    {
+      "source": "packages/components/src/components/Table/Table.tsx",
+      "family": "Table",
+      "property": "align",
+      "sourceValues": [
+        "left",
+        "center",
+        "right"
+      ],
+      "representedValues": [
+        "left",
+        "center",
+        "right"
+      ],
+      "missingValues": [],
+      "scope": "Value coverage only; does not certify every compound component or combination."
+    },
+    {
+      "source": "packages/components/src/components/Table/Table.tsx",
+      "family": "Table",
+      "property": "align",
+      "sourceValues": [
+        "left",
+        "center",
+        "right"
+      ],
+      "representedValues": [
+        "left",
+        "center",
+        "right"
+      ],
+      "missingValues": [],
+      "scope": "Value coverage only; does not certify every compound component or combination."
+    },
+    {
+      "source": "packages/components/src/components/Tabs/Tabs.tsx",
+      "family": "Tabs",
+      "property": "size",
+      "sourceValues": [
+        "medium",
+        "large"
+      ],
+      "representedValues": [
+        "medium",
+        "large"
+      ],
+      "missingValues": [],
+      "scope": "Value coverage only; does not certify every compound component or combination."
+    },
+    {
+      "source": "packages/components/src/components/Tabs/Tabs.tsx",
+      "family": "Tabs",
+      "property": "variant",
+      "sourceValues": [
+        "default",
+        "pill"
+      ],
+      "representedValues": [
+        "default",
+        "pill"
+      ],
+      "missingValues": [],
+      "scope": "Value coverage only; does not certify every compound component or combination."
+    },
+    {
+      "source": "packages/components/src/components/Tag/Tag.tsx",
+      "family": "Tag",
+      "property": "emphasis",
+      "sourceValues": [
+        "strong",
+        "weak"
+      ],
+      "representedValues": [
+        "strong",
+        "weak"
+      ],
+      "missingValues": [],
+      "scope": "Value coverage only; does not certify every compound component or combination."
+    },
+    {
+      "source": "packages/components/src/components/Tag/Tag.tsx",
+      "family": "Tag",
+      "property": "variant",
+      "sourceValues": [
+        "default",
+        "highlight"
+      ],
+      "representedValues": [
+        "default",
+        "highlight"
+      ],
+      "missingValues": [],
+      "scope": "Value coverage only; does not certify every compound component or combination."
+    },
+    {
+      "source": "packages/components/src/components/Tag/Tag.tsx",
+      "family": "Tag",
+      "property": "size",
+      "sourceValues": [
+        "default",
+        "small"
+      ],
+      "representedValues": [
+        "default",
+        "small"
+      ],
+      "missingValues": [],
+      "scope": "Value coverage only; does not certify every compound component or combination."
+    },
+    {
+      "source": "packages/components/src/components/Text/Text.tsx",
+      "family": "Text",
+      "property": "size",
+      "sourceValues": [
+        "x-small",
+        "small",
+        "medium",
+        "large"
+      ],
+      "representedValues": [
+        "x-small",
+        "small",
+        "medium",
+        "large"
+      ],
+      "missingValues": [],
+      "scope": "Value coverage only; does not certify every compound component or combination."
+    },
+    {
+      "source": "packages/components/src/components/Text/Text.tsx",
+      "family": "Text",
+      "property": "weight",
+      "sourceValues": [
+        "default",
+        "strong",
+        "x-strong"
+      ],
+      "representedValues": [
+        "default",
+        "strong",
+        "x-strong"
+      ],
+      "missingValues": [],
+      "scope": "Value coverage only; does not certify every compound component or combination."
+    },
+    {
+      "source": "packages/components/src/components/Text/Text.tsx",
+      "family": "Text",
+      "property": "color",
+      "sourceValues": [
+        "default",
+        "weak",
+        "disabled",
+        "negative",
+        "positive",
+        "warning",
+        "interactive"
+      ],
+      "representedValues": [
+        "default",
+        "weak",
+        "disabled",
+        "negative",
+        "positive",
+        "warning",
+        "interactive"
+      ],
+      "missingValues": [],
+      "scope": "Value coverage only; does not certify every compound component or combination."
+    },
+    {
+      "source": "packages/rte/src/components/Badge/types.ts",
+      "family": "Badge",
+      "property": "size",
+      "sourceValues": [
+        "small",
+        "medium"
+      ],
+      "representedValues": [],
+      "missingValues": [
+        "small",
+        "medium"
+      ],
+      "scope": "Value coverage only; does not certify every compound component or combination.",
+      "review": "Legacy internal RTE helper; not independently exported by the public RTE components index."
+    },
+    {
+      "source": "packages/rte/src/components/Switch/Switch.tsx",
+      "family": "Switch",
+      "property": "size",
+      "sourceValues": [
+        "small",
+        "medium"
+      ],
+      "representedValues": [],
+      "missingValues": [
+        "small",
+        "medium"
+      ],
+      "scope": "Value coverage only; does not certify every compound component or combination.",
+      "review": "Legacy internal RTE helper; not independently exported by the public RTE components index."
+    }
+  ],
+  "missing": [
+    {
+      "source": "packages/components/src/components/Dialog/Dialog.tsx",
+      "family": "Dialog",
+      "property": "size",
+      "sourceValues": [
+        "fit",
+        "fullscreen"
+      ],
+      "representedValues": [],
+      "missingValues": [
+        "fit",
+        "fullscreen"
+      ],
+      "scope": "Value coverage only; does not certify every compound component or combination.",
+      "review": "Native fit/fullscreen size adapter is not implemented; fullscreen depends on a viewport container."
+    },
+    {
+      "source": "packages/components/src/components/Dropdown/Dropdown.tsx",
+      "family": "Dropdown",
+      "property": "align",
+      "sourceValues": [
+        "start",
+        "center",
+        "end"
+      ],
+      "representedValues": [],
+      "missingValues": [
+        "start",
+        "center",
+        "end"
+      ],
+      "scope": "Value coverage only; does not certify every compound component or combination.",
+      "review": "Trigger-relative placement requires a composed trigger/menu fixture; content-only menu does not expose alignment."
+    },
+    {
+      "source": "packages/components/src/components/Flyout/Flyout.tsx",
+      "family": "Flyout",
+      "property": "align",
+      "sourceValues": [
+        "start",
+        "center",
+        "end"
+      ],
+      "representedValues": [],
+      "missingValues": [
+        "start",
+        "center",
+        "end"
+      ],
+      "scope": "Value coverage only; does not certify every compound component or combination.",
+      "review": "Trigger-relative placement and collision behavior require a screen-context fixture."
+    },
+    {
+      "source": "packages/components/src/components/Select/components/SelectMenu.tsx",
+      "family": "Select",
+      "property": "align",
+      "sourceValues": [
+        "start",
+        "center",
+        "end"
+      ],
+      "representedValues": [],
+      "missingValues": [
+        "start",
+        "center",
+        "end"
+      ],
+      "scope": "Value coverage only; does not certify every compound component or combination.",
+      "review": "Menu alignment is trigger-relative and is not represented by the selected-value/content-only recipe."
+    },
+    {
+      "source": "packages/rte/src/components/Badge/types.ts",
+      "family": "Badge",
+      "property": "size",
+      "sourceValues": [
+        "small",
+        "medium"
+      ],
+      "representedValues": [],
+      "missingValues": [
+        "small",
+        "medium"
+      ],
+      "scope": "Value coverage only; does not certify every compound component or combination.",
+      "review": "Legacy internal RTE helper; not independently exported by the public RTE components index."
+    },
+    {
+      "source": "packages/rte/src/components/Switch/Switch.tsx",
+      "family": "Switch",
+      "property": "size",
+      "sourceValues": [
+        "small",
+        "medium"
+      ],
+      "representedValues": [],
+      "missingValues": [
+        "small",
+        "medium"
+      ],
+      "scope": "Value coverage only; does not certify every compound component or combination.",
+      "review": "Legacy internal RTE helper; not independently exported by the public RTE components index."
+    }
+  ],
+  "limitations": [
+    {
+      "name": "Accordion",
+      "status": "partial"
+    },
+    {
+      "name": "AssetInput",
+      "status": "partial"
+    },
+    {
+      "name": "Box",
+      "status": "partial"
+    },
+    {
+      "name": "Button",
+      "status": "partial"
+    },
+    {
+      "name": "Card",
+      "status": "partial"
+    },
+    {
+      "name": "ColorPicker",
+      "status": "partial"
+    },
+    {
+      "name": "Dialog",
+      "status": "partial"
+    },
+    {
+      "name": "Dropdown",
+      "status": "partial"
+    },
+    {
+      "name": "DatePicker",
+      "status": "partial"
+    },
+    {
+      "name": "EditableText",
+      "status": "partial"
+    },
+    {
+      "name": "Flex",
+      "status": "partial"
+    },
+    {
+      "name": "Flyout",
+      "status": "partial"
+    },
+    {
+      "name": "Grid",
+      "status": "partial"
+    },
+    {
+      "name": "Heading",
+      "status": "partial"
+    },
+    {
+      "name": "Label",
+      "status": "partial"
+    },
+    {
+      "name": "Link",
+      "status": "partial"
+    },
+    {
+      "name": "LoadingBar",
+      "status": "partial"
+    },
+    {
+      "name": "Notice",
+      "status": "partial"
+    },
+    {
+      "name": "OrderableList",
+      "status": "partial"
+    },
+    {
+      "name": "RadioList",
+      "status": "partial"
+    },
+    {
+      "name": "RouterProvider",
+      "status": "code-only"
+    },
+    {
+      "name": "ScrollArea",
+      "status": "partial"
+    },
+    {
+      "name": "Section",
+      "status": "partial"
+    },
+    {
+      "name": "SegmentedControl",
+      "status": "partial"
+    },
+    {
+      "name": "Select",
+      "status": "partial"
+    },
+    {
+      "name": "Table",
+      "status": "partial"
+    },
+    {
+      "name": "Tag",
+      "status": "partial"
+    },
+    {
+      "name": "Tabs",
+      "status": "partial"
+    },
+    {
+      "name": "Tree",
+      "status": "partial"
+    },
+    {
+      "name": "ThemeProvider",
+      "status": "code-only"
+    },
+    {
+      "name": "Tooltip",
+      "status": "partial"
+    },
+    {
+      "name": "AreaStackChart",
+      "status": "partial"
+    },
+    {
+      "name": "BarChart",
+      "status": "partial"
+    },
+    {
+      "name": "ChartHeading",
+      "status": "partial"
+    },
+    {
+      "name": "LineChart",
+      "status": "partial"
+    },
+    {
+      "name": "LinearGauge",
+      "status": "partial"
+    },
+    {
+      "name": "PieChart",
+      "status": "partial"
+    },
+    {
+      "name": "Treemap",
+      "status": "partial"
+    },
+    {
+      "name": "RichTextEditor",
+      "status": "partial"
+    },
+    {
+      "name": "ToolbarButton",
+      "status": "partial"
+    },
+    {
+      "name": "Toolbar",
+      "status": "partial"
+    },
+    {
+      "name": "FloatingModalWrapper",
+      "status": "partial"
+    },
+    {
+      "name": "Legend",
+      "status": "partial"
+    },
+    {
+      "name": "Tooltip",
+      "status": "partial"
+    }
+  ],
+  "releaseGate": {
+    "unexpectedMissingAxes": 0,
+    "knownAdapterGaps": 6
+  }
+}

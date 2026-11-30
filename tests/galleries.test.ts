@@ -1,6 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { planCuratedGalleries, syncCuratedGalleries } from "../src/galleries";
+import {
+  overviewVariants,
+  pendingOverviewPreviews,
+  planCuratedGalleries,
+  refreshGalleryPreviews,
+  syncCuratedGalleries,
+} from "../src/galleries";
 import { presentationFixture } from "./presentation-fixture";
 import type { Bundle } from "../src/schema";
 import { syncManagedPageNames } from "../src/presentation";
@@ -51,6 +57,85 @@ function setup(profiles = 5) {
   }
   return { ...f, items, bundle, section };
 }
+test("every bundled profile overview covers each released native option including all danger sizes", () => {
+  const { source } = presentationFixture();
+  for (const recipe of source.recipes) {
+    const previews = overviewVariants(recipe);
+    assert.equal(previews[0]?.id, recipe.variants[0]?.id);
+    for (const variant of recipe.variants)
+      for (const [axis, value] of Object.entries(variant.props))
+        assert.ok(
+          previews.some((preview) => preview.props[axis] === value),
+          `${recipe.id}: ${axis}=${value}`,
+        );
+  }
+  const danger = source.recipes.find(
+    (r) =>
+      r.name.startsWith("Button/") &&
+      r.variants[0]?.props.variant === "danger" &&
+      r.variants[0]?.props.emphasis === "strong",
+  )!;
+  assert.deepEqual(
+    new Set(overviewVariants(danger).map((v) => v.props.size)),
+    new Set(["small", "medium", "large"]),
+  );
+});
+
+test("compatible overview refresh adds only missing exact linked size previews and is idempotent", async () => {
+  const f = setup(1);
+  const first = await syncCuratedGalleries(f.api, f.bundle, f.index, f.save);
+  const item = f.items[0],
+    legacyKey = "profile:" + item.recipe.id;
+  const prior = f.index.presentationInstances![legacyKey];
+  const guide = f.nodes.get(first.sections[0].guideId);
+  guide.children[0].characters = "My custom guide";
+  for (const size of ["small", "large"]) {
+    const main = f.make("COMPONENT", size);
+    main.setSharedPluginData("fondue_sync", "variant", size);
+    item.set.appendChild(main);
+    item.recipe.variants.push({
+      ...item.recipe.variants[0],
+      id: size,
+      props: { size, state: "default" },
+    });
+  }
+  assert.equal(pendingOverviewPreviews(f.bundle, f.index), 2);
+  const updated = await refreshGalleryPreviews(
+    f.api,
+    f.bundle,
+    f.index,
+    f.save,
+  );
+  assert.equal(updated.added, 2);
+  assert.equal(pendingOverviewPreviews(f.bundle, f.index), 0);
+  assert.equal(f.index.presentationInstances![legacyKey], prior);
+  assert.equal(guide.children[0].characters, "My custom guide");
+  for (const size of ["small", "large"]) {
+    const instance = f.nodes.get(
+      f.index.presentationInstances![legacyKey + ":variant:" + size],
+    );
+    assert.equal((await instance.getMainComponentAsync()).name, size);
+  }
+  assert.equal(
+    (await refreshGalleryPreviews(f.api, f.bundle, f.index, f.save)).added,
+    0,
+  );
+});
+test("compatible refresh creates newly installed family overview without moving existing masters or sections", async () => {
+  const f = setup(1);
+  await syncCuratedGalleries(f.api, f.bundle, f.index, f.save);
+  const existingY = f.section.y;
+  const item = f.recipe("NewFamily", 1)[0];
+  f.bundle.recipes.push(item.recipe);
+  const sourceParent = item.set.parent.id;
+  const report = await refreshGalleryPreviews(f.api, f.bundle, f.index, f.save);
+  assert.equal(report.added, 1);
+  assert.equal(item.set.parent.id, sourceParent);
+  assert.equal(f.section.y, existingY);
+  const newSection = f.nodes.get(f.index.sections!["components/NewFamily"]);
+  assert.ok(newSection.y >= f.section.y + f.section.height);
+  assert.equal(pendingOverviewPreviews(f.bundle, f.index), 0);
+});
 test("read-only plan audits exact native masters/guides and picks first source variants without clones", async () => {
   const f = setup(),
     before = f.stats().nodeCount;

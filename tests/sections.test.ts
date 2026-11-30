@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { organizeSections, type SectionIndex } from "../src/sections";
+import { simplifyExamples } from "../src/examples-presentation";
 import type { Bundle } from "../src/schema";
 
 function fixture() {
@@ -540,6 +541,49 @@ test("section ownership/type preflight rejects bad ledger before changing any as
   );
   assert.equal(f.stats().sectionsCreated, before);
   assert.equal(set.asset.parent.id, originalParent);
+});
+
+test("desktop-only example organization archives alternate viewports without replacing sections or local examples", async () => {
+  const f = fixture();
+  for (const viewport of [390, 1024, 1440, 1920]) {
+    const id = `example-${viewport}`,
+      name = `Production / Dashboard / ${viewport}px`;
+    f.bundle.examples!.push({
+      id,
+      name,
+      root: { id: "root", kind: "frame", name },
+    });
+    f.own(`example:${id}`, "example", "Examples", viewport);
+  }
+  const local = f.node("FRAME", "Custom practice");
+  f.page("Examples").appendChild(local);
+  await organizeSections(f.api, f.bundle, f.index, f.save, f.metadata);
+  const ids = { ...f.index.sections };
+  const report = await simplifyExamples(f.api, f.bundle, f.index, f.save);
+  assert.equal(report.moved, 3);
+  assert.equal(f.index.desktopOnlyExamples, true);
+  assert.equal(
+    f.nodes.get(ids["example-1920"]).parent.id,
+    f.page("Examples").id,
+  );
+  assert.equal(local.parent.id, f.page("Examples").id);
+  for (const viewport of [390, 1024, 1440]) {
+    const section = f.nodes.get(ids[`example-${viewport}`]);
+    assert.equal(section.parent.id, report.archiveId);
+    assert.ok(
+      section.children.some(
+        (child: any) =>
+          child.id === f.index.assets[`example:example-${viewport}`].id,
+      ),
+    );
+  }
+  assert.equal(
+    (await simplifyExamples(f.api, f.bundle, f.index, f.save)).moved,
+    0,
+  );
+  await organizeSections(f.api, f.bundle, f.index, f.save, f.metadata);
+  assert.deepEqual(f.index.sections, ids);
+  assert.equal(f.nodes.get(ids["example-390"]).parent.id, report.archiveId);
 });
 
 test("new section identity is saved immediately and safely reused after interruption", async () => {

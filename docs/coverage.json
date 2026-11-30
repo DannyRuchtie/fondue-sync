@@ -1,6 +1,6 @@
 {
   "release": "13.11.1",
-  "fingerprint": "0b449044caa912930461aead3a7735f1ad2fdbf93816b3a7490d24c15282abc3",
+  "fingerprint": "2cce03d40a43f2476c72cd0ef960f2fcb54863091298e996a5d2a1870e6be4ed",
   "counts": {
     "tokens": 443,
     "releasedTokens": 373,
@@ -8,23 +8,23 @@
     "sourceDerivedNativeTokens": 59,
     "compoundSourceSymbols": 102,
     "stories": 420,
-    "styles": 50,
+    "styles": 70,
     "sourceDerivedEffectStyles": 4,
-    "sourceDerivedTextStyles": 13,
+    "sourceDerivedTextStyles": 33,
     "icons": 420,
     "opticalIconAssets": 2099,
     "inventory": 54,
-    "recipes": 276,
-    "variants": 2835,
-    "examples": 52,
+    "recipes": 362,
+    "variants": 6691,
+    "examples": 16,
     "imageAssets": 6,
     "imageReferences": 112,
     "imageEncodedBytes": 2060971,
     "productPatterns": 18,
-    "documentedSets": 276,
-    "metadataDocumentedSets": 231,
-    "supported": 7,
-    "partial": 45,
+    "documentedSets": 362,
+    "metadataDocumentedSets": 317,
+    "supported": 10,
+    "partial": 42,
     "unsupported": 0,
     "codeOnly": 2
   },
@@ -78,7 +78,7 @@
         "components/Badge/controls-001",
         "components/Badge/controls-002"
       ],
-      "status": "partial"
+      "status": "supported"
     },
     {
       "id": "components:Box",
@@ -102,21 +102,35 @@
       "recipeId": "components/Button/controls-001",
       "recipeIds": [
         "components/Button/controls-001",
+        "components/Button/controls-002",
         "components/Button/controls-003",
+        "components/Button/controls-004",
         "components/Button/controls-005",
         "components/Button/controls-006",
         "components/Button/controls-007",
+        "components/Button/controls-008",
         "components/Button/controls-009",
+        "components/Button/controls-010",
         "components/Button/controls-011",
+        "components/Button/controls-012",
         "components/Button/controls-013",
+        "components/Button/controls-014",
         "components/Button/controls-015",
+        "components/Button/controls-016",
         "components/Button/controls-017",
+        "components/Button/controls-018",
         "components/Button/controls-019",
+        "components/Button/controls-020",
         "components/Button/controls-021",
+        "components/Button/controls-022",
         "components/Button/controls-023",
+        "components/Button/controls-024",
         "components/Button/controls-025",
+        "components/Button/controls-026",
         "components/Button/controls-027",
-        "components/Button/controls-029"
+        "components/Button/controls-028",
+        "components/Button/controls-029",
+        "components/Button/controls-030"
       ],
       "status": "partial"
     },
@@ -351,12 +365,48 @@
         "components/Link/controls-007",
         "components/Link/controls-008",
         "components/Link/controls-009",
+        "components/Link/controls-010",
+        "components/Link/controls-011",
+        "components/Link/controls-012",
         "components/Link/controls-013",
+        "components/Link/controls-014",
+        "components/Link/controls-015",
+        "components/Link/controls-016",
+        "components/Link/controls-017",
+        "components/Link/controls-018",
+        "components/Link/controls-019",
+        "components/Link/controls-020",
         "components/Link/controls-021",
+        "components/Link/controls-022",
+        "components/Link/controls-023",
+        "components/Link/controls-024",
+        "components/Link/controls-025",
+        "components/Link/controls-026",
+        "components/Link/controls-027",
+        "components/Link/controls-028",
         "components/Link/controls-029",
         "components/Link/controls-030",
+        "components/Link/controls-031",
+        "components/Link/controls-032",
+        "components/Link/controls-033",
+        "components/Link/controls-034",
+        "components/Link/controls-035",
+        "components/Link/controls-036",
+        "components/Link/controls-037",
         "components/Link/controls-038",
+        "components/Link/controls-039",
+        "components/Link/controls-040",
+        "components/Link/controls-041",
+        "components/Link/controls-042",
+        "components/Link/controls-043",
+        "components/Link/controls-044",
+        "components/Link/controls-045",
         "components/Link/controls-046",
+        "components/Link/controls-047",
+        "components/Link/controls-048",
+        "components/Link/controls-049",
+        "components/Link/controls-050",
+        "components/Link/controls-051",
         "components/Link/on-container-001",
         "components/Link/on-container-002",
         "components/Link/on-container-003",
@@ -366,12 +416,48 @@
         "components/Link/on-container-007",
         "components/Link/on-container-008",
         "components/Link/on-container-009",
+        "components/Link/on-container-010",
+        "components/Link/on-container-011",
+        "components/Link/on-container-012",
         "components/Link/on-container-013",
+        "components/Link/on-container-014",
+        "components/Link/on-container-015",
+        "components/Link/on-container-016",
+        "components/Link/on-container-017",
+        "components/Link/on-container-018",
+        "components/Link/on-container-019",
+        "components/Link/on-container-020",
         "components/Link/on-container-021",
+        "components/Link/on-container-022",
+        "components/Link/on-container-023",
+        "components/Link/on-container-024",
+        "components/Link/on-container-025",
+        "components/Link/on-container-026",
+        "components/Link/on-container-027",
+        "components/Link/on-container-028",
         "components/Link/on-container-029",
         "components/Link/on-container-030",
+        "components/Link/on-container-031",
+        "components/Link/on-container-032",
+        "components/Link/on-container-033",
+        "components/Link/on-container-034",
+        "components/Link/on-container-035",
+        "components/Link/on-container-036",
+        "components/Link/on-container-037",
         "components/Link/on-container-038",
-        "components/Link/on-container-046"
+        "components/Link/on-container-039",
+        "components/Link/on-container-040",
+        "components/Link/on-container-041",
+        "components/Link/on-container-042",
+        "components/Link/on-container-043",
+        "components/Link/on-container-044",
+        "components/Link/on-container-045",
+        "components/Link/on-container-046",
+        "components/Link/on-container-047",
+        "components/Link/on-container-048",
+        "components/Link/on-container-049",
+        "components/Link/on-container-050",
+        "components/Link/on-container-051"
       ],
       "status": "partial"
     },
@@ -656,7 +742,7 @@
         "components/TextInput/controls-005",
         "components/TextInput/controls-006"
       ],
-      "status": "partial"
+      "status": "supported"
     },
     {
       "id": "components:Textarea",
@@ -678,7 +764,7 @@
         "components/Textarea/controls-010",
         "components/Textarea/controls-011"
       ],
-      "status": "partial"
+      "status": "supported"
     },
     {
       "id": "components:Tree",
@@ -1871,17 +1957,6 @@
       ]
     },
     {
-      "id": "components:Badge",
-      "status": "partial",
-      "limitations": [
-        "Status dot and dismiss are independently hideable native properties.",
-        "Arbitrary custom status colors remain editable fill overrides.",
-        "Forced-colors media rendering remains in CSS.",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported.",
-        "Every variant/emphasis/state at default size; every variant/emphasis at small/default state."
-      ]
-    },
-    {
       "id": "components:Box",
       "status": "partial",
       "limitations": [
@@ -1900,8 +1975,6 @@
       "limitations": [
         "Full-width behavior is native frame resizing; square aspect swaps text content for a native icon.",
         "CSS forced-colors media mode is represented by the browser, not this light/dark library.",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported.",
-        "Every intent/emphasis/state at medium size and medium rounding; all size/rounding/aspect/state combinations for default intent and strong emphasis.",
         "Source-data gap: states referring to absent released color tokens are omitted.",
         "Browser verification proves their computed color inherits arbitrary consumer context.",
         "See docs/source-token-defects.md and control-coverage.json."
@@ -2061,8 +2134,6 @@
       "status": "partial",
       "limitations": [
         "Native text wrapping/truncation is controlled by frame and text resizing. onContainer alternate semantic colors are supplied in independent Link/On container sets.",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported.",
-        "Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
         "Native text wrapping/truncation is controlled by frame and text resizing.",
         "Source-data gap: states referring to absent released color tokens are omitted.",
         "Browser verification proves their computed color inherits arbitrary consumer context.",
@@ -2225,28 +2296,6 @@
         "Triggers and panels are paired by position.",
         "Add/select actions validate equal counts before changing them.",
         "Direct native editing remains available; keyboard and runtime tab behavior remain in code."
-      ]
-    },
-    {
-      "id": "components:TextInput",
-      "status": "partial",
-      "limitations": [
-        "Hidden input types have no canvas asset.",
-        "Email/number/password/search/tel/time/url differ in browser semantics and text content; edit the text property.",
-        "Loading is a native icon snapshot rather than animation.",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported.",
-        "Every status/mode at baseline text/no slots; every slot/content combination at neutral/default."
-      ]
-    },
-    {
-      "id": "components:Textarea",
-      "status": "partial",
-      "limitations": [
-        "Native height can be resized to match minRows/maxRows; autosize is runtime text measurement.",
-        "Extra actions/decorators are exposed native icon slots.",
-        "Loading is a native icon snapshot rather than animation.",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported.",
-        "Every status/mode at baseline text/no slots/clearable=false; every slot/content/clearable combination at default/default."
       ]
     },
     {

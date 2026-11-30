@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "bundle": "node scripts/build-bundle.mjs",
+    "bundle": "node scripts/build-bundle.mjs && node scripts/audit-variant-coverage.mjs",
     "build": "node scripts/build.mjs",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test tests/*.test.ts",

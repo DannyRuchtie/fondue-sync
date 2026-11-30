@@ -82,7 +82,7 @@ The additional source examples do not imply that new native imports, visual acce
 
 ## Complete device coverage — 25 November 2026
 
-All 16 production scenarios have Desktop, Tablet and Mobile examples: 48 canonical device versions plus four preserved 1920px Wide versions, for 52 examples. The original overview scenarios retain their existing 1440/768/390px profile system; the additional surfaces retain 1728/1024/390px. This preserves the measured source geometries instead of relabelling or deleting existing versions. Scenario rows sort alphabetically; device widths descend within each scenario, with Wide retained before Desktop where present.
+The generated Examples page contains 16 production scenarios, one desktop specimen per scenario (the widest authored desktop viewport, 1728px or 1920px). The source retains the 52 authored fixtures for reference and responsive component testing; 36 alternate viewport IDs are excluded from generation. Existing editable alternate viewport sections may remain in the Examples archive and are not regenerated or deleted. Responsive component recipes remain available. Scenario rows sort alphabetically.
 
 The 18 missing counterparts are designed responsive adaptations, explicitly marked `productionReference.evidence: designed-adaptation` and labelled in their usage captions. No additional production observation or pixel parity is asserted. All 34 original example root definitions remain identical; `recipes/responsive-additions.json` records their original hashes and the exact new example/variant IDs.
 

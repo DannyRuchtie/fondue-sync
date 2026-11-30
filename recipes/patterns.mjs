@@ -495,22 +495,35 @@ add(
 );
 add(
   "Card.BannerIcon",
-  props({ variant: ["primary", "warning", "error", "success"] }, (p) =>
-    f(
-      "banner-icon",
-      [icon("icon", "document", 40, `color-${p.variant}-default`)],
-      {
-        width: 240,
-        height: 80,
-        primaryAlign: "CENTER",
-        bindings: { fills: S.dim },
-      },
-    ),
+  props(
+    { variant: ["primary", "warning", "error", "success", "default"] },
+    (p) =>
+      f(
+        "banner-icon",
+        [
+          icon(
+            "icon",
+            "document",
+            40,
+            p.variant === "default"
+              ? "color-low-contrast-default"
+              : `color-${p.variant}-default`,
+          ),
+        ],
+        {
+          width: 240,
+          height: 80,
+          primaryAlign: "CENTER",
+          bindings: { fills: S.dim },
+        },
+      ),
   ),
   {
     family: "Card",
     files: ["CardBanner.tsx", "styles/card.module.scss"],
-    covered: ["BannerIcon semantic variants primary/warning/error/success"],
+    covered: [
+      "BannerIcon semantic variants default/primary/warning/error/success",
+    ],
     limitations: [
       "Inverted parent tone overrides icon colors; use Banner.inverted for that composition.",
     ],

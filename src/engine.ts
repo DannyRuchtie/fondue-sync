@@ -25,8 +25,15 @@ import { read, write } from "./metadata";
 import { inspectPartialRecipe, partialRecipeProblems } from "./recovery";
 import { organizeSections } from "./sections";
 import { syncColorsPage } from "./colors";
-import { planCuratedGalleries, syncCuratedGalleries } from "./galleries";
+import {
+  pendingOverviewPreviews,
+  planCuratedGalleries,
+  refreshGalleryPreviews,
+  reflowSourcePages,
+  syncCuratedGalleries,
+} from "./galleries";
 import { uniqueSentences } from "./documentation";
+import { exampleDestination } from "./examples-presentation";
 import {
   managedPageKey,
   managedPageName,
@@ -47,6 +54,7 @@ type Index = {
   pages: Record<string, string>;
   sections?: Record<string, string>;
   sectionGuides?: Record<string, string>;
+  desktopOnlyExamples?: boolean;
   presentationNodes?: Record<string, string>;
   presentationInstances?: Record<string, string>;
   responsiveSupport?: Record<string, string>;
@@ -60,6 +68,10 @@ type Index = {
     }[];
   }[];
 };
+export type SyncProgress = (
+  message: string,
+  details?: { phase: string; completed: number; total: number },
+) => void;
 class FontServiceError extends Error {}
 export type Report = {
   release: string;
@@ -205,11 +217,20 @@ export class SyncEngine {
         ? this.api.getStyleByIdAsync(id)
         : this.api.getNodeByIdAsync(id);
   }
-  async inspect(progress?: (message: string) => void): Promise<Report> {
+  async inspect(
+    progress?: SyncProgress,
+    phase = "Comparing library",
+  ): Promise<Report> {
     const actions: Action[] = [];
-    for (const { entry } of this.entries()) {
-      if (actions.length % 25 === 0)
-        progress?.("Comparing managed assets: " + entry.id);
+    const entries = this.entries();
+    for (const { entry } of entries) {
+      progress?.("Comparing managed assets: " + entry.id, {
+        phase,
+        completed: actions.length,
+        total: entries.length,
+      });
+      if (progress && actions.length % 25 === 0)
+        await new Promise((resolve) => setTimeout(resolve, 0));
       const ref = this.index.assets[entry.id];
       const asset = ref ? await this.resolve(ref.id, ref.kind) : null;
       let baseline: RecordEntry | undefined;
@@ -268,6 +289,11 @@ export class SyncEngine {
         actions.push(action);
       }
     }
+    progress?.("Checking the managed asset ledger…", {
+      phase,
+      completed: entries.length,
+      total: entries.length,
+    });
     for (const [name, id] of Object.entries(this.index.collections)) {
       const collection =
         await this.api.variables.getVariableCollectionByIdAsync(id);
@@ -288,8 +314,40 @@ export class SyncEngine {
         });
     }
     const active = new Set(actions.map((a) => a.id));
+    const archivedExamples = new Set(
+      (this.bundle.archivedExampleIds ?? []).map((id) => `example:${id}`),
+    );
+    const archivePageId =
+      this.index.pages[managedPageKey(this.index, "Examples archive")];
     for (const [id, ref] of Object.entries(this.index.assets))
-      if (!active.has(id))
+      if (!active.has(id)) {
+        // A known alternate viewport is intentionally out of generation only when
+        // its exact owned section is safely retained on the archive page.
+        if (
+          archivePageId &&
+          ref.kind === "example" &&
+          archivedExamples.has(id)
+        ) {
+          const exampleId = id.slice("example:".length);
+          const node = await this.api.getNodeByIdAsync(ref.id);
+          const section = node?.parent;
+          if (
+            section?.type === "SECTION" &&
+            section.id === this.index.sections?.[exampleId] &&
+            section.parent?.id === archivePageId &&
+            read(section, "section-group") === exampleId
+          ) {
+            actions.push({
+              id,
+              kind: ref.kind,
+              definition: "",
+              action: "archived",
+              reason:
+                "Alternate viewport preserved in Examples archive; no longer generated.",
+            });
+            continue;
+          }
+        }
         actions.push({
           id,
           kind: ref.kind,
@@ -298,9 +356,15 @@ export class SyncEngine {
           reason:
             "Removed upstream; retained for published instances. Review an explicit migration.",
         });
+      }
     const counts: Record<string, number> = {};
     for (const action of actions)
       counts[action.action] = (counts[action.action] || 0) + 1;
+    const pendingPreviews =
+      this.bundle.provenance.consumerPresentation === 1
+        ? pendingOverviewPreviews(this.bundle, this.index)
+        : 0;
+    if (pendingPreviews) counts.overviewPending = pendingPreviews;
     return {
       release: this.bundle.release,
       fingerprint: this.bundle.fingerprint,
@@ -308,11 +372,13 @@ export class SyncEngine {
       warnings: [...this.warnings],
       errors: [],
       counts,
-      complete: !actions.some((a) =>
-        ["conflict", "missing", "retained", "create", "update"].includes(
-          a.action,
+      complete:
+        !pendingPreviews &&
+        !actions.some((a) =>
+          ["conflict", "missing", "retained", "create", "update"].includes(
+            a.action,
+          ),
         ),
-      ),
     };
   }
   async page(key: string): Promise<PageNode> {
@@ -495,9 +561,7 @@ export class SyncEngine {
     );
   }
 
-  async preflightFonts(
-    progress?: (message: string) => void,
-  ): Promise<string[]> {
+  async preflightFonts(progress?: SyncProgress): Promise<string[]> {
     const requirements = new Map<string, FontName>();
     const add = (family: string, style: string) =>
       requirements.set(family + ":" + style, { family, style });
@@ -526,9 +590,13 @@ export class SyncEngine {
     // Generated documentation uses the released primary family as well.
     if (this.bundle.recipes.length) add("Diatype", "Regular");
     const errors: string[] = [];
-    for (const font of requirements.values())
+    for (const [index, font] of [...requirements.values()].entries())
       try {
-        progress?.("Checking source font: " + font.family + " " + font.style);
+        progress?.("Checking source font: " + font.family + " " + font.style, {
+          phase: "Checking fonts",
+          completed: index,
+          total: requirements.size,
+        });
         await this.fontFor(font.family, font.style);
       } catch (error) {
         errors.push(String(error));
@@ -1592,7 +1660,7 @@ export class SyncEngine {
     await this.recoverPendingRecipe(set, recipe);
     set.clipsContent = false;
     set.name = recipe.assetName ?? recipe.name;
-    set.description =
+    let description =
       recipe.documentation?.description ??
       `Fondue ${this.bundle.release}. ${recipe.package}: ${recipe.name}. ${recipe.status}. ${recipe.limitations.join(" ")}\nSources: ${recipe.source.join(", ")}`;
     if (recipe.documentation?.links) {
@@ -1601,9 +1669,9 @@ export class SyncEngine {
         .slice(1)
         .map((link) => link.uri);
       if (additional.length)
-        set.description +=
-          "\n\nAdditional documentation: " + additional.join("\n");
+        description += "\n\nAdditional documentation: " + additional.join("\n");
     }
+    set.description = description;
     const nativeName = (props: Record<string, string>) =>
       Object.entries(props)
         .map(([k, v]) => `${k}=${v.trim() === "" ? "(empty)" : v}`)
@@ -1634,7 +1702,7 @@ export class SyncEngine {
       component.name = nativeName(variant.props);
       await this.layer(variant.root, set, component, set);
       component.name = nativeName(variant.props);
-      component.description = set.description;
+      component.description = description;
       if (recipe.documentation?.links)
         component.documentationLinks = recipe.documentation.links.slice(0, 1);
       component.x = 0;
@@ -1833,7 +1901,10 @@ export class SyncEngine {
       }
     }
   }
-  async sync(progress?: (message: string) => void): Promise<Report> {
+  async sync(
+    progress?: SyncProgress,
+    options: { preserveConflicts?: boolean } = {},
+  ): Promise<Report> {
     this.appliedPropertyDefaults.clear();
     const fontErrors = await this.preflightFonts(progress);
     if (fontErrors.length) {
@@ -1855,9 +1926,14 @@ export class SyncEngine {
       plan.complete = false;
       return plan;
     }
+    const conflicts = plan.actions.filter((a) => a.action === "conflict");
+    const preserving = Boolean(options.preserveConflicts && conflicts.length);
     if (
       plan.actions.some(
-        (a) => a.action === "conflict" || a.action === "missing",
+        (a) =>
+          a.action === "missing" ||
+          (a.action === "conflict" &&
+            (!options.preserveConflicts || a.id.startsWith("collection:"))),
       )
     ) {
       plan.errors.push(
@@ -1880,7 +1956,8 @@ export class SyncEngine {
     this.save(); // Initialize/migrate the empty ledger before allocating any canvas assets.
     const retryFonts = Boolean(this.index.fontWarnings?.length);
     this.warnings = (this.index.warnings ?? []).filter(
-      (w) => !w.startsWith("Font "),
+      (w) =>
+        !w.startsWith("Font ") && !w.startsWith("Compatible update preserves "),
     );
     this.fonts.clear();
     if (retryFonts)
@@ -1892,9 +1969,45 @@ export class SyncEngine {
           action.action = "update";
           action.reason = "Retrying source fonts after a previous fallback.";
         }
-    const runnable = plan.actions.filter((a) =>
-      ["create", "update"].includes(a.action),
+    const blockedRecipes = new Set(
+      conflicts.filter((a) => a.kind === "recipe").map((a) => a.id.slice(7)),
     );
+    const references = (node: any): string[] => [
+      ...(node.recipeId ? [node.recipeId] : []),
+      ...(node.componentName
+        ? this.bundle.recipes
+            .filter((r) => r.name.split("/")[0] === node.componentName)
+            .map((r) => r.id)
+        : []),
+      ...(node.children ?? []).flatMap((child: any) => references(child)),
+    ];
+    if (preserving) {
+      let changed = true;
+      while (changed) {
+        changed = false;
+        for (const recipe of this.bundle.recipes)
+          if (
+            !blockedRecipes.has(recipe.id) &&
+            recipe.variants.some((v) =>
+              references(v.root).some((id) => blockedRecipes.has(id)),
+            )
+          ) {
+            blockedRecipes.add(recipe.id);
+            changed = true;
+          }
+      }
+      this.warnings.push(
+        `Compatible update preserves ${conflicts.length} locally edited assets and their recipe dependents. Existing examples and guide copy remain unchanged; missing overview previews are added when safe. Full release synchronization remains pending.`,
+      );
+    }
+    const runnable = plan.actions.filter(
+      (a) =>
+        ["create", "update"].includes(a.action) &&
+        (!preserving ||
+          (!["guide", "example"].includes(a.kind) &&
+            !(a.kind === "recipe" && blockedRecipes.has(a.id.slice(7))))),
+    );
+    progress?.("Preparing variable collections…");
     try {
       for (const name of new Set(this.bundle.tokens.map((t) => t.collection)))
         await this.collection(name);
@@ -1916,8 +2029,12 @@ export class SyncEngine {
         errors.push(`${action.id}: ${String(error)}`);
       }
     }
-    for (const action of runnable) {
-      progress?.(`${action.action}: ${action.id}`);
+    for (const [index, action] of runnable.entries()) {
+      progress?.(`${action.action}: ${action.id}`, {
+        phase: "Applying updates",
+        completed: index,
+        total: runnable.length,
+      });
       let asset: any = null;
       let previousSnapshot: string | null = null;
       let previousDefinition: string | null = null;
@@ -2047,7 +2164,13 @@ export class SyncEngine {
           await this.applyRecipe(def, asset);
         }
         if (action.kind === "example") {
-          const page = await this.page("Examples");
+          const page = await this.page(
+            exampleDestination(
+              def,
+              this.bundle.examples ?? [],
+              this.index.desktopOnlyExamples,
+            ),
+          );
           if (!asset) {
             asset = this.api.createFrame();
             page.appendChild(asset);
@@ -2176,7 +2299,8 @@ export class SyncEngine {
     }
     // Presentation runs only after successful asset construction. Failed or
     // conflicted source assets must not be moved into a seemingly complete library.
-    if (errors.length === 0) {
+    if (errors.length === 0 && !preserving) {
+      progress?.("Organizing library pages, sections and guides…");
       try {
         await syncManagedPageNames(this.api, this.index);
         const organization =
@@ -2193,13 +2317,29 @@ export class SyncEngine {
         errors.push(`Library presentation incomplete: ${String(error)}`);
       }
     }
+    if (
+      errors.length === 0 &&
+      preserving &&
+      this.bundle.provenance.consumerPresentation === 1
+    ) {
+      try {
+        progress?.("Refreshing component overview previews…");
+        const gallery = await this.refreshOverviewPreviews(progress);
+        this.warnings.push(
+          ...gallery.warnings,
+          `Overview refreshed: ${gallery.added} linked previews added across ${gallery.groups} families.`,
+        );
+      } catch (error) {
+        errors.push(`Overview refresh incomplete: ${String(error)}`);
+      }
+    }
     this.index.lastErrors = [...errors];
     this.index.fontWarnings = this.warnings.filter((w) =>
       w.startsWith("Font "),
     );
     this.index.warnings = [...this.warnings];
     this.save();
-    const result = await this.inspect(progress);
+    const result = await this.inspect(progress, "Verifying updated library");
     result.errors = errors;
     result.warnings = [...this.warnings];
     result.complete = result.complete && errors.length === 0;
@@ -2257,5 +2397,21 @@ export class SyncEngine {
         ...examples.warnings,
       ],
     };
+  }
+
+  async refreshOverviewPreviews(progress?: SyncProgress) {
+    const sourceLayout = await reflowSourcePages(
+      this.api,
+      this.index,
+      progress,
+    );
+    const gallery = await refreshGalleryPreviews(
+      this.api,
+      this.bundle,
+      this.index,
+      () => this.save(),
+      progress,
+    );
+    return { ...gallery, sourceLayout };
   }
 }

@@ -1064,64 +1064,9 @@ add(
     "Message/action text and leading/dismiss icon visibility are native properties. Arbitrary custom React action content is composed with the other native control assets. Forced-colors media rendering remains in CSS.",
   ],
 );
-// Reviewed profile contract: cover every enum value with coupled visual states,
-// while avoiding thousands of unlikely cross-product variants. The exposed TEXT,
-// BOOLEAN and INSTANCE_SWAP properties handle arbitrary labels and icons.
-export const profilePolicy = {
-  Button:
-    "Every intent/emphasis/state at medium size and medium rounding; all size/rounding/aspect/state combinations for default intent and strong emphasis.",
-  Link: "Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-  Badge:
-    "Every variant/emphasis/state at default size; every variant/emphasis at small/default state.",
-  TextInput:
-    "Every status/mode at baseline text/no slots; every slot/content combination at neutral/default.",
-  Textarea:
-    "Every status/mode at baseline text/no slots/clearable=false; every slot/content/clearable combination at default/default.",
-};
-const reviewedProfile = (family, p) => {
-  if (family === "Button")
-    return (
-      (p.size === "medium" &&
-        p.rounding === "medium" &&
-        p.aspect === "default") ||
-      (p.variant === "default" && p.emphasis === "strong")
-    );
-  if (family === "Link")
-    return (
-      (p.size === "medium" && p.weight === "regular") ||
-      ((p.color === "primary" || p.onContainer === "secondary") &&
-        p.underline === "auto" &&
-        p.state === "default")
-    );
-  if (family === "Badge") return p.size === "default" || p.state === "default";
-  if (family === "TextInput")
-    return (
-      (p.content === "value" && p.slots === "none") ||
-      (p.status === "neutral" && p.mode === "default")
-    );
-  if (family === "Textarea")
-    return (
-      (p.content === "value" &&
-        p.slots === "none" &&
-        p.clearable === "false") ||
-      (p.status === "default" && p.mode === "default")
-    );
-  return true;
-};
-for (const recipe of recipes) {
-  const family = recipe.name.split("/")[0],
-    before = recipe.variants.length;
-  recipe.variants = recipe.variants.filter((v) =>
-    reviewedProfile(family, v.props),
-  );
-  if (recipe.variants.length !== before || profilePolicy[family]) {
-    recipe.status = "partial";
-    recipe.limitations.push(
-      "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. " +
-        profilePolicy[family],
-    );
-  }
-}
+// Generate every declared finite combination. TEXT, BOOLEAN and INSTANCE_SWAP
+// properties cover open-ended content without sampling the visual variant axes.
+export const profilePolicy = {};
 
 // Source-data gaps: these declared custom properties do not exist in released CSS.
 // Browser measurement proves their color becomes inherited from arbitrary consumer context.
@@ -1212,9 +1157,7 @@ for (const entry of coverage) {
   ).length;
   entry.reviewedProfiles =
     profilePolicy[entry.name] ?? "All listed finite source combinations";
-  entry.supportsAllCombinations =
-    !profilePolicy[entry.name] &&
-    !omittedSourceStates.some((s) => s.recipeId.split("/")[1] === entry.name);
+  entry.supportsAllCombinations = entry.variants === entry.sourceMatrixVariants;
   entry.status = entry.supportsAllCombinations ? "supported" : "partial";
 }
 // Figma asset names expose the source partition rather than an opaque ordinal.

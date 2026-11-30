@@ -1,19 +1,7 @@
 {
   "release": "13.11.1",
-  "definition": "Reviewed finite static visual controls. Enum values are illustrated through explicit profiles, not the full cross product. Native validation required before publication. 27 unresolved source-data profiles omitted; no substituted colors.",
-  "counts": {
-    "sets": 83,
-    "variants": 861,
-    "omittedSourceProfiles": 27
-  },
-  "profilePolicy": {
-    "Button": "Every intent/emphasis/state at medium size and medium rounding; all size/rounding/aspect/state combinations for default intent and strong emphasis.",
-    "Link": "Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-    "Badge": "Every variant/emphasis/state at default size; every variant/emphasis at small/default state.",
-    "TextInput": "Every status/mode at baseline text/no slots; every slot/content combination at neutral/default.",
-    "Textarea": "Every status/mode at baseline text/no slots/clearable=false; every slot/content/clearable combination at default/default."
-  },
-  "families": [
+  "definition": "Every declared finite control combination is generated except explicit released-source token defects; continuous values and browser/runtime behavior are excluded.",
+  "coverage": [
     {
       "name": "Button",
       "status": "partial",
@@ -51,8 +39,8 @@
           "disabled"
         ]
       },
-      "variants": 127,
-      "nativeSets": 16,
+      "variants": 864,
+      "nativeSets": 30,
       "source": [
         "packages/components/src/components/Button/Button.metadata.json",
         "packages/components/src/components/Button/Button.tsx",
@@ -64,45 +52,15 @@
         "All native icon instances expose INSTANCE_SWAP and BOOLEAN visibility properties."
       ],
       "omissions": [
-        "Full-width behavior is native frame resizing; square aspect swaps text content for a native icon. CSS forced-colors media mode is represented by the browser, not this light/dark library.",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every intent/emphasis/state at medium size and medium rounding; all size/rounding/aspect/state combinations for default intent and strong emphasis.",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every intent/emphasis/state at medium size and medium rounding; all size/rounding/aspect/state combinations for default intent and strong emphasis.",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every intent/emphasis/state at medium size and medium rounding; all size/rounding/aspect/state combinations for default intent and strong emphasis.",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every intent/emphasis/state at medium size and medium rounding; all size/rounding/aspect/state combinations for default intent and strong emphasis.",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every intent/emphasis/state at medium size and medium rounding; all size/rounding/aspect/state combinations for default intent and strong emphasis.",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every intent/emphasis/state at medium size and medium rounding; all size/rounding/aspect/state combinations for default intent and strong emphasis.",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every intent/emphasis/state at medium size and medium rounding; all size/rounding/aspect/state combinations for default intent and strong emphasis.",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every intent/emphasis/state at medium size and medium rounding; all size/rounding/aspect/state combinations for default intent and strong emphasis.",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every intent/emphasis/state at medium size and medium rounding; all size/rounding/aspect/state combinations for default intent and strong emphasis.",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every intent/emphasis/state at medium size and medium rounding; all size/rounding/aspect/state combinations for default intent and strong emphasis.",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every intent/emphasis/state at medium size and medium rounding; all size/rounding/aspect/state combinations for default intent and strong emphasis.",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every intent/emphasis/state at medium size and medium rounding; all size/rounding/aspect/state combinations for default intent and strong emphasis.",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every intent/emphasis/state at medium size and medium rounding; all size/rounding/aspect/state combinations for default intent and strong emphasis.",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every intent/emphasis/state at medium size and medium rounding; all size/rounding/aspect/state combinations for default intent and strong emphasis.",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every intent/emphasis/state at medium size and medium rounding; all size/rounding/aspect/state combinations for default intent and strong emphasis.",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every intent/emphasis/state at medium size and medium rounding; all size/rounding/aspect/state combinations for default intent and strong emphasis.",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every intent/emphasis/state at medium size and medium rounding; all size/rounding/aspect/state combinations for default intent and strong emphasis.",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every intent/emphasis/state at medium size and medium rounding; all size/rounding/aspect/state combinations for default intent and strong emphasis.",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every intent/emphasis/state at medium size and medium rounding; all size/rounding/aspect/state combinations for default intent and strong emphasis.",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every intent/emphasis/state at medium size and medium rounding; all size/rounding/aspect/state combinations for default intent and strong emphasis.",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every intent/emphasis/state at medium size and medium rounding; all size/rounding/aspect/state combinations for default intent and strong emphasis.",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every intent/emphasis/state at medium size and medium rounding; all size/rounding/aspect/state combinations for default intent and strong emphasis.",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every intent/emphasis/state at medium size and medium rounding; all size/rounding/aspect/state combinations for default intent and strong emphasis.",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every intent/emphasis/state at medium size and medium rounding; all size/rounding/aspect/state combinations for default intent and strong emphasis.",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every intent/emphasis/state at medium size and medium rounding; all size/rounding/aspect/state combinations for default intent and strong emphasis.",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every intent/emphasis/state at medium size and medium rounding; all size/rounding/aspect/state combinations for default intent and strong emphasis.",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every intent/emphasis/state at medium size and medium rounding; all size/rounding/aspect/state combinations for default intent and strong emphasis.",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every intent/emphasis/state at medium size and medium rounding; all size/rounding/aspect/state combinations for default intent and strong emphasis.",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every intent/emphasis/state at medium size and medium rounding; all size/rounding/aspect/state combinations for default intent and strong emphasis.",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every intent/emphasis/state at medium size and medium rounding; all size/rounding/aspect/state combinations for default intent and strong emphasis."
+        "Full-width behavior is native frame resizing; square aspect swaps text content for a native icon. CSS forced-colors media mode is represented by the browser, not this light/dark library."
       ],
       "sourceMatrixVariants": 900,
-      "reviewedProfiles": "Every intent/emphasis/state at medium size and medium rounding; all size/rounding/aspect/state combinations for default intent and strong emphasis.",
+      "reviewedProfiles": "All listed finite source combinations",
       "supportsAllCombinations": false
     },
     {
       "name": "Badge",
-      "status": "partial",
+      "status": "supported",
       "axes": {
         "variant": [
           "default",
@@ -125,7 +83,7 @@
           "disabled"
         ]
       },
-      "variants": 40,
+      "variants": 60,
       "nativeSets": 2,
       "source": [
         "packages/components/src/components/Badge/Badge.metadata.json",
@@ -142,13 +100,11 @@
         "All native icon instances expose INSTANCE_SWAP and BOOLEAN visibility properties."
       ],
       "omissions": [
-        "Status dot and dismiss are independently hideable native properties. Arbitrary custom status colors remain editable fill overrides. Forced-colors media rendering remains in CSS.",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every variant/emphasis/state at default size; every variant/emphasis at small/default state.",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every variant/emphasis/state at default size; every variant/emphasis at small/default state."
+        "Status dot and dismiss are independently hideable native properties. Arbitrary custom status colors remain editable fill overrides. Forced-colors media rendering remains in CSS."
       ],
       "sourceMatrixVariants": 60,
-      "reviewedProfiles": "Every variant/emphasis/state at default size; every variant/emphasis at small/default state.",
-      "supportsAllCombinations": false
+      "reviewedProfiles": "All listed finite source combinations",
+      "supportsAllCombinations": true
     },
     {
       "name": "Checkbox",
@@ -279,7 +235,7 @@
     },
     {
       "name": "TextInput",
-      "status": "partial",
+      "status": "supported",
       "axes": {
         "status": [
           "neutral",
@@ -305,7 +261,7 @@
           "both"
         ]
       },
-      "variants": 27,
+      "variants": 160,
       "nativeSets": 6,
       "source": [
         "packages/components/src/components/TextInput/TextInput.metadata.json",
@@ -318,21 +274,15 @@
         "All native icon instances expose INSTANCE_SWAP and BOOLEAN visibility properties."
       ],
       "omissions": [
-        "Hidden input types have no canvas asset. Email/number/password/search/tel/time/url differ in browser semantics and text content; edit the text property. Loading is a native icon snapshot rather than animation.",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every status/mode at baseline text/no slots; every slot/content combination at neutral/default.",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every status/mode at baseline text/no slots; every slot/content combination at neutral/default.",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every status/mode at baseline text/no slots; every slot/content combination at neutral/default.",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every status/mode at baseline text/no slots; every slot/content combination at neutral/default.",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every status/mode at baseline text/no slots; every slot/content combination at neutral/default.",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every status/mode at baseline text/no slots; every slot/content combination at neutral/default."
+        "Hidden input types have no canvas asset. Email/number/password/search/tel/time/url differ in browser semantics and text content; edit the text property. Loading is a native icon snapshot rather than animation."
       ],
       "sourceMatrixVariants": 160,
-      "reviewedProfiles": "Every status/mode at baseline text/no slots; every slot/content combination at neutral/default.",
-      "supportsAllCombinations": false
+      "reviewedProfiles": "All listed finite source combinations",
+      "supportsAllCombinations": true
     },
     {
       "name": "Textarea",
-      "status": "partial",
+      "status": "supported",
       "axes": {
         "status": [
           "default",
@@ -362,7 +312,7 @@
           "both"
         ]
       },
-      "variants": 35,
+      "variants": 320,
       "nativeSets": 11,
       "source": [
         "packages/components/src/components/Textarea/Textarea.metadata.json",
@@ -375,22 +325,11 @@
         "All native icon instances expose INSTANCE_SWAP and BOOLEAN visibility properties."
       ],
       "omissions": [
-        "Native height can be resized to match minRows/maxRows; autosize is runtime text measurement. Extra actions/decorators are exposed native icon slots. Loading is a native icon snapshot rather than animation.",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every status/mode at baseline text/no slots/clearable=false; every slot/content/clearable combination at default/default.",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every status/mode at baseline text/no slots/clearable=false; every slot/content/clearable combination at default/default.",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every status/mode at baseline text/no slots/clearable=false; every slot/content/clearable combination at default/default.",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every status/mode at baseline text/no slots/clearable=false; every slot/content/clearable combination at default/default.",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every status/mode at baseline text/no slots/clearable=false; every slot/content/clearable combination at default/default.",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every status/mode at baseline text/no slots/clearable=false; every slot/content/clearable combination at default/default.",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every status/mode at baseline text/no slots/clearable=false; every slot/content/clearable combination at default/default.",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every status/mode at baseline text/no slots/clearable=false; every slot/content/clearable combination at default/default.",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every status/mode at baseline text/no slots/clearable=false; every slot/content/clearable combination at default/default.",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every status/mode at baseline text/no slots/clearable=false; every slot/content/clearable combination at default/default.",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every status/mode at baseline text/no slots/clearable=false; every slot/content/clearable combination at default/default."
+        "Native height can be resized to match minRows/maxRows; autosize is runtime text measurement. Extra actions/decorators are exposed native icon slots. Loading is a native icon snapshot rather than animation."
       ],
       "sourceMatrixVariants": 320,
-      "reviewedProfiles": "Every status/mode at baseline text/no slots/clearable=false; every slot/content/clearable combination at default/default.",
-      "supportsAllCombinations": false
+      "reviewedProfiles": "All listed finite source combinations",
+      "supportsAllCombinations": true
     },
     {
       "name": "Tag",
@@ -440,7 +379,7 @@
     },
     {
       "name": "Link",
-      "status": "partial",
+      "status": "supported",
       "axes": {
         "color": [
           "primary",
@@ -476,8 +415,8 @@
           "disabled"
         ]
       },
-      "variants": 92,
-      "nativeSets": 30,
+      "variants": 1512,
+      "nativeSets": 102,
       "source": [
         "packages/components/src/components/Link/Link.metadata.json",
         "packages/components/src/components/Link/Link.tsx",
@@ -489,62 +428,11 @@
         "All native icon instances expose INSTANCE_SWAP and BOOLEAN visibility properties."
       ],
       "omissions": [
-        "Native text wrapping/truncation is controlled by frame and text resizing. onContainer alternate semantic colors are supplied in independent Link/On container sets.",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile)."
+        "Native text wrapping/truncation is controlled by frame and text resizing. onContainer alternate semantic colors are supplied in independent Link/On container sets."
       ],
       "sourceMatrixVariants": 1512,
-      "reviewedProfiles": "Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-      "supportsAllCombinations": false
+      "reviewedProfiles": "All listed finite source combinations",
+      "supportsAllCombinations": true
     },
     {
       "name": "Link",
@@ -584,8 +472,8 @@
           "disabled"
         ]
       },
-      "variants": 84,
-      "nativeSets": 30,
+      "variants": 1344,
+      "nativeSets": 102,
       "source": [
         "packages/components/src/components/Link/Link.metadata.json",
         "packages/components/src/components/Link/Link.tsx",
@@ -597,61 +485,10 @@
         "All native icon instances expose INSTANCE_SWAP and BOOLEAN visibility properties."
       ],
       "omissions": [
-        "Native text wrapping/truncation is controlled by frame and text resizing.",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
-        "Reviewed profile contract: all enum values have native examples, but the full cross-product is not imported. Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile)."
+        "Native text wrapping/truncation is controlled by frame and text resizing."
       ],
       "sourceMatrixVariants": 1512,
-      "reviewedProfiles": "Every color or on-container color × underline × state at medium/regular; every size × weight at primary/auto/default (and secondary container for on-container profile).",
+      "reviewedProfiles": "All listed finite source combinations",
       "supportsAllCombinations": false
     },
     {
@@ -735,7 +572,7 @@
         "All native icon instances expose INSTANCE_SWAP and BOOLEAN visibility properties."
       ],
       "omissions": [
-        "Hug-width controls can resize natively; item count is arbitrary through duplication. Responsive label clamp is represented at the 16px maximum."
+        "Fixed two-item specimen. Use the additive SegmentedControl/Root and /Item components for variable item count through native slots. Responsive label clamp is represented at the 16px maximum."
       ],
       "sourceMatrixVariants": 48,
       "reviewedProfiles": "All listed finite source combinations",
@@ -831,47 +668,23 @@
       "supportsAllCombinations": true
     }
   ],
-  "sourceTokenDefects": [
-    {
-      "token": "color-primary-pressed",
-      "family": "Button",
-      "source": "packages/components/src/components/Button/styles/button.module.scss",
-      "lines": [
-        168,
-        178
-      ],
-      "state": "variant=default, emphasis=default|weak, state=active"
-    },
-    {
-      "token": "color-container-success-on-success-container-pressed",
-      "family": "Button",
-      "source": "packages/components/src/components/Button/styles/button.module.scss",
-      "lines": [
-        202
-      ],
-      "state": "variant=positive, emphasis=default, state=active"
-    },
-    {
-      "token": "color-container-disabled-on-disabled",
-      "family": "Tag",
-      "source": "packages/components/src/components/Tag/styles/tag.module.scss",
-      "lines": [
-        74,
-        79
-      ],
-      "state": "state=disabled"
-    },
-    {
-      "token": "color-container-disabled-on-disabled",
-      "family": "Link",
-      "source": "packages/components/src/components/Link/styles/link.module.scss",
-      "lines": [
-        101
-      ],
-      "state": "onContainer=disabled, state=default|hover"
-    }
-  ],
   "omittedSourceStates": [
+    {
+      "recipeId": "components/Button/controls-001",
+      "variantId": "variant=default;emphasis=default;rounding=medium;aspect=default;size=small;state=active",
+      "props": {
+        "variant": "default",
+        "emphasis": "default",
+        "rounding": "medium",
+        "aspect": "default",
+        "size": "small",
+        "state": "active"
+      },
+      "tokens": [
+        "color-primary-pressed"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
     {
       "recipeId": "components/Button/controls-001",
       "variantId": "variant=default;emphasis=default;rounding=medium;aspect=default;size=medium;state=active",
@@ -881,6 +694,182 @@
         "rounding": "medium",
         "aspect": "default",
         "size": "medium",
+        "state": "active"
+      },
+      "tokens": [
+        "color-primary-pressed"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Button/controls-001",
+      "variantId": "variant=default;emphasis=default;rounding=medium;aspect=default;size=large;state=active",
+      "props": {
+        "variant": "default",
+        "emphasis": "default",
+        "rounding": "medium",
+        "aspect": "default",
+        "size": "large",
+        "state": "active"
+      },
+      "tokens": [
+        "color-primary-pressed"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Button/controls-001",
+      "variantId": "variant=default;emphasis=default;rounding=medium;aspect=square;size=small;state=active",
+      "props": {
+        "variant": "default",
+        "emphasis": "default",
+        "rounding": "medium",
+        "aspect": "square",
+        "size": "small",
+        "state": "active"
+      },
+      "tokens": [
+        "color-primary-pressed"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Button/controls-001",
+      "variantId": "variant=default;emphasis=default;rounding=medium;aspect=square;size=medium;state=active",
+      "props": {
+        "variant": "default",
+        "emphasis": "default",
+        "rounding": "medium",
+        "aspect": "square",
+        "size": "medium",
+        "state": "active"
+      },
+      "tokens": [
+        "color-primary-pressed"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Button/controls-001",
+      "variantId": "variant=default;emphasis=default;rounding=medium;aspect=square;size=large;state=active",
+      "props": {
+        "variant": "default",
+        "emphasis": "default",
+        "rounding": "medium",
+        "aspect": "square",
+        "size": "large",
+        "state": "active"
+      },
+      "tokens": [
+        "color-primary-pressed"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Button/controls-002",
+      "variantId": "variant=default;emphasis=default;rounding=full;aspect=default;size=small;state=active",
+      "props": {
+        "variant": "default",
+        "emphasis": "default",
+        "rounding": "full",
+        "aspect": "default",
+        "size": "small",
+        "state": "active"
+      },
+      "tokens": [
+        "color-primary-pressed"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Button/controls-002",
+      "variantId": "variant=default;emphasis=default;rounding=full;aspect=default;size=medium;state=active",
+      "props": {
+        "variant": "default",
+        "emphasis": "default",
+        "rounding": "full",
+        "aspect": "default",
+        "size": "medium",
+        "state": "active"
+      },
+      "tokens": [
+        "color-primary-pressed"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Button/controls-002",
+      "variantId": "variant=default;emphasis=default;rounding=full;aspect=default;size=large;state=active",
+      "props": {
+        "variant": "default",
+        "emphasis": "default",
+        "rounding": "full",
+        "aspect": "default",
+        "size": "large",
+        "state": "active"
+      },
+      "tokens": [
+        "color-primary-pressed"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Button/controls-002",
+      "variantId": "variant=default;emphasis=default;rounding=full;aspect=square;size=small;state=active",
+      "props": {
+        "variant": "default",
+        "emphasis": "default",
+        "rounding": "full",
+        "aspect": "square",
+        "size": "small",
+        "state": "active"
+      },
+      "tokens": [
+        "color-primary-pressed"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Button/controls-002",
+      "variantId": "variant=default;emphasis=default;rounding=full;aspect=square;size=medium;state=active",
+      "props": {
+        "variant": "default",
+        "emphasis": "default",
+        "rounding": "full",
+        "aspect": "square",
+        "size": "medium",
+        "state": "active"
+      },
+      "tokens": [
+        "color-primary-pressed"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Button/controls-002",
+      "variantId": "variant=default;emphasis=default;rounding=full;aspect=square;size=large;state=active",
+      "props": {
+        "variant": "default",
+        "emphasis": "default",
+        "rounding": "full",
+        "aspect": "square",
+        "size": "large",
+        "state": "active"
+      },
+      "tokens": [
+        "color-primary-pressed"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Button/controls-003",
+      "variantId": "variant=default;emphasis=weak;rounding=medium;aspect=default;size=small;state=active",
+      "props": {
+        "variant": "default",
+        "emphasis": "weak",
+        "rounding": "medium",
+        "aspect": "default",
+        "size": "small",
         "state": "active"
       },
       "tokens": [
@@ -905,6 +894,182 @@
       "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
     },
     {
+      "recipeId": "components/Button/controls-003",
+      "variantId": "variant=default;emphasis=weak;rounding=medium;aspect=default;size=large;state=active",
+      "props": {
+        "variant": "default",
+        "emphasis": "weak",
+        "rounding": "medium",
+        "aspect": "default",
+        "size": "large",
+        "state": "active"
+      },
+      "tokens": [
+        "color-primary-pressed"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Button/controls-003",
+      "variantId": "variant=default;emphasis=weak;rounding=medium;aspect=square;size=small;state=active",
+      "props": {
+        "variant": "default",
+        "emphasis": "weak",
+        "rounding": "medium",
+        "aspect": "square",
+        "size": "small",
+        "state": "active"
+      },
+      "tokens": [
+        "color-primary-pressed"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Button/controls-003",
+      "variantId": "variant=default;emphasis=weak;rounding=medium;aspect=square;size=medium;state=active",
+      "props": {
+        "variant": "default",
+        "emphasis": "weak",
+        "rounding": "medium",
+        "aspect": "square",
+        "size": "medium",
+        "state": "active"
+      },
+      "tokens": [
+        "color-primary-pressed"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Button/controls-003",
+      "variantId": "variant=default;emphasis=weak;rounding=medium;aspect=square;size=large;state=active",
+      "props": {
+        "variant": "default",
+        "emphasis": "weak",
+        "rounding": "medium",
+        "aspect": "square",
+        "size": "large",
+        "state": "active"
+      },
+      "tokens": [
+        "color-primary-pressed"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Button/controls-004",
+      "variantId": "variant=default;emphasis=weak;rounding=full;aspect=default;size=small;state=active",
+      "props": {
+        "variant": "default",
+        "emphasis": "weak",
+        "rounding": "full",
+        "aspect": "default",
+        "size": "small",
+        "state": "active"
+      },
+      "tokens": [
+        "color-primary-pressed"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Button/controls-004",
+      "variantId": "variant=default;emphasis=weak;rounding=full;aspect=default;size=medium;state=active",
+      "props": {
+        "variant": "default",
+        "emphasis": "weak",
+        "rounding": "full",
+        "aspect": "default",
+        "size": "medium",
+        "state": "active"
+      },
+      "tokens": [
+        "color-primary-pressed"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Button/controls-004",
+      "variantId": "variant=default;emphasis=weak;rounding=full;aspect=default;size=large;state=active",
+      "props": {
+        "variant": "default",
+        "emphasis": "weak",
+        "rounding": "full",
+        "aspect": "default",
+        "size": "large",
+        "state": "active"
+      },
+      "tokens": [
+        "color-primary-pressed"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Button/controls-004",
+      "variantId": "variant=default;emphasis=weak;rounding=full;aspect=square;size=small;state=active",
+      "props": {
+        "variant": "default",
+        "emphasis": "weak",
+        "rounding": "full",
+        "aspect": "square",
+        "size": "small",
+        "state": "active"
+      },
+      "tokens": [
+        "color-primary-pressed"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Button/controls-004",
+      "variantId": "variant=default;emphasis=weak;rounding=full;aspect=square;size=medium;state=active",
+      "props": {
+        "variant": "default",
+        "emphasis": "weak",
+        "rounding": "full",
+        "aspect": "square",
+        "size": "medium",
+        "state": "active"
+      },
+      "tokens": [
+        "color-primary-pressed"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Button/controls-004",
+      "variantId": "variant=default;emphasis=weak;rounding=full;aspect=square;size=large;state=active",
+      "props": {
+        "variant": "default",
+        "emphasis": "weak",
+        "rounding": "full",
+        "aspect": "square",
+        "size": "large",
+        "state": "active"
+      },
+      "tokens": [
+        "color-primary-pressed"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Button/controls-007",
+      "variantId": "variant=positive;emphasis=default;rounding=medium;aspect=default;size=small;state=active",
+      "props": {
+        "variant": "positive",
+        "emphasis": "default",
+        "rounding": "medium",
+        "aspect": "default",
+        "size": "small",
+        "state": "active"
+      },
+      "tokens": [
+        "color-container-success-on-success-container-pressed"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
       "recipeId": "components/Button/controls-007",
       "variantId": "variant=positive;emphasis=default;rounding=medium;aspect=default;size=medium;state=active",
       "props": {
@@ -913,6 +1078,166 @@
         "rounding": "medium",
         "aspect": "default",
         "size": "medium",
+        "state": "active"
+      },
+      "tokens": [
+        "color-container-success-on-success-container-pressed"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Button/controls-007",
+      "variantId": "variant=positive;emphasis=default;rounding=medium;aspect=default;size=large;state=active",
+      "props": {
+        "variant": "positive",
+        "emphasis": "default",
+        "rounding": "medium",
+        "aspect": "default",
+        "size": "large",
+        "state": "active"
+      },
+      "tokens": [
+        "color-container-success-on-success-container-pressed"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Button/controls-007",
+      "variantId": "variant=positive;emphasis=default;rounding=medium;aspect=square;size=small;state=active",
+      "props": {
+        "variant": "positive",
+        "emphasis": "default",
+        "rounding": "medium",
+        "aspect": "square",
+        "size": "small",
+        "state": "active"
+      },
+      "tokens": [
+        "color-container-success-on-success-container-pressed"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Button/controls-007",
+      "variantId": "variant=positive;emphasis=default;rounding=medium;aspect=square;size=medium;state=active",
+      "props": {
+        "variant": "positive",
+        "emphasis": "default",
+        "rounding": "medium",
+        "aspect": "square",
+        "size": "medium",
+        "state": "active"
+      },
+      "tokens": [
+        "color-container-success-on-success-container-pressed"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Button/controls-007",
+      "variantId": "variant=positive;emphasis=default;rounding=medium;aspect=square;size=large;state=active",
+      "props": {
+        "variant": "positive",
+        "emphasis": "default",
+        "rounding": "medium",
+        "aspect": "square",
+        "size": "large",
+        "state": "active"
+      },
+      "tokens": [
+        "color-container-success-on-success-container-pressed"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Button/controls-008",
+      "variantId": "variant=positive;emphasis=default;rounding=full;aspect=default;size=small;state=active",
+      "props": {
+        "variant": "positive",
+        "emphasis": "default",
+        "rounding": "full",
+        "aspect": "default",
+        "size": "small",
+        "state": "active"
+      },
+      "tokens": [
+        "color-container-success-on-success-container-pressed"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Button/controls-008",
+      "variantId": "variant=positive;emphasis=default;rounding=full;aspect=default;size=medium;state=active",
+      "props": {
+        "variant": "positive",
+        "emphasis": "default",
+        "rounding": "full",
+        "aspect": "default",
+        "size": "medium",
+        "state": "active"
+      },
+      "tokens": [
+        "color-container-success-on-success-container-pressed"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Button/controls-008",
+      "variantId": "variant=positive;emphasis=default;rounding=full;aspect=default;size=large;state=active",
+      "props": {
+        "variant": "positive",
+        "emphasis": "default",
+        "rounding": "full",
+        "aspect": "default",
+        "size": "large",
+        "state": "active"
+      },
+      "tokens": [
+        "color-container-success-on-success-container-pressed"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Button/controls-008",
+      "variantId": "variant=positive;emphasis=default;rounding=full;aspect=square;size=small;state=active",
+      "props": {
+        "variant": "positive",
+        "emphasis": "default",
+        "rounding": "full",
+        "aspect": "square",
+        "size": "small",
+        "state": "active"
+      },
+      "tokens": [
+        "color-container-success-on-success-container-pressed"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Button/controls-008",
+      "variantId": "variant=positive;emphasis=default;rounding=full;aspect=square;size=medium;state=active",
+      "props": {
+        "variant": "positive",
+        "emphasis": "default",
+        "rounding": "full",
+        "aspect": "square",
+        "size": "medium",
+        "state": "active"
+      },
+      "tokens": [
+        "color-container-success-on-success-container-pressed"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Button/controls-008",
+      "variantId": "variant=positive;emphasis=default;rounding=full;aspect=square;size=large;state=active",
+      "props": {
+        "variant": "positive",
+        "emphasis": "default",
+        "rounding": "full",
+        "aspect": "square",
+        "size": "large",
         "state": "active"
       },
       "tokens": [
@@ -1161,6 +1486,1086 @@
       "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
     },
     {
+      "recipeId": "components/Link/on-container-009",
+      "variantId": "onContainer=disabled;size=xx-small;weight=regular;underline=auto;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "xx-small",
+        "weight": "regular",
+        "underline": "auto",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-009",
+      "variantId": "onContainer=disabled;size=xx-small;weight=regular;underline=auto;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "xx-small",
+        "weight": "regular",
+        "underline": "auto",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-009",
+      "variantId": "onContainer=disabled;size=xx-small;weight=regular;underline=always;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "xx-small",
+        "weight": "regular",
+        "underline": "always",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-009",
+      "variantId": "onContainer=disabled;size=xx-small;weight=regular;underline=always;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "xx-small",
+        "weight": "regular",
+        "underline": "always",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-009",
+      "variantId": "onContainer=disabled;size=xx-small;weight=regular;underline=hover;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "xx-small",
+        "weight": "regular",
+        "underline": "hover",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-009",
+      "variantId": "onContainer=disabled;size=xx-small;weight=regular;underline=hover;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "xx-small",
+        "weight": "regular",
+        "underline": "hover",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-009",
+      "variantId": "onContainer=disabled;size=xx-small;weight=regular;underline=none;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "xx-small",
+        "weight": "regular",
+        "underline": "none",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-009",
+      "variantId": "onContainer=disabled;size=xx-small;weight=regular;underline=none;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "xx-small",
+        "weight": "regular",
+        "underline": "none",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-009",
+      "variantId": "onContainer=disabled;size=xx-small;weight=medium;underline=auto;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "xx-small",
+        "weight": "medium",
+        "underline": "auto",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-009",
+      "variantId": "onContainer=disabled;size=xx-small;weight=medium;underline=auto;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "xx-small",
+        "weight": "medium",
+        "underline": "auto",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-009",
+      "variantId": "onContainer=disabled;size=xx-small;weight=medium;underline=always;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "xx-small",
+        "weight": "medium",
+        "underline": "always",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-009",
+      "variantId": "onContainer=disabled;size=xx-small;weight=medium;underline=always;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "xx-small",
+        "weight": "medium",
+        "underline": "always",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-010",
+      "variantId": "onContainer=disabled;size=xx-small;weight=medium;underline=hover;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "xx-small",
+        "weight": "medium",
+        "underline": "hover",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-010",
+      "variantId": "onContainer=disabled;size=xx-small;weight=medium;underline=hover;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "xx-small",
+        "weight": "medium",
+        "underline": "hover",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-010",
+      "variantId": "onContainer=disabled;size=xx-small;weight=medium;underline=none;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "xx-small",
+        "weight": "medium",
+        "underline": "none",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-010",
+      "variantId": "onContainer=disabled;size=xx-small;weight=medium;underline=none;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "xx-small",
+        "weight": "medium",
+        "underline": "none",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-010",
+      "variantId": "onContainer=disabled;size=xx-small;weight=bold;underline=auto;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "xx-small",
+        "weight": "bold",
+        "underline": "auto",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-010",
+      "variantId": "onContainer=disabled;size=xx-small;weight=bold;underline=auto;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "xx-small",
+        "weight": "bold",
+        "underline": "auto",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-010",
+      "variantId": "onContainer=disabled;size=xx-small;weight=bold;underline=always;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "xx-small",
+        "weight": "bold",
+        "underline": "always",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-010",
+      "variantId": "onContainer=disabled;size=xx-small;weight=bold;underline=always;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "xx-small",
+        "weight": "bold",
+        "underline": "always",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-010",
+      "variantId": "onContainer=disabled;size=xx-small;weight=bold;underline=hover;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "xx-small",
+        "weight": "bold",
+        "underline": "hover",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-010",
+      "variantId": "onContainer=disabled;size=xx-small;weight=bold;underline=hover;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "xx-small",
+        "weight": "bold",
+        "underline": "hover",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-010",
+      "variantId": "onContainer=disabled;size=xx-small;weight=bold;underline=none;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "xx-small",
+        "weight": "bold",
+        "underline": "none",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-010",
+      "variantId": "onContainer=disabled;size=xx-small;weight=bold;underline=none;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "xx-small",
+        "weight": "bold",
+        "underline": "none",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-010",
+      "variantId": "onContainer=disabled;size=x-small;weight=regular;underline=auto;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "x-small",
+        "weight": "regular",
+        "underline": "auto",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-010",
+      "variantId": "onContainer=disabled;size=x-small;weight=regular;underline=auto;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "x-small",
+        "weight": "regular",
+        "underline": "auto",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-010",
+      "variantId": "onContainer=disabled;size=x-small;weight=regular;underline=always;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "x-small",
+        "weight": "regular",
+        "underline": "always",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-010",
+      "variantId": "onContainer=disabled;size=x-small;weight=regular;underline=always;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "x-small",
+        "weight": "regular",
+        "underline": "always",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-010",
+      "variantId": "onContainer=disabled;size=x-small;weight=regular;underline=hover;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "x-small",
+        "weight": "regular",
+        "underline": "hover",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-010",
+      "variantId": "onContainer=disabled;size=x-small;weight=regular;underline=hover;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "x-small",
+        "weight": "regular",
+        "underline": "hover",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-010",
+      "variantId": "onContainer=disabled;size=x-small;weight=regular;underline=none;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "x-small",
+        "weight": "regular",
+        "underline": "none",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-010",
+      "variantId": "onContainer=disabled;size=x-small;weight=regular;underline=none;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "x-small",
+        "weight": "regular",
+        "underline": "none",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-011",
+      "variantId": "onContainer=disabled;size=x-small;weight=medium;underline=auto;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "x-small",
+        "weight": "medium",
+        "underline": "auto",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-011",
+      "variantId": "onContainer=disabled;size=x-small;weight=medium;underline=auto;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "x-small",
+        "weight": "medium",
+        "underline": "auto",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-011",
+      "variantId": "onContainer=disabled;size=x-small;weight=medium;underline=always;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "x-small",
+        "weight": "medium",
+        "underline": "always",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-011",
+      "variantId": "onContainer=disabled;size=x-small;weight=medium;underline=always;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "x-small",
+        "weight": "medium",
+        "underline": "always",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-011",
+      "variantId": "onContainer=disabled;size=x-small;weight=medium;underline=hover;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "x-small",
+        "weight": "medium",
+        "underline": "hover",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-011",
+      "variantId": "onContainer=disabled;size=x-small;weight=medium;underline=hover;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "x-small",
+        "weight": "medium",
+        "underline": "hover",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-011",
+      "variantId": "onContainer=disabled;size=x-small;weight=medium;underline=none;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "x-small",
+        "weight": "medium",
+        "underline": "none",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-011",
+      "variantId": "onContainer=disabled;size=x-small;weight=medium;underline=none;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "x-small",
+        "weight": "medium",
+        "underline": "none",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-011",
+      "variantId": "onContainer=disabled;size=x-small;weight=bold;underline=auto;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "x-small",
+        "weight": "bold",
+        "underline": "auto",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-011",
+      "variantId": "onContainer=disabled;size=x-small;weight=bold;underline=auto;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "x-small",
+        "weight": "bold",
+        "underline": "auto",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-011",
+      "variantId": "onContainer=disabled;size=x-small;weight=bold;underline=always;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "x-small",
+        "weight": "bold",
+        "underline": "always",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-011",
+      "variantId": "onContainer=disabled;size=x-small;weight=bold;underline=always;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "x-small",
+        "weight": "bold",
+        "underline": "always",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-011",
+      "variantId": "onContainer=disabled;size=x-small;weight=bold;underline=hover;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "x-small",
+        "weight": "bold",
+        "underline": "hover",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-011",
+      "variantId": "onContainer=disabled;size=x-small;weight=bold;underline=hover;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "x-small",
+        "weight": "bold",
+        "underline": "hover",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-011",
+      "variantId": "onContainer=disabled;size=x-small;weight=bold;underline=none;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "x-small",
+        "weight": "bold",
+        "underline": "none",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-011",
+      "variantId": "onContainer=disabled;size=x-small;weight=bold;underline=none;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "x-small",
+        "weight": "bold",
+        "underline": "none",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-011",
+      "variantId": "onContainer=disabled;size=small;weight=regular;underline=auto;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "small",
+        "weight": "regular",
+        "underline": "auto",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-011",
+      "variantId": "onContainer=disabled;size=small;weight=regular;underline=auto;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "small",
+        "weight": "regular",
+        "underline": "auto",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-011",
+      "variantId": "onContainer=disabled;size=small;weight=regular;underline=always;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "small",
+        "weight": "regular",
+        "underline": "always",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-011",
+      "variantId": "onContainer=disabled;size=small;weight=regular;underline=always;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "small",
+        "weight": "regular",
+        "underline": "always",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-012",
+      "variantId": "onContainer=disabled;size=small;weight=regular;underline=hover;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "small",
+        "weight": "regular",
+        "underline": "hover",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-012",
+      "variantId": "onContainer=disabled;size=small;weight=regular;underline=hover;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "small",
+        "weight": "regular",
+        "underline": "hover",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-012",
+      "variantId": "onContainer=disabled;size=small;weight=regular;underline=none;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "small",
+        "weight": "regular",
+        "underline": "none",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-012",
+      "variantId": "onContainer=disabled;size=small;weight=regular;underline=none;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "small",
+        "weight": "regular",
+        "underline": "none",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-012",
+      "variantId": "onContainer=disabled;size=small;weight=medium;underline=auto;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "small",
+        "weight": "medium",
+        "underline": "auto",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-012",
+      "variantId": "onContainer=disabled;size=small;weight=medium;underline=auto;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "small",
+        "weight": "medium",
+        "underline": "auto",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-012",
+      "variantId": "onContainer=disabled;size=small;weight=medium;underline=always;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "small",
+        "weight": "medium",
+        "underline": "always",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-012",
+      "variantId": "onContainer=disabled;size=small;weight=medium;underline=always;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "small",
+        "weight": "medium",
+        "underline": "always",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-012",
+      "variantId": "onContainer=disabled;size=small;weight=medium;underline=hover;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "small",
+        "weight": "medium",
+        "underline": "hover",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-012",
+      "variantId": "onContainer=disabled;size=small;weight=medium;underline=hover;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "small",
+        "weight": "medium",
+        "underline": "hover",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-012",
+      "variantId": "onContainer=disabled;size=small;weight=medium;underline=none;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "small",
+        "weight": "medium",
+        "underline": "none",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-012",
+      "variantId": "onContainer=disabled;size=small;weight=medium;underline=none;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "small",
+        "weight": "medium",
+        "underline": "none",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-012",
+      "variantId": "onContainer=disabled;size=small;weight=bold;underline=auto;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "small",
+        "weight": "bold",
+        "underline": "auto",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-012",
+      "variantId": "onContainer=disabled;size=small;weight=bold;underline=auto;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "small",
+        "weight": "bold",
+        "underline": "auto",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-012",
+      "variantId": "onContainer=disabled;size=small;weight=bold;underline=always;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "small",
+        "weight": "bold",
+        "underline": "always",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-012",
+      "variantId": "onContainer=disabled;size=small;weight=bold;underline=always;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "small",
+        "weight": "bold",
+        "underline": "always",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-012",
+      "variantId": "onContainer=disabled;size=small;weight=bold;underline=hover;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "small",
+        "weight": "bold",
+        "underline": "hover",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-012",
+      "variantId": "onContainer=disabled;size=small;weight=bold;underline=hover;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "small",
+        "weight": "bold",
+        "underline": "hover",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-012",
+      "variantId": "onContainer=disabled;size=small;weight=bold;underline=none;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "small",
+        "weight": "bold",
+        "underline": "none",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-012",
+      "variantId": "onContainer=disabled;size=small;weight=bold;underline=none;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "small",
+        "weight": "bold",
+        "underline": "none",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
       "recipeId": "components/Link/on-container-013",
       "variantId": "onContainer=disabled;size=medium;weight=regular;underline=auto;state=default",
       "props": {
@@ -1272,6 +2677,1326 @@
         "onContainer": "disabled",
         "size": "medium",
         "weight": "regular",
+        "underline": "none",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-013",
+      "variantId": "onContainer=disabled;size=medium;weight=medium;underline=auto;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "medium",
+        "weight": "medium",
+        "underline": "auto",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-013",
+      "variantId": "onContainer=disabled;size=medium;weight=medium;underline=auto;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "medium",
+        "weight": "medium",
+        "underline": "auto",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-013",
+      "variantId": "onContainer=disabled;size=medium;weight=medium;underline=always;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "medium",
+        "weight": "medium",
+        "underline": "always",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-013",
+      "variantId": "onContainer=disabled;size=medium;weight=medium;underline=always;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "medium",
+        "weight": "medium",
+        "underline": "always",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-013",
+      "variantId": "onContainer=disabled;size=medium;weight=medium;underline=hover;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "medium",
+        "weight": "medium",
+        "underline": "hover",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-013",
+      "variantId": "onContainer=disabled;size=medium;weight=medium;underline=hover;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "medium",
+        "weight": "medium",
+        "underline": "hover",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-013",
+      "variantId": "onContainer=disabled;size=medium;weight=medium;underline=none;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "medium",
+        "weight": "medium",
+        "underline": "none",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-013",
+      "variantId": "onContainer=disabled;size=medium;weight=medium;underline=none;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "medium",
+        "weight": "medium",
+        "underline": "none",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-013",
+      "variantId": "onContainer=disabled;size=medium;weight=bold;underline=auto;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "medium",
+        "weight": "bold",
+        "underline": "auto",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-013",
+      "variantId": "onContainer=disabled;size=medium;weight=bold;underline=auto;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "medium",
+        "weight": "bold",
+        "underline": "auto",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-013",
+      "variantId": "onContainer=disabled;size=medium;weight=bold;underline=always;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "medium",
+        "weight": "bold",
+        "underline": "always",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-013",
+      "variantId": "onContainer=disabled;size=medium;weight=bold;underline=always;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "medium",
+        "weight": "bold",
+        "underline": "always",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-014",
+      "variantId": "onContainer=disabled;size=medium;weight=bold;underline=hover;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "medium",
+        "weight": "bold",
+        "underline": "hover",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-014",
+      "variantId": "onContainer=disabled;size=medium;weight=bold;underline=hover;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "medium",
+        "weight": "bold",
+        "underline": "hover",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-014",
+      "variantId": "onContainer=disabled;size=medium;weight=bold;underline=none;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "medium",
+        "weight": "bold",
+        "underline": "none",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-014",
+      "variantId": "onContainer=disabled;size=medium;weight=bold;underline=none;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "medium",
+        "weight": "bold",
+        "underline": "none",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-014",
+      "variantId": "onContainer=disabled;size=large;weight=regular;underline=auto;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "large",
+        "weight": "regular",
+        "underline": "auto",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-014",
+      "variantId": "onContainer=disabled;size=large;weight=regular;underline=auto;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "large",
+        "weight": "regular",
+        "underline": "auto",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-014",
+      "variantId": "onContainer=disabled;size=large;weight=regular;underline=always;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "large",
+        "weight": "regular",
+        "underline": "always",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-014",
+      "variantId": "onContainer=disabled;size=large;weight=regular;underline=always;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "large",
+        "weight": "regular",
+        "underline": "always",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-014",
+      "variantId": "onContainer=disabled;size=large;weight=regular;underline=hover;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "large",
+        "weight": "regular",
+        "underline": "hover",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-014",
+      "variantId": "onContainer=disabled;size=large;weight=regular;underline=hover;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "large",
+        "weight": "regular",
+        "underline": "hover",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-014",
+      "variantId": "onContainer=disabled;size=large;weight=regular;underline=none;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "large",
+        "weight": "regular",
+        "underline": "none",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-014",
+      "variantId": "onContainer=disabled;size=large;weight=regular;underline=none;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "large",
+        "weight": "regular",
+        "underline": "none",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-014",
+      "variantId": "onContainer=disabled;size=large;weight=medium;underline=auto;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "large",
+        "weight": "medium",
+        "underline": "auto",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-014",
+      "variantId": "onContainer=disabled;size=large;weight=medium;underline=auto;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "large",
+        "weight": "medium",
+        "underline": "auto",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-014",
+      "variantId": "onContainer=disabled;size=large;weight=medium;underline=always;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "large",
+        "weight": "medium",
+        "underline": "always",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-014",
+      "variantId": "onContainer=disabled;size=large;weight=medium;underline=always;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "large",
+        "weight": "medium",
+        "underline": "always",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-014",
+      "variantId": "onContainer=disabled;size=large;weight=medium;underline=hover;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "large",
+        "weight": "medium",
+        "underline": "hover",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-014",
+      "variantId": "onContainer=disabled;size=large;weight=medium;underline=hover;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "large",
+        "weight": "medium",
+        "underline": "hover",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-014",
+      "variantId": "onContainer=disabled;size=large;weight=medium;underline=none;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "large",
+        "weight": "medium",
+        "underline": "none",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-014",
+      "variantId": "onContainer=disabled;size=large;weight=medium;underline=none;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "large",
+        "weight": "medium",
+        "underline": "none",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-015",
+      "variantId": "onContainer=disabled;size=large;weight=bold;underline=auto;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "large",
+        "weight": "bold",
+        "underline": "auto",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-015",
+      "variantId": "onContainer=disabled;size=large;weight=bold;underline=auto;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "large",
+        "weight": "bold",
+        "underline": "auto",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-015",
+      "variantId": "onContainer=disabled;size=large;weight=bold;underline=always;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "large",
+        "weight": "bold",
+        "underline": "always",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-015",
+      "variantId": "onContainer=disabled;size=large;weight=bold;underline=always;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "large",
+        "weight": "bold",
+        "underline": "always",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-015",
+      "variantId": "onContainer=disabled;size=large;weight=bold;underline=hover;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "large",
+        "weight": "bold",
+        "underline": "hover",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-015",
+      "variantId": "onContainer=disabled;size=large;weight=bold;underline=hover;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "large",
+        "weight": "bold",
+        "underline": "hover",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-015",
+      "variantId": "onContainer=disabled;size=large;weight=bold;underline=none;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "large",
+        "weight": "bold",
+        "underline": "none",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-015",
+      "variantId": "onContainer=disabled;size=large;weight=bold;underline=none;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "large",
+        "weight": "bold",
+        "underline": "none",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-015",
+      "variantId": "onContainer=disabled;size=x-large;weight=regular;underline=auto;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "x-large",
+        "weight": "regular",
+        "underline": "auto",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-015",
+      "variantId": "onContainer=disabled;size=x-large;weight=regular;underline=auto;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "x-large",
+        "weight": "regular",
+        "underline": "auto",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-015",
+      "variantId": "onContainer=disabled;size=x-large;weight=regular;underline=always;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "x-large",
+        "weight": "regular",
+        "underline": "always",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-015",
+      "variantId": "onContainer=disabled;size=x-large;weight=regular;underline=always;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "x-large",
+        "weight": "regular",
+        "underline": "always",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-015",
+      "variantId": "onContainer=disabled;size=x-large;weight=regular;underline=hover;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "x-large",
+        "weight": "regular",
+        "underline": "hover",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-015",
+      "variantId": "onContainer=disabled;size=x-large;weight=regular;underline=hover;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "x-large",
+        "weight": "regular",
+        "underline": "hover",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-015",
+      "variantId": "onContainer=disabled;size=x-large;weight=regular;underline=none;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "x-large",
+        "weight": "regular",
+        "underline": "none",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-015",
+      "variantId": "onContainer=disabled;size=x-large;weight=regular;underline=none;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "x-large",
+        "weight": "regular",
+        "underline": "none",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-015",
+      "variantId": "onContainer=disabled;size=x-large;weight=medium;underline=auto;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "x-large",
+        "weight": "medium",
+        "underline": "auto",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-015",
+      "variantId": "onContainer=disabled;size=x-large;weight=medium;underline=auto;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "x-large",
+        "weight": "medium",
+        "underline": "auto",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-015",
+      "variantId": "onContainer=disabled;size=x-large;weight=medium;underline=always;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "x-large",
+        "weight": "medium",
+        "underline": "always",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-015",
+      "variantId": "onContainer=disabled;size=x-large;weight=medium;underline=always;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "x-large",
+        "weight": "medium",
+        "underline": "always",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-016",
+      "variantId": "onContainer=disabled;size=x-large;weight=medium;underline=hover;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "x-large",
+        "weight": "medium",
+        "underline": "hover",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-016",
+      "variantId": "onContainer=disabled;size=x-large;weight=medium;underline=hover;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "x-large",
+        "weight": "medium",
+        "underline": "hover",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-016",
+      "variantId": "onContainer=disabled;size=x-large;weight=medium;underline=none;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "x-large",
+        "weight": "medium",
+        "underline": "none",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-016",
+      "variantId": "onContainer=disabled;size=x-large;weight=medium;underline=none;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "x-large",
+        "weight": "medium",
+        "underline": "none",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-016",
+      "variantId": "onContainer=disabled;size=x-large;weight=bold;underline=auto;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "x-large",
+        "weight": "bold",
+        "underline": "auto",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-016",
+      "variantId": "onContainer=disabled;size=x-large;weight=bold;underline=auto;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "x-large",
+        "weight": "bold",
+        "underline": "auto",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-016",
+      "variantId": "onContainer=disabled;size=x-large;weight=bold;underline=always;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "x-large",
+        "weight": "bold",
+        "underline": "always",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-016",
+      "variantId": "onContainer=disabled;size=x-large;weight=bold;underline=always;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "x-large",
+        "weight": "bold",
+        "underline": "always",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-016",
+      "variantId": "onContainer=disabled;size=x-large;weight=bold;underline=hover;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "x-large",
+        "weight": "bold",
+        "underline": "hover",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-016",
+      "variantId": "onContainer=disabled;size=x-large;weight=bold;underline=hover;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "x-large",
+        "weight": "bold",
+        "underline": "hover",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-016",
+      "variantId": "onContainer=disabled;size=x-large;weight=bold;underline=none;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "x-large",
+        "weight": "bold",
+        "underline": "none",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-016",
+      "variantId": "onContainer=disabled;size=x-large;weight=bold;underline=none;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "x-large",
+        "weight": "bold",
+        "underline": "none",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-016",
+      "variantId": "onContainer=disabled;size=xx-large;weight=regular;underline=auto;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "xx-large",
+        "weight": "regular",
+        "underline": "auto",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-016",
+      "variantId": "onContainer=disabled;size=xx-large;weight=regular;underline=auto;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "xx-large",
+        "weight": "regular",
+        "underline": "auto",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-016",
+      "variantId": "onContainer=disabled;size=xx-large;weight=regular;underline=always;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "xx-large",
+        "weight": "regular",
+        "underline": "always",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-016",
+      "variantId": "onContainer=disabled;size=xx-large;weight=regular;underline=always;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "xx-large",
+        "weight": "regular",
+        "underline": "always",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-016",
+      "variantId": "onContainer=disabled;size=xx-large;weight=regular;underline=hover;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "xx-large",
+        "weight": "regular",
+        "underline": "hover",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-016",
+      "variantId": "onContainer=disabled;size=xx-large;weight=regular;underline=hover;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "xx-large",
+        "weight": "regular",
+        "underline": "hover",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-016",
+      "variantId": "onContainer=disabled;size=xx-large;weight=regular;underline=none;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "xx-large",
+        "weight": "regular",
+        "underline": "none",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-016",
+      "variantId": "onContainer=disabled;size=xx-large;weight=regular;underline=none;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "xx-large",
+        "weight": "regular",
+        "underline": "none",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-017",
+      "variantId": "onContainer=disabled;size=xx-large;weight=medium;underline=auto;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "xx-large",
+        "weight": "medium",
+        "underline": "auto",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-017",
+      "variantId": "onContainer=disabled;size=xx-large;weight=medium;underline=auto;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "xx-large",
+        "weight": "medium",
+        "underline": "auto",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-017",
+      "variantId": "onContainer=disabled;size=xx-large;weight=medium;underline=always;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "xx-large",
+        "weight": "medium",
+        "underline": "always",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-017",
+      "variantId": "onContainer=disabled;size=xx-large;weight=medium;underline=always;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "xx-large",
+        "weight": "medium",
+        "underline": "always",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-017",
+      "variantId": "onContainer=disabled;size=xx-large;weight=medium;underline=hover;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "xx-large",
+        "weight": "medium",
+        "underline": "hover",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-017",
+      "variantId": "onContainer=disabled;size=xx-large;weight=medium;underline=hover;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "xx-large",
+        "weight": "medium",
+        "underline": "hover",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-017",
+      "variantId": "onContainer=disabled;size=xx-large;weight=medium;underline=none;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "xx-large",
+        "weight": "medium",
+        "underline": "none",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-017",
+      "variantId": "onContainer=disabled;size=xx-large;weight=medium;underline=none;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "xx-large",
+        "weight": "medium",
+        "underline": "none",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-017",
+      "variantId": "onContainer=disabled;size=xx-large;weight=bold;underline=auto;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "xx-large",
+        "weight": "bold",
+        "underline": "auto",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-017",
+      "variantId": "onContainer=disabled;size=xx-large;weight=bold;underline=auto;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "xx-large",
+        "weight": "bold",
+        "underline": "auto",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-017",
+      "variantId": "onContainer=disabled;size=xx-large;weight=bold;underline=always;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "xx-large",
+        "weight": "bold",
+        "underline": "always",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-017",
+      "variantId": "onContainer=disabled;size=xx-large;weight=bold;underline=always;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "xx-large",
+        "weight": "bold",
+        "underline": "always",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-017",
+      "variantId": "onContainer=disabled;size=xx-large;weight=bold;underline=hover;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "xx-large",
+        "weight": "bold",
+        "underline": "hover",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-017",
+      "variantId": "onContainer=disabled;size=xx-large;weight=bold;underline=hover;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "xx-large",
+        "weight": "bold",
+        "underline": "hover",
+        "state": "hover"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-017",
+      "variantId": "onContainer=disabled;size=xx-large;weight=bold;underline=none;state=default",
+      "props": {
+        "onContainer": "disabled",
+        "size": "xx-large",
+        "weight": "bold",
+        "underline": "none",
+        "state": "default"
+      },
+      "tokens": [
+        "color-container-disabled-on-disabled"
+      ],
+      "reason": "Released CSS computes inherited color from arbitrary consumer ancestor; no fixed repository-owned value exists. State is omitted rather than assigned a substitute color."
+    },
+    {
+      "recipeId": "components/Link/on-container-017",
+      "variantId": "onContainer=disabled;size=xx-large;weight=bold;underline=none;state=hover",
+      "props": {
+        "onContainer": "disabled",
+        "size": "xx-large",
+        "weight": "bold",
         "underline": "none",
         "state": "hover"
       },

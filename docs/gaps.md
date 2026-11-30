@@ -4,13 +4,13 @@ The generated [coverage report](coverage.json) is the exact inventory and source
 
 ## Released source data
 
-- Three released SCSS color names are absent from committed token outputs. Browser verification proves their computed color inherits arbitrary ancestor color. No universal fixed value can be imported honestly. **27 reviewed profiles are excluded** (220 combinations in the larger Cartesian inventory); exact source lines and affected properties are in [source-token-defects.md](source-token-defects.md).
+- Three released SCSS color names are absent from committed token outputs. Browser verification proves their computed color inherits arbitrary ancestor color. No universal fixed value can be imported honestly. **220 finite combinations are excluded**; exact source lines and affected properties are in [source-token-defects.md](source-token-defects.md).
 - The public `Heading` color `x-weak` has no matching released SCSS rule. It remains an inherited-color gap.
 - All 2,099 released optical icon SVGs are included. `apps` has no 12px source asset. An unavailable/arbitrary requested size uses the explicitly reported 24px fallback; it is not represented as an authored optical drawing.
 
 ## Adapter coverage
 
-- Finite reviewed profiles expose the source's visible enum values and meaningful coupled states. Several families deliberately use a subset of combinations. These are explicit profile limits rather than claims of an exhaustive Cartesian matrix; see [controls](control-coverage.json), [foundations](foundation-coverage.json) and [patterns](pattern-coverage.json).
+- Controls now generate the complete declared finite matrices, apart from explicit source-token defects. Other families still include adapter and screen-context gaps; the cross-package [variant audit](variant-coverage.json) records missing finite property values. See [controls](control-coverage.json), [foundations](foundation-coverage.json) and [patterns](pattern-coverage.json).
 - CSS layout features such as responsive rules, wrapping/grid algorithms, viewport collision and automatic placement need additional native adaptations or manual composition. Concrete source dimensions and sample layouts do not implement those browser algorithms.
 - Charts include editable sample geometry and current design primitives. Arbitrary data transformations, stacking, treemap layout, pie layout, continuous gauge values and tooltip behavior are not a native data renderer.
 - Published RTE representations include the editor surface and selected public chrome. Arbitrary Plate content, selection-dependent toolbars, embedded blocks and the full editor primitive surface are not fully represented.

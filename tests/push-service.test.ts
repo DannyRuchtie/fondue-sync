@@ -215,7 +215,7 @@ test("GitHub client rejects a stale target before writes and never leaks credent
   assert.ok(requests.every((request) => request.options.method === "GET"));
   assert.throws(
     () => createGitHubClient({ token: "x", repository: "other/repository" }),
-    /Only Frontify/,
+    /Unsupported Fondue PR destination/,
   );
 });
 

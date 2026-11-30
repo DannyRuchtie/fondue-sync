@@ -2,6 +2,7 @@ import { read, write } from "./metadata";
 /** Visible page labels are presentation only; ledger ownership stays keyed by role. */
 const PAGE_NAMES: Record<string, string> = {
   Examples: "🖼️ Library / Examples",
+  "Examples archive": "📦 Library / Examples archive",
   Thumbnail: "🔎 Thumbnail",
   "How it works": "📖 How it works",
   Foundations: "🧱 Library / Foundations",

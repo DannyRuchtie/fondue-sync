@@ -2,12 +2,12 @@
   "release": "13.11.1",
   "policy": "Exact effective font family, size, weight, line height, letter spacing and case. CSS font stacks remain unchanged; native family aliases resolve only through confirmed font availability.",
   "counts": {
-    "textLayers": 3378,
-    "releasedStyleMatches": 3260,
-    "existingExactStyles": 2519,
-    "derivedStyles": 13,
+    "textLayers": 6831,
+    "releasedStyleMatches": 5368,
+    "existingExactStyles": 4449,
+    "derivedStyles": 33,
     "derivedVariables": 7,
-    "layerBindings": 16882
+    "layerBindings": 34147
   },
   "derivedStyles": [
     {
@@ -70,6 +70,24 @@
       ]
     },
     {
+      "id": "source-text-diatype-11-400-16-0-original-underline",
+      "metrics": {
+        "fontFamily": "Diatype",
+        "fontSize": 11,
+        "fontWeight": 400,
+        "lineHeight": 16,
+        "letterSpacing": 0,
+        "textCase": "ORIGINAL",
+        "textDecoration": "UNDERLINE"
+      },
+      "source": [
+        "packages/components/src/components/Link/Link.metadata.json",
+        "packages/components/src/components/Link/Link.tsx",
+        "packages/components/src/components/Link/styles/link.module.scss",
+        "packages/components/src/utilities/focusStyle.module.scss"
+      ]
+    },
+    {
       "id": "source-text-diatype-11-500-16-0-original-none",
       "metrics": {
         "fontFamily": "Diatype",
@@ -79,6 +97,24 @@
         "letterSpacing": 0,
         "textCase": "ORIGINAL",
         "textDecoration": "NONE"
+      },
+      "source": [
+        "packages/components/src/components/Link/Link.metadata.json",
+        "packages/components/src/components/Link/Link.tsx",
+        "packages/components/src/components/Link/styles/link.module.scss",
+        "packages/components/src/utilities/focusStyle.module.scss"
+      ]
+    },
+    {
+      "id": "source-text-diatype-11-500-16-0-original-underline",
+      "metrics": {
+        "fontFamily": "Diatype",
+        "fontSize": 11,
+        "fontWeight": 500,
+        "lineHeight": 16,
+        "letterSpacing": 0,
+        "textCase": "ORIGINAL",
+        "textDecoration": "UNDERLINE"
       },
       "source": [
         "packages/components/src/components/Link/Link.metadata.json",
@@ -106,12 +142,228 @@
       ]
     },
     {
+      "id": "source-text-diatype-11-700-16-0-original-underline",
+      "metrics": {
+        "fontFamily": "Diatype",
+        "fontSize": 11,
+        "fontWeight": 700,
+        "lineHeight": 16,
+        "letterSpacing": 0,
+        "textCase": "ORIGINAL",
+        "textDecoration": "UNDERLINE"
+      },
+      "source": [
+        "packages/components/src/components/Link/Link.metadata.json",
+        "packages/components/src/components/Link/Link.tsx",
+        "packages/components/src/components/Link/styles/link.module.scss",
+        "packages/components/src/utilities/focusStyle.module.scss"
+      ]
+    },
+    {
+      "id": "source-text-diatype-12-400-16-0-original-underline",
+      "metrics": {
+        "fontFamily": "Diatype",
+        "fontSize": 12,
+        "fontWeight": 400,
+        "lineHeight": 16,
+        "letterSpacing": 0,
+        "textCase": "ORIGINAL",
+        "textDecoration": "UNDERLINE"
+      },
+      "source": [
+        "packages/components/src/components/Link/Link.metadata.json",
+        "packages/components/src/components/Link/Link.tsx",
+        "packages/components/src/components/Link/styles/link.module.scss",
+        "packages/components/src/utilities/focusStyle.module.scss"
+      ]
+    },
+    {
+      "id": "source-text-diatype-12-500-16-0-original-underline",
+      "metrics": {
+        "fontFamily": "Diatype",
+        "fontSize": 12,
+        "fontWeight": 500,
+        "lineHeight": 16,
+        "letterSpacing": 0,
+        "textCase": "ORIGINAL",
+        "textDecoration": "UNDERLINE"
+      },
+      "source": [
+        "packages/components/src/components/Link/Link.metadata.json",
+        "packages/components/src/components/Link/Link.tsx",
+        "packages/components/src/components/Link/styles/link.module.scss",
+        "packages/components/src/utilities/focusStyle.module.scss"
+      ]
+    },
+    {
+      "id": "source-text-diatype-12-700-16-0-original-underline",
+      "metrics": {
+        "fontFamily": "Diatype",
+        "fontSize": 12,
+        "fontWeight": 700,
+        "lineHeight": 16,
+        "letterSpacing": 0,
+        "textCase": "ORIGINAL",
+        "textDecoration": "UNDERLINE"
+      },
+      "source": [
+        "packages/components/src/components/Link/Link.metadata.json",
+        "packages/components/src/components/Link/Link.tsx",
+        "packages/components/src/components/Link/styles/link.module.scss",
+        "packages/components/src/utilities/focusStyle.module.scss"
+      ]
+    },
+    {
+      "id": "source-text-diatype-13-400-16-0-original-underline",
+      "metrics": {
+        "fontFamily": "Diatype",
+        "fontSize": 13,
+        "fontWeight": 400,
+        "lineHeight": 16,
+        "letterSpacing": 0,
+        "textCase": "ORIGINAL",
+        "textDecoration": "UNDERLINE"
+      },
+      "source": [
+        "packages/components/src/components/Link/Link.metadata.json",
+        "packages/components/src/components/Link/Link.tsx",
+        "packages/components/src/components/Link/styles/link.module.scss",
+        "packages/components/src/utilities/focusStyle.module.scss"
+      ]
+    },
+    {
+      "id": "source-text-diatype-13-500-16-0-original-underline",
+      "metrics": {
+        "fontFamily": "Diatype",
+        "fontSize": 13,
+        "fontWeight": 500,
+        "lineHeight": 16,
+        "letterSpacing": 0,
+        "textCase": "ORIGINAL",
+        "textDecoration": "UNDERLINE"
+      },
+      "source": [
+        "packages/components/src/components/Link/Link.metadata.json",
+        "packages/components/src/components/Link/Link.tsx",
+        "packages/components/src/components/Link/styles/link.module.scss",
+        "packages/components/src/utilities/focusStyle.module.scss"
+      ]
+    },
+    {
+      "id": "source-text-diatype-13-700-16-0-original-underline",
+      "metrics": {
+        "fontFamily": "Diatype",
+        "fontSize": 13,
+        "fontWeight": 700,
+        "lineHeight": 16,
+        "letterSpacing": 0,
+        "textCase": "ORIGINAL",
+        "textDecoration": "UNDERLINE"
+      },
+      "source": [
+        "packages/components/src/components/Link/Link.metadata.json",
+        "packages/components/src/components/Link/Link.tsx",
+        "packages/components/src/components/Link/styles/link.module.scss",
+        "packages/components/src/utilities/focusStyle.module.scss"
+      ]
+    },
+    {
       "id": "source-text-diatype-14-400-18-0-original-underline",
       "metrics": {
         "fontFamily": "Diatype",
         "fontSize": 14,
         "fontWeight": 400,
         "lineHeight": 18,
+        "letterSpacing": 0,
+        "textCase": "ORIGINAL",
+        "textDecoration": "UNDERLINE"
+      },
+      "source": [
+        "packages/components/src/components/Link/Link.metadata.json",
+        "packages/components/src/components/Link/Link.tsx",
+        "packages/components/src/components/Link/styles/link.module.scss",
+        "packages/components/src/utilities/focusStyle.module.scss"
+      ]
+    },
+    {
+      "id": "source-text-diatype-14-500-18-0-original-underline",
+      "metrics": {
+        "fontFamily": "Diatype",
+        "fontSize": 14,
+        "fontWeight": 500,
+        "lineHeight": 18,
+        "letterSpacing": 0,
+        "textCase": "ORIGINAL",
+        "textDecoration": "UNDERLINE"
+      },
+      "source": [
+        "packages/components/src/components/Link/Link.metadata.json",
+        "packages/components/src/components/Link/Link.tsx",
+        "packages/components/src/components/Link/styles/link.module.scss",
+        "packages/components/src/utilities/focusStyle.module.scss"
+      ]
+    },
+    {
+      "id": "source-text-diatype-14-700-18-0-original-underline",
+      "metrics": {
+        "fontFamily": "Diatype",
+        "fontSize": 14,
+        "fontWeight": 700,
+        "lineHeight": 18,
+        "letterSpacing": 0,
+        "textCase": "ORIGINAL",
+        "textDecoration": "UNDERLINE"
+      },
+      "source": [
+        "packages/components/src/components/Link/Link.metadata.json",
+        "packages/components/src/components/Link/Link.tsx",
+        "packages/components/src/components/Link/styles/link.module.scss",
+        "packages/components/src/utilities/focusStyle.module.scss"
+      ]
+    },
+    {
+      "id": "source-text-diatype-16-400-20-0-original-underline",
+      "metrics": {
+        "fontFamily": "Diatype",
+        "fontSize": 16,
+        "fontWeight": 400,
+        "lineHeight": 20,
+        "letterSpacing": 0,
+        "textCase": "ORIGINAL",
+        "textDecoration": "UNDERLINE"
+      },
+      "source": [
+        "packages/components/src/components/Link/Link.metadata.json",
+        "packages/components/src/components/Link/Link.tsx",
+        "packages/components/src/components/Link/styles/link.module.scss",
+        "packages/components/src/utilities/focusStyle.module.scss"
+      ]
+    },
+    {
+      "id": "source-text-diatype-16-500-20-0-original-underline",
+      "metrics": {
+        "fontFamily": "Diatype",
+        "fontSize": 16,
+        "fontWeight": 500,
+        "lineHeight": 20,
+        "letterSpacing": 0,
+        "textCase": "ORIGINAL",
+        "textDecoration": "UNDERLINE"
+      },
+      "source": [
+        "packages/components/src/components/Link/Link.metadata.json",
+        "packages/components/src/components/Link/Link.tsx",
+        "packages/components/src/components/Link/styles/link.module.scss",
+        "packages/components/src/utilities/focusStyle.module.scss"
+      ]
+    },
+    {
+      "id": "source-text-diatype-16-700-20-0-original-underline",
+      "metrics": {
+        "fontFamily": "Diatype",
+        "fontSize": 16,
+        "fontWeight": 700,
+        "lineHeight": 20,
         "letterSpacing": 0,
         "textCase": "ORIGINAL",
         "textDecoration": "UNDERLINE"
@@ -142,6 +394,60 @@
       ]
     },
     {
+      "id": "source-text-diatype-20-400-24-0-original-underline",
+      "metrics": {
+        "fontFamily": "Diatype",
+        "fontSize": 20,
+        "fontWeight": 400,
+        "lineHeight": 24,
+        "letterSpacing": 0,
+        "textCase": "ORIGINAL",
+        "textDecoration": "UNDERLINE"
+      },
+      "source": [
+        "packages/components/src/components/Link/Link.metadata.json",
+        "packages/components/src/components/Link/Link.tsx",
+        "packages/components/src/components/Link/styles/link.module.scss",
+        "packages/components/src/utilities/focusStyle.module.scss"
+      ]
+    },
+    {
+      "id": "source-text-diatype-20-500-24-0-original-underline",
+      "metrics": {
+        "fontFamily": "Diatype",
+        "fontSize": 20,
+        "fontWeight": 500,
+        "lineHeight": 24,
+        "letterSpacing": 0,
+        "textCase": "ORIGINAL",
+        "textDecoration": "UNDERLINE"
+      },
+      "source": [
+        "packages/components/src/components/Link/Link.metadata.json",
+        "packages/components/src/components/Link/Link.tsx",
+        "packages/components/src/components/Link/styles/link.module.scss",
+        "packages/components/src/utilities/focusStyle.module.scss"
+      ]
+    },
+    {
+      "id": "source-text-diatype-20-700-24-0-original-underline",
+      "metrics": {
+        "fontFamily": "Diatype",
+        "fontSize": 20,
+        "fontWeight": 700,
+        "lineHeight": 24,
+        "letterSpacing": 0,
+        "textCase": "ORIGINAL",
+        "textDecoration": "UNDERLINE"
+      },
+      "source": [
+        "packages/components/src/components/Link/Link.metadata.json",
+        "packages/components/src/components/Link/Link.tsx",
+        "packages/components/src/components/Link/styles/link.module.scss",
+        "packages/components/src/utilities/focusStyle.module.scss"
+      ]
+    },
+    {
       "id": "source-text-diatype-24-400-28-0-original-none",
       "metrics": {
         "fontFamily": "Diatype",
@@ -151,6 +457,60 @@
         "letterSpacing": 0,
         "textCase": "ORIGINAL",
         "textDecoration": "NONE"
+      },
+      "source": [
+        "packages/components/src/components/Link/Link.metadata.json",
+        "packages/components/src/components/Link/Link.tsx",
+        "packages/components/src/components/Link/styles/link.module.scss",
+        "packages/components/src/utilities/focusStyle.module.scss"
+      ]
+    },
+    {
+      "id": "source-text-diatype-24-400-28-0-original-underline",
+      "metrics": {
+        "fontFamily": "Diatype",
+        "fontSize": 24,
+        "fontWeight": 400,
+        "lineHeight": 28,
+        "letterSpacing": 0,
+        "textCase": "ORIGINAL",
+        "textDecoration": "UNDERLINE"
+      },
+      "source": [
+        "packages/components/src/components/Link/Link.metadata.json",
+        "packages/components/src/components/Link/Link.tsx",
+        "packages/components/src/components/Link/styles/link.module.scss",
+        "packages/components/src/utilities/focusStyle.module.scss"
+      ]
+    },
+    {
+      "id": "source-text-diatype-24-500-28-0-original-underline",
+      "metrics": {
+        "fontFamily": "Diatype",
+        "fontSize": 24,
+        "fontWeight": 500,
+        "lineHeight": 28,
+        "letterSpacing": 0,
+        "textCase": "ORIGINAL",
+        "textDecoration": "UNDERLINE"
+      },
+      "source": [
+        "packages/components/src/components/Link/Link.metadata.json",
+        "packages/components/src/components/Link/Link.tsx",
+        "packages/components/src/components/Link/styles/link.module.scss",
+        "packages/components/src/utilities/focusStyle.module.scss"
+      ]
+    },
+    {
+      "id": "source-text-diatype-24-700-28-0-original-underline",
+      "metrics": {
+        "fontFamily": "Diatype",
+        "fontSize": 24,
+        "fontWeight": 700,
+        "lineHeight": 28,
+        "letterSpacing": 0,
+        "textCase": "ORIGINAL",
+        "textDecoration": "UNDERLINE"
       },
       "source": [
         "packages/components/src/components/Link/Link.metadata.json",

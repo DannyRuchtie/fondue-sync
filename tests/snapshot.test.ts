@@ -239,6 +239,12 @@ test("direct instance override fields retain alias identity while resolved bound
   assert.notEqual(await snapshot(instance), before);
 });
 import { normalizeSavedSnapshot } from "../src/snapshot";
+test("native description escaping does not cause false local drift", async () => {
+  const node = { type: "COMPONENT_SET", description: "Use aspect=&#39;square&#39;", children: [{ type: "COMPONENT", x: 0, y: 0, description: "Use &amp;#39;small&amp;#39;" }] };
+  const earlier = { ...node, description: "Use aspect=&amp;#39;square&amp;#39;", children: [{ ...node.children[0], description: "Use 'small'" }] };
+  assert.equal(await snapshot(node), normalizeSavedSnapshot(JSON.stringify(earlier)));
+  assert.notEqual(await snapshot({ ...node, description: "Use aspect='round'" }), await snapshot(node));
+});
 test("old persisted snapshots normalize with current alias comparison without altering variable values or metadata", async () => {
   const old: any = boundFixture();
   const current: any = boundFixture();

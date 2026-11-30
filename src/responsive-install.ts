@@ -5,6 +5,7 @@ import { canonical } from "./plan";
 import { snapshot, normalizeSavedSnapshot } from "./snapshot";
 import { organizeSections } from "./sections";
 import { syncManagedPageNames } from "./presentation";
+import { exampleDestination } from "./examples-presentation";
 import type { Bundle, Recipe } from "./schema";
 
 type Label = { prefix: string; path: string; value: string; label: string };
@@ -306,7 +307,13 @@ export async function installResponsivePacket(
       );
     return { operation: "example", id: ref.id, status: "already-installed" };
   }
-  const page = await engine.page("Examples");
+  const page = await engine.page(
+    exampleDestination(
+      example,
+      packet.bundle.examples ?? [],
+      engine.index.desktopOnlyExamples,
+    ),
+  );
   let asset: any = api.createFrame();
   page.appendChild(asset);
   const definition = {

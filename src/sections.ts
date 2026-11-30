@@ -1,6 +1,7 @@
 import type { Bundle, Recipe } from "./schema";
 import { read as readMetadata, write as writeMetadata } from "./metadata";
 import { managedPageName, managedPageKey } from "./presentation";
+import { exampleDestination } from "./examples-presentation";
 
 /** Presentation ledger. Asset IDs and applied snapshots remain owned by SyncEngine. */
 export type SectionIndex = {
@@ -8,6 +9,7 @@ export type SectionIndex = {
   pages: Record<string, string>;
   sections?: Record<string, string>;
   sectionGuides?: Record<string, string>;
+  desktopOnlyExamples?: boolean;
 };
 export type SectionReport = {
   sections: {
@@ -168,7 +170,11 @@ export async function organizeSections(
       groups.set(example.id, {
         key: example.id,
         name: example.name.replace(/^Example\s*\/\s*/, ""),
-        page: "Examples",
+        page: exampleDestination(
+          example,
+          bundle.examples ?? [],
+          index.desktopOnlyExamples,
+        ),
         pairs: [{ asset }],
         example,
       });

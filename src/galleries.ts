@@ -10,6 +10,7 @@ import {
   friendlyProperty,
 } from "./documentation";
 import { read, write } from "./metadata";
+import { planSourceLayout } from "./source-layout.mjs";
 export type GalleryIndex = PresentationIndex & {
   sections?: Record<string, string>;
   sectionGuides?: Record<string, string>;
@@ -71,6 +72,130 @@ function pageOf(node: BaseNode | null): string | null {
   while (parent && parent.type !== "PAGE") parent = parent.parent;
   return parent?.id ?? null;
 }
+
+/** Root positions only; managed IDs and native component properties stay intact. */
+export async function reflowSourcePages(
+  api: PluginAPI,
+  index: GalleryIndex,
+  progress?: (message: string) => void,
+) {
+  const byId = new Map(
+    Object.entries(index.assets)
+      .filter(([key]) => /^(recipe|guide|icon):/.test(key))
+      .map(([key, ref]) => [ref.id, key]),
+  );
+  const movedIds: string[] = [];
+  let pages = 0;
+  for (const role of [
+    "Components",
+    "Charts",
+    "Rich text",
+    "Product patterns",
+    "Icons",
+  ]) {
+    const id = index.pages[managedPageKey(index, "Library masters - " + role)];
+    if (!id) continue;
+    const page = await api.getNodeByIdAsync(id);
+    if (!page || page.type !== "PAGE")
+      throw Error(`Managed source page missing: ${role}`);
+    if ("loadAsync" in page) await page.loadAsync();
+    progress?.(`Arranging source components: ${role}`);
+    const nodes = new Map(page.children.map((node) => [node.id, node]));
+    const plan = planSourceLayout(
+      page.children.map((node) => ({
+        id: node.id,
+        name: node.name,
+        x: node.x,
+        y: node.y,
+        w: node.width,
+        h: node.height,
+        key: byId.get(node.id) ?? null,
+      })),
+    );
+    for (const move of plan.moves) {
+      const node = nodes.get(move.id)!;
+      if (node.x !== move.nextX || node.y !== move.nextY) {
+        node.x = move.nextX;
+        node.y = move.nextY;
+        movedIds.push(node.id);
+      }
+    }
+    pages++;
+  }
+  return { moved: movedIds.length, movedIds, pages };
+}
+/** Keep the original profile preview and add the closest real source variant
+ * for each otherwise unrepresented option. Keys use the stable variant ID,
+ * never a size label or ordinal, so later releases never replace old previews. */
+export function overviewVariants(recipe: Recipe) {
+  const first = recipe.variants[0];
+  if (!first) return [];
+  const selected = [first],
+    seen = new Set([first.id]);
+  const axes = [
+    ...new Set(recipe.variants.flatMap((v) => Object.keys(v.props))),
+  ];
+  // Show sizes in ordinary/default configurations before choosing state examples.
+  axes.sort(
+    (a, b) =>
+      Number(b.toLowerCase() === "size") - Number(a.toLowerCase() === "size"),
+  );
+  for (const axis of axes) {
+    const values = [
+      ...new Set(
+        recipe.variants
+          .map((v) => v.props[axis])
+          .filter((v) => v !== undefined),
+      ),
+    ];
+    for (const value of values) {
+      if (selected.some((v) => v.props[axis] === value)) continue;
+      const candidates = recipe.variants.filter((v) => v.props[axis] === value);
+      const distance = (v: Recipe["variants"][number]) =>
+        Object.entries(v.props).filter(
+          ([key, val]) => key !== axis && first.props[key] !== val,
+        ).length;
+      const pick = candidates.reduce((best, current) =>
+        distance(current) < distance(best) ? current : best,
+      );
+      if (!seen.has(pick.id)) {
+        selected.push(pick);
+        seen.add(pick.id);
+      }
+    }
+  }
+  return selected;
+}
+
+function overviewKey(recipe: Recipe, variant: Recipe["variants"][number]) {
+  return (
+    "profile:" +
+    recipe.id +
+    (variant.id === recipe.variants[0]?.id ? "" : ":variant:" + variant.id)
+  );
+}
+
+export function pendingOverviewPreviews(bundle: Bundle, index: GalleryIndex) {
+  const keys = [
+    ...bundle.recipes.flatMap((recipe) =>
+      overviewVariants(recipe).map((variant) => overviewKey(recipe, variant)),
+    ),
+    ...bundle.icons.map((icon) => "icon:" + icon.id),
+  ];
+  return keys.filter((key) => !index.presentationInstances?.[key]).length;
+}
+
+function variantCaption(recipe: Recipe, variant: Recipe["variants"][number]) {
+  const first = recipe.variants[0];
+  const caption = profileCaption({ ...recipe, variants: [variant] });
+  const details = Object.entries(variant.props)
+    .filter(([axis, value]) => first.props[axis] !== value && axis !== "size")
+    .map(
+      ([axis, value]) =>
+        `${friendlyProperty(axis)}: ${friendlyProperty(value)}`,
+    );
+  return [caption, ...details].join(" · ");
+}
 /** Read-only exact-ID audit. No pages, instances, masters, guides or metadata are changed. */
 export async function planCuratedGalleries(
   api: PluginAPI,
@@ -118,23 +243,37 @@ export async function planCuratedGalleries(
       parentId: master.parent?.id ?? null,
       pageId: pageOf(master),
     });
-    const first = recipe.variants[0];
-    const main =
-      master.type === "COMPONENT"
-        ? master
-        : master.children.find(
-            (n) => n.type === "COMPONENT" && read(n, "variant") === first?.id,
-          );
-    if (!main || main.type !== "COMPONENT") {
-      warnings.push("Missing exact first source variant for " + recipe.id);
-      continue;
+    const variants = overviewVariants(recipe);
+    const mains = new Map(
+      master.type === "COMPONENT_SET"
+        ? master.children
+            .filter((n) => n.type === "COMPONENT")
+            .map((n) => [read(n, "variant"), n] as const)
+        : [],
+    );
+    for (const variant of variants) {
+      const first = variant.id === recipe.variants[0]?.id;
+      const main =
+        master.type === "COMPONENT"
+          ? first
+            ? master
+            : null
+          : mains.get(variant.id);
+      if (!main || main.type !== "COMPONENT") {
+        warnings.push(
+          `Missing exact source variant for ${recipe.id}: ${variant.id}`,
+        );
+        continue;
+      }
+      group.previews.push({
+        key: overviewKey(recipe, variant),
+        sourceAssetId: master.id,
+        mainId: main.id,
+        caption: first
+          ? profileCaption(recipe)
+          : variantCaption(recipe, variant),
+      });
     }
-    group.previews.push({
-      key: "profile:" + recipe.id,
-      sourceAssetId: master.id,
-      mainId: main.id,
-      caption: profileCaption(recipe),
-    });
     const guideRef = index.assets["guide:" + recipe.id];
     if (guideRef) {
       const guide = await api.getNodeByIdAsync(guideRef.id);
@@ -330,6 +469,155 @@ export type CuratedGalleryReport = {
   warnings: string[];
   auditedMoves: number;
 };
+
+/** The safe-update path only appends exact linked previews to already-owned galleries.
+ * Existing cards, guide copy, source masters and local page content are not rewritten. */
+export async function refreshGalleryPreviews(
+  api: PluginAPI,
+  bundle: Bundle,
+  index: GalleryIndex,
+  save: () => void,
+  progress?: (message: string) => void,
+) {
+  const plan = await planCuratedGalleries(api, bundle, index);
+  const warnings = [...plan.warnings];
+  const ctx = new Presentation(api, index, save);
+  await ctx.preflight();
+  let added = 0;
+  const touched = new Set<string>();
+  for (const group of plan.groups) {
+    progress?.(`Refreshing overview: ${group.family}`);
+    const pending = group.previews.filter(
+      (preview) => !index.presentationInstances?.[preview.key],
+    );
+    if (!pending.length) continue;
+    const relatedConflict = plan.conflicts.some(
+      (c) =>
+        c.key === group.key ||
+        c.key === group.consumerPage ||
+        c.key === group.masterPage ||
+        c.key.startsWith(`gallery/${group.key}/`) ||
+        group.previews.some((p) => p.key === c.key),
+    );
+    if (relatedConflict) {
+      warnings.push(
+        `Preserved conflicting overview ${group.key}; new previews held.`,
+      );
+      continue;
+    }
+    const prefix = `gallery/${group.key}/`;
+    const section = group.sectionId
+      ? await api.getNodeByIdAsync(group.sectionId)
+      : null;
+    const gridId = index.presentationNodes?.[prefix + "grid"],
+      documentId = index.presentationNodes?.[prefix + "document"];
+    const grid = gridId ? await api.getNodeByIdAsync(gridId) : null;
+    const document = documentId ? await api.getNodeByIdAsync(documentId) : null;
+    if (!group.sectionId) {
+      // A genuinely new family has no locally edited gallery to overwrite.
+      const fresh = await syncCuratedGalleries(api, bundle, index, save, {
+        groupKeys: [group.key],
+        newGalleryOnly: true,
+      });
+      if (fresh.complete) {
+        added += fresh.sections.reduce(
+          (sum, item) => sum + item.previewIds.length,
+          0,
+        );
+        touched.add(group.key);
+      } else
+        warnings.push(
+          ...fresh.warnings,
+          ...fresh.plan.conflicts.map((c) => c.reason),
+        );
+      continue;
+    }
+    if (
+      section?.type !== "SECTION" ||
+      grid?.type !== "FRAME" ||
+      document?.type !== "FRAME" ||
+      document.parent?.id !== section.id ||
+      grid.parent?.parent?.id !== document.id ||
+      read(grid, "presentation-key") !== prefix + "grid"
+    ) {
+      warnings.push(
+        `Overview ${group.key} needs a full library presentation pass before adding previews.`,
+      );
+      continue;
+    }
+    const pad = ctx.number("spacing-x-large"),
+      gap = ctx.number("spacing-large");
+    const priorHeight = section.height;
+    for (const preview of pending) {
+      const key = prefix + preview.key;
+      if (index.presentationNodes?.[key]) {
+        warnings.push(
+          `Incomplete preview ${preview.key}; review its existing tile before retrying.`,
+        );
+        continue;
+      }
+      const main = await api.getNodeByIdAsync(preview.mainId);
+      if (!main || main.type !== "COMPONENT") {
+        warnings.push(`Source variant missing for ${preview.key}`);
+        continue;
+      }
+      const tile = await ctx.frame(key, grid, "", "card");
+      ctx.auto(tile, "VERTICAL", "spacing-large", "spacing-medium");
+      await ctx.instance(preview.key, tile, main);
+      await ctx.text(
+        key + "/caption",
+        tile,
+        preview.caption,
+        preview.icon ? "text-body-x-small-strong" : "text-body-medium-strong",
+        "color-primary-default",
+        preview.icon ? 112 : 192,
+      );
+      if (!preview.icon)
+        await ctx.text(
+          key + "/hint",
+          tile,
+          "Representative configuration",
+          "text-body-x-small-default",
+          "color-secondary-default",
+          192,
+        );
+      added++;
+    }
+    // Keep the existing grid width and native wrapping, and only enlarge its section.
+    const height = Math.max(priorHeight, document.y + document.height + pad);
+    const width = Math.max(section.width, document.x + document.width + pad);
+    section.resizeWithoutConstraints(width, height);
+    const page = section.parent;
+    if (page?.type === "PAGE" && height > priorHeight) {
+      const owned = new Set(Object.values(index.sections ?? {}));
+      const previousBottom = section.y + priorHeight;
+      const following = page.children
+        .filter(
+          (n) =>
+            n.type === "SECTION" &&
+            n.id !== section.id &&
+            owned.has(n.id) &&
+            n.y >= previousBottom &&
+            n.x < section.x + section.width &&
+            n.x + n.width > section.x,
+        )
+        .sort((a, b) => a.y - b.y);
+      let bottom = section.y + section.height;
+      for (const next of following) {
+        if (next.y >= bottom + gap) break;
+        next.y = bottom + gap;
+        bottom = next.y + next.height;
+      }
+    }
+    touched.add(group.key);
+    save();
+  }
+  return {
+    added,
+    groups: touched.size,
+    warnings: [...warnings, ...ctx.warnings],
+  };
+}
 export async function syncCuratedGalleries(
   api: PluginAPI,
   bundle: Bundle,
@@ -339,6 +627,8 @@ export async function syncCuratedGalleries(
     approvedMoveIds?: string[];
     planOnly?: boolean;
     groupKeys?: string[];
+    /** Add an entirely new overview without relocating existing masters or other sections. */
+    newGalleryOnly?: boolean;
   } = {},
 ): Promise<CuratedGalleryReport> {
   const plan = await planCuratedGalleries(api, bundle, index, options);
@@ -351,7 +641,13 @@ export async function syncCuratedGalleries(
     warnings: [...plan.warnings],
     auditedMoves: 0,
   };
-  if (options.planOnly || plan.conflicts.length) return result;
+  if (
+    options.planOnly ||
+    plan.conflicts.length ||
+    (options.newGalleryOnly &&
+      (plan.warnings.length || plan.groups.some((group) => group.sectionId)))
+  )
+    return result;
   if (options.approvedMoveIds) {
     const approved = new Set(options.approvedMoveIds);
     const unapproved = plan.moves.filter((move) => !approved.has(move.nodeId));
@@ -365,13 +661,19 @@ export async function syncCuratedGalleries(
   await ctx.preflight();
   const pages = new Map<string, PageNode>();
   for (const name of new Set(
-    plan.groups.flatMap((g) => [g.consumerPage, g.masterPage]),
+    plan.groups.flatMap((g) =>
+      options.newGalleryOnly
+        ? [g.consumerPage]
+        : [g.consumerPage, g.masterPage],
+    ),
   ))
     pages.set(name, await ctx.page(name));
-  const nativeMoves = plan.moves.map((move) => ({
-    ...move,
-    toPageId: pages.get(move.toPageKey)!.id,
-  }));
+  const nativeMoves = (options.newGalleryOnly ? [] : plan.moves).map(
+    (move) => ({
+      ...move,
+      toPageId: pages.get(move.toPageKey)!.id,
+    }),
+  );
   if (nativeMoves.length) {
     index.galleryMoveAudits ??= [];
     index.galleryMoveAudits.push({
@@ -566,7 +868,11 @@ export async function syncCuratedGalleries(
   for (const [name, page] of pages) {
     if (name.startsWith("Library masters")) continue;
     const own = result.sections.filter((s) => s.pageId === page.id),
-      outsiders = page.children.filter((n) => !known.has(n.id));
+      outsiders = page.children.filter((n) =>
+        options.newGalleryOnly
+          ? !own.some((item) => item.id === n.id)
+          : !known.has(n.id),
+      );
     let y = outsiders.length
       ? Math.max(...outsiders.map((n) => n.y + n.height)) + gap
       : 0;
@@ -577,24 +883,10 @@ export async function syncCuratedGalleries(
       y += section.height + ctx.number("spacing-xx-large");
     }
   }
-  // Masters remain editable and paired with their full detail guides. Layout moves
-  // root positions only, preserving applied source snapshots and every child ID.
-  for (const [name, page] of pages) {
-    if (!name.startsWith("Library masters")) continue;
-    const assets = plan.groups
-      .filter((g) => g.masterPage === name)
-      .flatMap((g) => g.assets);
-    const ids = new Set(assets.map((a) => a.nodeId));
-    const outsiders = page.children.filter((n) => !ids.has(n.id));
-    let y = outsiders.length
-      ? Math.max(...outsiders.map((n) => n.y + n.height)) + gap
-      : 0;
-    for (const asset of assets) {
-      const node = (await api.getNodeByIdAsync(asset.nodeId)) as SceneNode;
-      if (node.parent?.id !== page.id) continue;
-      ctx.position(node, 0, y);
-      y += node.height + gap;
-    }
+  // Native masters and guides remain editable, grouped by category in shelves.
+  if (!options.groupKeys && !options.newGalleryOnly) {
+    const layout = await reflowSourcePages(api, index);
+    for (const id of layout.movedIds) ctx.mutated.add(id);
   }
   save();
   result.createdNodeIds = [...ctx.created];

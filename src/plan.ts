@@ -10,7 +10,13 @@ export type RecordEntry = {
 };
 export type Action = Entry & {
   action:
-    "create" | "update" | "unchanged" | "conflict" | "missing" | "retained";
+    | "create"
+    | "update"
+    | "unchanged"
+    | "conflict"
+    | "missing"
+    | "retained"
+    | "archived";
   reason?: string;
   changes?: string[];
 };

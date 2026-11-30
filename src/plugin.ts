@@ -6,6 +6,8 @@ import type { Bundle } from "./schema";
 import { inspectSelection } from "./push-selection";
 import { withCheckpoint } from "./checkpoint";
 import { compose } from "./composer";
+import { write } from "./metadata";
+import { inspectCompactCard, insertCompactCard } from "./compact-card-proposal";
 declare const __html__: string;
 declare const __pluginVersion__: string;
 const bundle = releaseBundle as unknown as Bundle;
@@ -39,7 +41,7 @@ figma.ui.onmessage = async (message: {
   recipeId?: string;
 }) => {
   if (busy) {
-    if (message.type === "push-scan")
+    if (message.type.startsWith("push-"))
       post("push-error", {
         requestId: message.requestId,
         message:
@@ -50,13 +52,21 @@ figma.ui.onmessage = async (message: {
   busy = true;
   try {
     if (message.type === "push-scan") {
+      const compactCard = await inspectCompactCard(figma, bundle);
       post("push-report", {
         requestId: message.requestId,
-        report: await inspectSelection(figma, bundle),
+        report: compactCard
+          ? { compactCard }
+          : await inspectSelection(figma, bundle),
       });
       return;
     }
     const engine = new SyncEngine(figma, bundle);
+    if (message.type === "push-insert-compact") {
+      const id = await insertCompactCard(figma, bundle, engine.index.assets);
+      post("push-report", { requestId: message.requestId, report: { id } });
+      return;
+    }
     if (message.type === "install-compositions") {
       const report = await withCheckpoint(
         figma,
@@ -108,7 +118,12 @@ figma.ui.onmessage = async (message: {
         publication: "Publishing and consumer acceptance are managed in Figma.",
       });
     else if (message.type === "compare" || message.type === "validate") {
-      const report = await engine.inspect((text) => post("progress", { text }));
+      const report = await engine.inspect(
+        (text, details) => post("progress", { text, details }),
+        message.type === "validate"
+          ? "Validating library"
+          : "Comparing library",
+      );
       const problems = bundleProblems(bundle);
       report.errors.push(...problems.map((p) => p.message));
       report.complete = report.complete && !problems.length;
@@ -126,11 +141,24 @@ figma.ui.onmessage = async (message: {
         bundle.release,
         async (checkpoint) => {
           post("checkpoint", { checkpoint });
-          return organizeComponentNames(figma, bundle, engine.index);
+          const organization = await organizeComponentNames(
+            figma,
+            bundle,
+            engine.index,
+          );
+          // The overview refresh is independently safe: it only adds missing native previews.
+          const overview = await engine.refreshOverviewPreviews((text) =>
+            post("progress", { text }),
+          );
+          return { ...organization, overview };
         },
       );
       post("organization-report", { report });
-    } else if (message.type === "import" || message.type === "update") {
+    } else if (
+      message.type === "import" ||
+      message.type === "update" ||
+      message.type === "update-compatible"
+    ) {
       if (message.type === "import" && Object.keys(engine.index.assets).length)
         throw Error(
           "This file already has managed Fondue assets. Choose Compare and Update library.",
@@ -140,17 +168,45 @@ figma.ui.onmessage = async (message: {
       });
       const report = await withCheckpoint(
         figma,
-        message.type,
+        message.type === "import" ? "import" : "update",
         bundle.release,
         async (checkpoint) => {
           post("checkpoint", { checkpoint });
-          return engine.sync((text) => post("progress", { text }));
+          return engine.sync(
+            (text, details) => post("progress", { text, details }),
+            {
+              preserveConflicts: message.type === "update-compatible",
+            },
+          );
         },
+      );
+      write(
+        figma.root,
+        "last-update-report",
+        JSON.stringify({
+          recordedAt: new Date().toISOString(),
+          complete: report.complete,
+          counts: report.counts,
+          errors: report.errors,
+          warnings: report.warnings,
+          held: report.actions
+            .filter(
+              (action) =>
+                action.action === "conflict" || action.action === "missing",
+            )
+            .map(({ id, kind, action, reason, changes }) => ({
+              id,
+              kind,
+              action,
+              reason,
+              changes,
+            })),
+        }),
       );
       post("report", { report: compact(report) });
     }
   } catch (error) {
-    post(message.type === "push-scan" ? "push-error" : "error", {
+    post(message.type.startsWith("push-") ? "push-error" : "error", {
       requestId: message.requestId,
       message: String(error),
     });

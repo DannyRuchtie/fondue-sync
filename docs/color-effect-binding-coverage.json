@@ -3,8 +3,8 @@
   "policy": "Exact released semantic roles or exact source literals; no nearest-value substitution. Fixture artwork, picker gradients and arbitrary data colors remain explicit content exceptions.",
   "counts": {
     "literalPaintsBound": 4,
-    "svgPaintRules": 38,
-    "shadowLayersStyled": 260,
+    "svgPaintRules": 263,
+    "shadowLayersStyled": 502,
     "effectFieldsBound": 40,
     "derivedEffectVariables": 15,
     "derivedEffectStyles": 4
@@ -682,7 +682,367 @@
       ]
     },
     {
+      "path": "components/Textarea/controls-001/status=default;mode=hover;content=value;clearable=false;slots=left/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-001/status=default;mode=hover;content=value;clearable=false;slots=right/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-001/status=default;mode=hover;content=value;clearable=false;slots=both/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-001/status=default;mode=hover;content=value;clearable=true;slots=none/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-001/status=default;mode=hover;content=value;clearable=true;slots=left/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-001/status=default;mode=hover;content=value;clearable=true;slots=right/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-001/status=default;mode=hover;content=value;clearable=true;slots=both/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-001/status=default;mode=hover;content=placeholder;clearable=false;slots=none/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-001/status=default;mode=hover;content=placeholder;clearable=false;slots=left/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-001/status=default;mode=hover;content=placeholder;clearable=false;slots=right/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-001/status=default;mode=hover;content=placeholder;clearable=false;slots=both/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-001/status=default;mode=hover;content=placeholder;clearable=true;slots=none/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-001/status=default;mode=hover;content=placeholder;clearable=true;slots=left/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-002/status=default;mode=hover;content=placeholder;clearable=true;slots=right/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-002/status=default;mode=hover;content=placeholder;clearable=true;slots=both/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
       "path": "components/Textarea/controls-002/status=default;mode=focus;content=value;clearable=false;slots=none/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-002/status=default;mode=focus;content=value;clearable=false;slots=left/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-002/status=default;mode=focus;content=value;clearable=false;slots=right/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-002/status=default;mode=focus;content=value;clearable=false;slots=both/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-002/status=default;mode=focus;content=value;clearable=true;slots=none/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-002/status=default;mode=focus;content=value;clearable=true;slots=left/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-002/status=default;mode=focus;content=value;clearable=true;slots=right/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-002/status=default;mode=focus;content=value;clearable=true;slots=both/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-002/status=default;mode=focus;content=placeholder;clearable=false;slots=none/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-002/status=default;mode=focus;content=placeholder;clearable=false;slots=left/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-002/status=default;mode=focus;content=placeholder;clearable=false;slots=right/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-002/status=default;mode=focus;content=placeholder;clearable=false;slots=both/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-002/status=default;mode=focus;content=placeholder;clearable=true;slots=none/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-002/status=default;mode=focus;content=placeholder;clearable=true;slots=left/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-002/status=default;mode=focus;content=placeholder;clearable=true;slots=right/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-002/status=default;mode=focus;content=placeholder;clearable=true;slots=both/field/resize-handle",
       "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
       "role": "source-resize-mask-color",
       "rules": [
@@ -706,7 +1066,367 @@
       ]
     },
     {
+      "path": "components/Textarea/controls-003/status=default;mode=read-only;content=value;clearable=false;slots=left/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-003/status=default;mode=read-only;content=value;clearable=false;slots=right/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-003/status=default;mode=read-only;content=value;clearable=false;slots=both/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-003/status=default;mode=read-only;content=value;clearable=true;slots=none/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-003/status=default;mode=read-only;content=value;clearable=true;slots=left/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-003/status=default;mode=read-only;content=value;clearable=true;slots=right/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-003/status=default;mode=read-only;content=value;clearable=true;slots=both/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-003/status=default;mode=read-only;content=placeholder;clearable=false;slots=none/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-003/status=default;mode=read-only;content=placeholder;clearable=false;slots=left/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-003/status=default;mode=read-only;content=placeholder;clearable=false;slots=right/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-003/status=default;mode=read-only;content=placeholder;clearable=false;slots=both/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-003/status=default;mode=read-only;content=placeholder;clearable=true;slots=none/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-003/status=default;mode=read-only;content=placeholder;clearable=true;slots=left/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-003/status=default;mode=read-only;content=placeholder;clearable=true;slots=right/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-003/status=default;mode=read-only;content=placeholder;clearable=true;slots=both/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
       "path": "components/Textarea/controls-003/status=success;mode=default;content=value;clearable=false;slots=none/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-003/status=success;mode=default;content=value;clearable=false;slots=left/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-003/status=success;mode=default;content=value;clearable=false;slots=right/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-003/status=success;mode=default;content=value;clearable=false;slots=both/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-003/status=success;mode=default;content=value;clearable=true;slots=none/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-003/status=success;mode=default;content=value;clearable=true;slots=left/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-003/status=success;mode=default;content=value;clearable=true;slots=right/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-003/status=success;mode=default;content=value;clearable=true;slots=both/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-003/status=success;mode=default;content=placeholder;clearable=false;slots=none/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-003/status=success;mode=default;content=placeholder;clearable=false;slots=left/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-004/status=success;mode=default;content=placeholder;clearable=false;slots=right/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-004/status=success;mode=default;content=placeholder;clearable=false;slots=both/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-004/status=success;mode=default;content=placeholder;clearable=true;slots=none/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-004/status=success;mode=default;content=placeholder;clearable=true;slots=left/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-004/status=success;mode=default;content=placeholder;clearable=true;slots=right/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-004/status=success;mode=default;content=placeholder;clearable=true;slots=both/field/resize-handle",
       "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
       "role": "source-resize-mask-color",
       "rules": [
@@ -730,7 +1450,367 @@
       ]
     },
     {
+      "path": "components/Textarea/controls-004/status=success;mode=hover;content=value;clearable=false;slots=left/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-004/status=success;mode=hover;content=value;clearable=false;slots=right/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-004/status=success;mode=hover;content=value;clearable=false;slots=both/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-004/status=success;mode=hover;content=value;clearable=true;slots=none/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-004/status=success;mode=hover;content=value;clearable=true;slots=left/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-004/status=success;mode=hover;content=value;clearable=true;slots=right/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-004/status=success;mode=hover;content=value;clearable=true;slots=both/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-004/status=success;mode=hover;content=placeholder;clearable=false;slots=none/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-004/status=success;mode=hover;content=placeholder;clearable=false;slots=left/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-004/status=success;mode=hover;content=placeholder;clearable=false;slots=right/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-004/status=success;mode=hover;content=placeholder;clearable=false;slots=both/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-004/status=success;mode=hover;content=placeholder;clearable=true;slots=none/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-004/status=success;mode=hover;content=placeholder;clearable=true;slots=left/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-004/status=success;mode=hover;content=placeholder;clearable=true;slots=right/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-004/status=success;mode=hover;content=placeholder;clearable=true;slots=both/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
       "path": "components/Textarea/controls-004/status=success;mode=focus;content=value;clearable=false;slots=none/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-004/status=success;mode=focus;content=value;clearable=false;slots=left/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-004/status=success;mode=focus;content=value;clearable=false;slots=right/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-004/status=success;mode=focus;content=value;clearable=false;slots=both/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-004/status=success;mode=focus;content=value;clearable=true;slots=none/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-004/status=success;mode=focus;content=value;clearable=true;slots=left/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-004/status=success;mode=focus;content=value;clearable=true;slots=right/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-004/status=success;mode=focus;content=value;clearable=true;slots=both/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-005/status=success;mode=focus;content=placeholder;clearable=false;slots=none/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-005/status=success;mode=focus;content=placeholder;clearable=false;slots=left/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-005/status=success;mode=focus;content=placeholder;clearable=false;slots=right/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-005/status=success;mode=focus;content=placeholder;clearable=false;slots=both/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-005/status=success;mode=focus;content=placeholder;clearable=true;slots=none/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-005/status=success;mode=focus;content=placeholder;clearable=true;slots=left/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-005/status=success;mode=focus;content=placeholder;clearable=true;slots=right/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-005/status=success;mode=focus;content=placeholder;clearable=true;slots=both/field/resize-handle",
       "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
       "role": "source-resize-mask-color",
       "rules": [
@@ -754,7 +1834,367 @@
       ]
     },
     {
+      "path": "components/Textarea/controls-005/status=success;mode=read-only;content=value;clearable=false;slots=left/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-005/status=success;mode=read-only;content=value;clearable=false;slots=right/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-005/status=success;mode=read-only;content=value;clearable=false;slots=both/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-005/status=success;mode=read-only;content=value;clearable=true;slots=none/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-005/status=success;mode=read-only;content=value;clearable=true;slots=left/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-006/status=success;mode=read-only;content=value;clearable=true;slots=right/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-006/status=success;mode=read-only;content=value;clearable=true;slots=both/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-006/status=success;mode=read-only;content=placeholder;clearable=false;slots=none/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-006/status=success;mode=read-only;content=placeholder;clearable=false;slots=left/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-006/status=success;mode=read-only;content=placeholder;clearable=false;slots=right/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-006/status=success;mode=read-only;content=placeholder;clearable=false;slots=both/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-006/status=success;mode=read-only;content=placeholder;clearable=true;slots=none/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-006/status=success;mode=read-only;content=placeholder;clearable=true;slots=left/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-006/status=success;mode=read-only;content=placeholder;clearable=true;slots=right/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-006/status=success;mode=read-only;content=placeholder;clearable=true;slots=both/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
       "path": "components/Textarea/controls-006/status=error;mode=default;content=value;clearable=false;slots=none/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-006/status=error;mode=default;content=value;clearable=false;slots=left/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-006/status=error;mode=default;content=value;clearable=false;slots=right/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-006/status=error;mode=default;content=value;clearable=false;slots=both/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-006/status=error;mode=default;content=value;clearable=true;slots=none/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-006/status=error;mode=default;content=value;clearable=true;slots=left/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-006/status=error;mode=default;content=value;clearable=true;slots=right/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-006/status=error;mode=default;content=value;clearable=true;slots=both/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-006/status=error;mode=default;content=placeholder;clearable=false;slots=none/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-006/status=error;mode=default;content=placeholder;clearable=false;slots=left/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-006/status=error;mode=default;content=placeholder;clearable=false;slots=right/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-006/status=error;mode=default;content=placeholder;clearable=false;slots=both/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-006/status=error;mode=default;content=placeholder;clearable=true;slots=none/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-006/status=error;mode=default;content=placeholder;clearable=true;slots=left/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-006/status=error;mode=default;content=placeholder;clearable=true;slots=right/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-006/status=error;mode=default;content=placeholder;clearable=true;slots=both/field/resize-handle",
       "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
       "role": "source-resize-mask-color",
       "rules": [
@@ -778,7 +2218,367 @@
       ]
     },
     {
+      "path": "components/Textarea/controls-006/status=error;mode=hover;content=value;clearable=false;slots=left/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-006/status=error;mode=hover;content=value;clearable=false;slots=right/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-006/status=error;mode=hover;content=value;clearable=false;slots=both/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-007/status=error;mode=hover;content=value;clearable=true;slots=none/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-007/status=error;mode=hover;content=value;clearable=true;slots=left/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-007/status=error;mode=hover;content=value;clearable=true;slots=right/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-007/status=error;mode=hover;content=value;clearable=true;slots=both/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-007/status=error;mode=hover;content=placeholder;clearable=false;slots=none/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-007/status=error;mode=hover;content=placeholder;clearable=false;slots=left/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-007/status=error;mode=hover;content=placeholder;clearable=false;slots=right/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-007/status=error;mode=hover;content=placeholder;clearable=false;slots=both/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-007/status=error;mode=hover;content=placeholder;clearable=true;slots=none/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-007/status=error;mode=hover;content=placeholder;clearable=true;slots=left/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-007/status=error;mode=hover;content=placeholder;clearable=true;slots=right/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-007/status=error;mode=hover;content=placeholder;clearable=true;slots=both/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
       "path": "components/Textarea/controls-007/status=error;mode=focus;content=value;clearable=false;slots=none/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-007/status=error;mode=focus;content=value;clearable=false;slots=left/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-007/status=error;mode=focus;content=value;clearable=false;slots=right/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-007/status=error;mode=focus;content=value;clearable=false;slots=both/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-007/status=error;mode=focus;content=value;clearable=true;slots=none/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-007/status=error;mode=focus;content=value;clearable=true;slots=left/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-007/status=error;mode=focus;content=value;clearable=true;slots=right/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-007/status=error;mode=focus;content=value;clearable=true;slots=both/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-007/status=error;mode=focus;content=placeholder;clearable=false;slots=none/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-007/status=error;mode=focus;content=placeholder;clearable=false;slots=left/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-007/status=error;mode=focus;content=placeholder;clearable=false;slots=right/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-007/status=error;mode=focus;content=placeholder;clearable=false;slots=both/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-007/status=error;mode=focus;content=placeholder;clearable=true;slots=none/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-007/status=error;mode=focus;content=placeholder;clearable=true;slots=left/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-007/status=error;mode=focus;content=placeholder;clearable=true;slots=right/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-007/status=error;mode=focus;content=placeholder;clearable=true;slots=both/field/resize-handle",
       "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
       "role": "source-resize-mask-color",
       "rules": [
@@ -802,7 +2602,367 @@
       ]
     },
     {
+      "path": "components/Textarea/controls-008/status=error;mode=read-only;content=value;clearable=false;slots=left/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-008/status=error;mode=read-only;content=value;clearable=false;slots=right/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-008/status=error;mode=read-only;content=value;clearable=false;slots=both/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-008/status=error;mode=read-only;content=value;clearable=true;slots=none/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-008/status=error;mode=read-only;content=value;clearable=true;slots=left/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-008/status=error;mode=read-only;content=value;clearable=true;slots=right/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-008/status=error;mode=read-only;content=value;clearable=true;slots=both/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-008/status=error;mode=read-only;content=placeholder;clearable=false;slots=none/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-008/status=error;mode=read-only;content=placeholder;clearable=false;slots=left/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-008/status=error;mode=read-only;content=placeholder;clearable=false;slots=right/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-008/status=error;mode=read-only;content=placeholder;clearable=false;slots=both/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-008/status=error;mode=read-only;content=placeholder;clearable=true;slots=none/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-008/status=error;mode=read-only;content=placeholder;clearable=true;slots=left/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-008/status=error;mode=read-only;content=placeholder;clearable=true;slots=right/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-008/status=error;mode=read-only;content=placeholder;clearable=true;slots=both/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
       "path": "components/Textarea/controls-009/status=loading;mode=default;content=value;clearable=false;slots=none/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-009/status=loading;mode=default;content=value;clearable=false;slots=left/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-009/status=loading;mode=default;content=value;clearable=false;slots=right/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-009/status=loading;mode=default;content=value;clearable=false;slots=both/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-009/status=loading;mode=default;content=value;clearable=true;slots=none/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-009/status=loading;mode=default;content=value;clearable=true;slots=left/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-009/status=loading;mode=default;content=value;clearable=true;slots=right/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-009/status=loading;mode=default;content=value;clearable=true;slots=both/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-009/status=loading;mode=default;content=placeholder;clearable=false;slots=none/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-009/status=loading;mode=default;content=placeholder;clearable=false;slots=left/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-009/status=loading;mode=default;content=placeholder;clearable=false;slots=right/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-009/status=loading;mode=default;content=placeholder;clearable=false;slots=both/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-009/status=loading;mode=default;content=placeholder;clearable=true;slots=none/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-009/status=loading;mode=default;content=placeholder;clearable=true;slots=left/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-009/status=loading;mode=default;content=placeholder;clearable=true;slots=right/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-009/status=loading;mode=default;content=placeholder;clearable=true;slots=both/field/resize-handle",
       "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
       "role": "source-resize-mask-color",
       "rules": [
@@ -826,6 +2986,186 @@
       ]
     },
     {
+      "path": "components/Textarea/controls-009/status=loading;mode=hover;content=value;clearable=false;slots=left/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-009/status=loading;mode=hover;content=value;clearable=false;slots=right/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-009/status=loading;mode=hover;content=value;clearable=false;slots=both/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-009/status=loading;mode=hover;content=value;clearable=true;slots=none/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-009/status=loading;mode=hover;content=value;clearable=true;slots=left/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-009/status=loading;mode=hover;content=value;clearable=true;slots=right/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-009/status=loading;mode=hover;content=value;clearable=true;slots=both/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-009/status=loading;mode=hover;content=placeholder;clearable=false;slots=none/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-009/status=loading;mode=hover;content=placeholder;clearable=false;slots=left/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-009/status=loading;mode=hover;content=placeholder;clearable=false;slots=right/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-009/status=loading;mode=hover;content=placeholder;clearable=false;slots=both/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-009/status=loading;mode=hover;content=placeholder;clearable=true;slots=none/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-009/status=loading;mode=hover;content=placeholder;clearable=true;slots=left/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-010/status=loading;mode=hover;content=placeholder;clearable=true;slots=right/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-010/status=loading;mode=hover;content=placeholder;clearable=true;slots=both/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
       "path": "components/Textarea/controls-010/status=loading;mode=focus;content=value;clearable=false;slots=none/field/resize-handle",
       "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
       "role": "source-resize-mask-color",
@@ -838,7 +3178,367 @@
       ]
     },
     {
+      "path": "components/Textarea/controls-010/status=loading;mode=focus;content=value;clearable=false;slots=left/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-010/status=loading;mode=focus;content=value;clearable=false;slots=right/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-010/status=loading;mode=focus;content=value;clearable=false;slots=both/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-010/status=loading;mode=focus;content=value;clearable=true;slots=none/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-010/status=loading;mode=focus;content=value;clearable=true;slots=left/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-010/status=loading;mode=focus;content=value;clearable=true;slots=right/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-010/status=loading;mode=focus;content=value;clearable=true;slots=both/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-010/status=loading;mode=focus;content=placeholder;clearable=false;slots=none/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-010/status=loading;mode=focus;content=placeholder;clearable=false;slots=left/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-010/status=loading;mode=focus;content=placeholder;clearable=false;slots=right/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-010/status=loading;mode=focus;content=placeholder;clearable=false;slots=both/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-010/status=loading;mode=focus;content=placeholder;clearable=true;slots=none/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-010/status=loading;mode=focus;content=placeholder;clearable=true;slots=left/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-010/status=loading;mode=focus;content=placeholder;clearable=true;slots=right/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-010/status=loading;mode=focus;content=placeholder;clearable=true;slots=both/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
       "path": "components/Textarea/controls-011/status=loading;mode=read-only;content=value;clearable=false;slots=none/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-011/status=loading;mode=read-only;content=value;clearable=false;slots=left/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-011/status=loading;mode=read-only;content=value;clearable=false;slots=right/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-011/status=loading;mode=read-only;content=value;clearable=false;slots=both/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-011/status=loading;mode=read-only;content=value;clearable=true;slots=none/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-011/status=loading;mode=read-only;content=value;clearable=true;slots=left/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-011/status=loading;mode=read-only;content=value;clearable=true;slots=right/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-011/status=loading;mode=read-only;content=value;clearable=true;slots=both/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-011/status=loading;mode=read-only;content=placeholder;clearable=false;slots=none/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-011/status=loading;mode=read-only;content=placeholder;clearable=false;slots=left/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-011/status=loading;mode=read-only;content=placeholder;clearable=false;slots=right/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-011/status=loading;mode=read-only;content=placeholder;clearable=false;slots=both/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-011/status=loading;mode=read-only;content=placeholder;clearable=true;slots=none/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-011/status=loading;mode=read-only;content=placeholder;clearable=true;slots=left/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-011/status=loading;mode=read-only;content=placeholder;clearable=true;slots=right/field/resize-handle",
+      "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
+      "role": "source-resize-mask-color",
+      "rules": [
+        {
+          "paint": "stroke",
+          "color": "#808080",
+          "tokenId": "color-line-mid"
+        }
+      ]
+    },
+    {
+      "path": "components/Textarea/controls-011/status=loading;mode=read-only;content=placeholder;clearable=true;slots=both/field/resize-handle",
       "source": "packages/components/src/components/Textarea/styles/textarea.module.scss",
       "role": "source-resize-mask-color",
       "rules": [

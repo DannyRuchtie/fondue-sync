@@ -164,6 +164,11 @@ function normalizeAuthoredObject(input: any): any {
       normalizeAuthoredObject(value),
     ]),
   );
+  // Figma's native description getter may return an HTML-escaped apostrophe
+  // and may escape the ampersand again after saving/reloading. Compare the
+  // authored punctuation, without discarding any other description changes.
+  if (typeof node.description === "string")
+    node.description = node.description.replace(/&(?:amp;)*(?:#39;|#x27;|apos;)/gi, "'");
   const bindings = node.boundVariables;
   for (const field of [
     "width",

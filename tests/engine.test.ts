@@ -802,6 +802,61 @@ test("removed upstream assets remain for published instance migrations", async (
   assert.ok(nodes.has(id));
 });
 
+test("progress reports real phase totals and verification completes after application", async () => {
+  const { api } = mockApi();
+  const events: { phase: string; completed: number; total: number }[] = [];
+  const result = await new SyncEngine(api, fixture()).sync((_text, state) => {
+    if (state) events.push(state);
+  });
+  assert.equal(result.complete, true);
+  assert.ok(events.some((e) => e.phase === "Applying updates"));
+  for (const event of events)
+    assert.ok(event.completed >= 0 && event.completed <= event.total);
+  assert.ok(
+    events.some(
+      (e) => e.phase === "Comparing library" && e.completed === e.total,
+    ),
+  );
+  assert.equal(events.at(-1)?.phase, "Verifying updated library");
+  assert.equal(events.at(-1)?.completed, events.at(-1)?.total);
+});
+
+test("approved alternate examples are archived only when their original owned section is on the archive page", async () => {
+  const { api, nodes } = mockApi();
+  const bundle = fixture();
+  const id = "example-mobile";
+  bundle.examples = [
+    {
+      id,
+      name: "Example / Demo / 390px",
+      root: {
+        id: "root",
+        name: "Demo",
+        kind: "frame",
+        width: 390,
+        height: 844,
+      },
+    },
+  ];
+  const engine = new SyncEngine(api, bundle);
+  await engine.sync();
+  const section = nodes.get(engine.index.sections![id]);
+  const original = await engine.page("Examples");
+  const archive = await engine.page("Examples archive");
+  const next = structuredClone(bundle);
+  next.examples = [];
+  next.archivedExampleIds = [id];
+  const before = await new SyncEngine(api, next).inspect();
+  assert.equal(before.counts.retained, 1);
+  archive.appendChild(section);
+  const after = await new SyncEngine(api, next).inspect();
+  assert.equal(after.counts.archived, 1);
+  assert.equal(after.counts.retained, undefined);
+  assert.equal(after.complete, true);
+  original.appendChild(section);
+  assert.equal((await new SyncEngine(api, next).inspect()).counts.retained, 1);
+});
+
 import releaseBundle from "../bundles/fondue-13.11.1.json";
 test("entire released bundle applies through native API model and repeats without duplicate assets", async () => {
   const { api, nodes, metadataStats } = mockApi();
@@ -3610,4 +3665,70 @@ test("anatomy overrides resolve fresh sibling text after native icon swaps rebas
   assert.equal(rebased.parent.id, instance.id);
   assert.equal(rebased.characters, "Fresh sibling");
   assert.equal(rebased.textStyleId, style.id);
+});
+
+test("compatible update expands clean components while preserving local edits and dependent recipes", async () => {
+  const { api, nodes } = mockApi();
+  const bundle = fixture();
+  const other = structuredClone(bundle.recipes[0]);
+  other.id = "components:Other";
+  other.name = "Other";
+  bundle.recipes.push(other);
+  const engine = new SyncEngine(api, bundle);
+  assert.equal((await engine.sync()).complete, true);
+  const edited = nodes.get(engine.index.assets["recipe:components:Test"].id);
+  const clean = nodes.get(engine.index.assets["recipe:components:Other"].id);
+  const originalId = clean.children[0].id;
+  edited.children[0].children[0].characters = "Keep my local edit";
+  const next = structuredClone(bundle);
+  next.fingerprint = "expanded-compatible";
+  const extra = structuredClone(other.variants[0]);
+  extra.id = "State=Extra";
+  extra.props = { State: "Extra" };
+  next.recipes[1].variants.push(extra);
+  const dependent = structuredClone(other);
+  dependent.id = "components:Dependent";
+  dependent.name = "Dependent";
+  dependent.variants[0].root.children = [
+    {
+      id: "dependency",
+      name: "dependency",
+      kind: "componentInstance",
+      recipeId: bundle.recipes[0].id,
+    },
+  ];
+  next.recipes.push(dependent);
+  const updater = new SyncEngine(api, next);
+  const progress: string[] = [];
+  const result = await updater.sync((message) => progress.push(message), {
+    preserveConflicts: true,
+  });
+  assert.deepEqual(result.errors, []);
+  assert.equal(result.complete, false);
+  assert.equal(edited.children[0].children[0].characters, "Keep my local edit");
+  assert.equal(clean.children.length, 3);
+  assert.equal(clean.children[0].id, originalId);
+  assert.equal(updater.index.assets["recipe:components:Dependent"], undefined);
+  assert.notEqual(updater.index.fingerprint, next.fingerprint);
+  assert.ok(
+    result.warnings.some((w) => w.includes("preserves 1 locally edited")),
+  );
+  assert.ok(
+    progress.includes("Comparing managed assets: recipe:components:Other"),
+  );
+});
+
+test("compatible update still blocks missing managed assets before changing the canvas", async () => {
+  const { api, nodes } = mockApi();
+  const bundle = fixture();
+  const engine = new SyncEngine(api, bundle);
+  await engine.sync();
+  nodes.delete(engine.index.assets["recipe:components:Test"].id);
+  const before = nodes.size;
+  const result = await new SyncEngine(api, bundle).sync(undefined, {
+    preserveConflicts: true,
+  });
+  assert.equal(result.complete, false);
+  assert.ok(result.errors.some((e) => e.includes("Update stopped")));
+  assert.equal(nodes.size, before);
 });

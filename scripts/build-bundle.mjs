@@ -383,10 +383,25 @@ export async function build(source = path.join(root, ".cache/release")) {
     ...authoredExamples.patterns,
     ...(authoredExamples.additionalPatterns ?? []),
   ];
-  const examples = [
+  const authoredScreens = [
     ...authoredExamples.screens,
     ...(authoredExamples.additionalScreens ?? []),
   ];
+  // Examples are desktop-only; responsive component recipes remain unchanged.
+  const widest = new Map();
+  for (const example of authoredScreens) {
+    const scenario = example.name.replace(/ \/ \d+px$/, "");
+    widest.set(scenario, Math.max(widest.get(scenario) ?? 0, example.width));
+  }
+  const examples = authoredScreens.filter(
+    (example) =>
+      example.width >= 1280 &&
+      example.width === widest.get(example.name.replace(/ \/ \d+px$/, "")),
+  );
+  const activeExampleIds = new Set(examples.map((e) => e.id));
+  const archivedExampleIds = authoredScreens
+    .filter((e) => !activeExampleIds.has(e.id))
+    .map((e) => e.id);
   const mediaFile = path.join(root, "recipes/media-components.mjs");
   const mediaRecipes = fs.existsSync(mediaFile)
     ? (await import(mediaFile)).default
@@ -565,9 +580,11 @@ export async function build(source = path.join(root, ".cache/release")) {
           "slots.ts",
           "install-compositions.ts",
           "sections.ts",
+          "examples-presentation.ts",
           "presentation.ts",
           "colors.ts",
           "galleries.ts",
+          "source-layout.mjs",
           "documentation.ts",
           "images.ts",
           "image-migrations.ts",
@@ -629,6 +646,7 @@ export async function build(source = path.join(root, ".cache/release")) {
     icons,
     recipes,
     examples,
+    archivedExampleIds,
     fixtures: Object.fromEntries(
       files(path.join(root, "fixtures"))
         .filter(

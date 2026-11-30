@@ -45,17 +45,17 @@
     "constantOrigin": "Reviewed source-controlled native recipe definitions, not additional exported upstream CSS variables."
   },
   "counts": {
-    "layers": 17591,
-    "existingBindings": 2312,
-    "addedReleasedBindings": 9738,
-    "addedConstantBindings": 37008,
-    "framePaddingBindings": 29904,
-    "gapBindings": 7461,
-    "radiusBindings": 8358,
-    "borderWidthBindings": 1023,
+    "layers": 27002,
+    "existingBindings": 3065,
+    "addedReleasedBindings": 12234,
+    "addedConstantBindings": 57289,
+    "framePaddingBindings": 45304,
+    "gapBindings": 11311,
+    "radiusBindings": 11445,
+    "borderWidthBindings": 1463,
     "derivedVariables": 37,
     "exceptions": 0,
-    "notApplicable": 499
+    "notApplicable": 519
   },
   "derivedVariables": [
     {
@@ -644,7 +644,7 @@
             "role": "radius"
           }
         ],
-        "occurrences": 7428
+        "occurrences": 9983
       }
     },
     {
@@ -1139,22 +1139,22 @@
         ],
         "examples": [
           {
-            "path": "components/Button/controls-006/variant=default;emphasis=strong;rounding=full;aspect=default;size=small;state=default/button",
+            "path": "components/Button/controls-002/variant=default;emphasis=default;rounding=full;aspect=default;size=small;state=default/button",
             "value": 9999,
             "role": "radius"
           },
           {
-            "path": "components/Button/controls-006/variant=default;emphasis=strong;rounding=full;aspect=default;size=small;state=hover/button",
+            "path": "components/Button/controls-002/variant=default;emphasis=default;rounding=full;aspect=default;size=small;state=hover/button",
             "value": 9999,
             "role": "radius"
           },
           {
-            "path": "components/Button/controls-006/variant=default;emphasis=strong;rounding=full;aspect=default;size=small;state=active/button",
+            "path": "components/Button/controls-002/variant=default;emphasis=default;rounding=full;aspect=default;size=small;state=focus/button",
             "value": 9999,
             "role": "radius"
           }
         ],
-        "occurrences": 95
+        "occurrences": 627
       }
     },
     {
@@ -1723,7 +1723,7 @@
             "role": "spacing"
           }
         ],
-        "occurrences": 27888
+        "occurrences": 44155
       }
     },
     {
@@ -1993,7 +1993,7 @@
             "role": "spacing"
           }
         ],
-        "occurrences": 512
+        "occurrences": 552
       }
     },
     {
@@ -2328,7 +2328,7 @@
             "role": "spacing"
           }
         ],
-        "occurrences": 300
+        "occurrences": 1187
       }
     },
     {
@@ -2606,6 +2606,20 @@
       "classification": "not-applicable"
     },
     {
+      "path": "components/Badge/controls-001/variant=default;emphasis=strong;size=small;state=hover/badge/status",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on ellipse; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "components/Badge/controls-001/variant=default;emphasis=strong;size=small;state=disabled/badge/status",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on ellipse; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
       "path": "components/Badge/controls-001/variant=default;emphasis=weak;size=default;state=default/badge/status",
       "field": "radius",
       "value": 4,
@@ -2628,6 +2642,20 @@
     },
     {
       "path": "components/Badge/controls-001/variant=default;emphasis=weak;size=small;state=default/badge/status",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on ellipse; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "components/Badge/controls-001/variant=default;emphasis=weak;size=small;state=hover/badge/status",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on ellipse; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "components/Badge/controls-001/variant=default;emphasis=weak;size=small;state=disabled/badge/status",
       "field": "radius",
       "value": 4,
       "reason": "Not an independent native corner property on ellipse; its arc/vector/source component already defines the geometry.",
@@ -2662,6 +2690,20 @@
       "classification": "not-applicable"
     },
     {
+      "path": "components/Badge/controls-001/variant=positive;emphasis=strong;size=small;state=hover/badge/status",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on ellipse; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "components/Badge/controls-001/variant=positive;emphasis=strong;size=small;state=disabled/badge/status",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on ellipse; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
       "path": "components/Badge/controls-001/variant=positive;emphasis=weak;size=default;state=default/badge/status",
       "field": "radius",
       "value": 4,
@@ -2684,6 +2726,20 @@
     },
     {
       "path": "components/Badge/controls-001/variant=positive;emphasis=weak;size=small;state=default/badge/status",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on ellipse; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "components/Badge/controls-001/variant=positive;emphasis=weak;size=small;state=hover/badge/status",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on ellipse; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "components/Badge/controls-001/variant=positive;emphasis=weak;size=small;state=disabled/badge/status",
       "field": "radius",
       "value": 4,
       "reason": "Not an independent native corner property on ellipse; its arc/vector/source component already defines the geometry.",
@@ -2718,6 +2774,20 @@
       "classification": "not-applicable"
     },
     {
+      "path": "components/Badge/controls-001/variant=highlight;emphasis=strong;size=small;state=hover/badge/status",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on ellipse; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "components/Badge/controls-001/variant=highlight;emphasis=strong;size=small;state=disabled/badge/status",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on ellipse; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
       "path": "components/Badge/controls-002/variant=highlight;emphasis=weak;size=default;state=default/badge/status",
       "field": "radius",
       "value": 4,
@@ -2740,6 +2810,20 @@
     },
     {
       "path": "components/Badge/controls-002/variant=highlight;emphasis=weak;size=small;state=default/badge/status",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on ellipse; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "components/Badge/controls-002/variant=highlight;emphasis=weak;size=small;state=hover/badge/status",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on ellipse; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "components/Badge/controls-002/variant=highlight;emphasis=weak;size=small;state=disabled/badge/status",
       "field": "radius",
       "value": 4,
       "reason": "Not an independent native corner property on ellipse; its arc/vector/source component already defines the geometry.",
@@ -2774,6 +2858,20 @@
       "classification": "not-applicable"
     },
     {
+      "path": "components/Badge/controls-002/variant=warning;emphasis=strong;size=small;state=hover/badge/status",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on ellipse; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "components/Badge/controls-002/variant=warning;emphasis=strong;size=small;state=disabled/badge/status",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on ellipse; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
       "path": "components/Badge/controls-002/variant=warning;emphasis=weak;size=default;state=default/badge/status",
       "field": "radius",
       "value": 4,
@@ -2796,6 +2894,20 @@
     },
     {
       "path": "components/Badge/controls-002/variant=warning;emphasis=weak;size=small;state=default/badge/status",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on ellipse; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "components/Badge/controls-002/variant=warning;emphasis=weak;size=small;state=hover/badge/status",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on ellipse; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "components/Badge/controls-002/variant=warning;emphasis=weak;size=small;state=disabled/badge/status",
       "field": "radius",
       "value": 4,
       "reason": "Not an independent native corner property on ellipse; its arc/vector/source component already defines the geometry.",
@@ -2830,6 +2942,20 @@
       "classification": "not-applicable"
     },
     {
+      "path": "components/Badge/controls-002/variant=negative;emphasis=strong;size=small;state=hover/badge/status",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on ellipse; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "components/Badge/controls-002/variant=negative;emphasis=strong;size=small;state=disabled/badge/status",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on ellipse; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
       "path": "components/Badge/controls-002/variant=negative;emphasis=weak;size=default;state=default/badge/status",
       "field": "radius",
       "value": 4,
@@ -2852,6 +2978,20 @@
     },
     {
       "path": "components/Badge/controls-002/variant=negative;emphasis=weak;size=small;state=default/badge/status",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on ellipse; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "components/Badge/controls-002/variant=negative;emphasis=weak;size=small;state=hover/badge/status",
+      "field": "radius",
+      "value": 4,
+      "reason": "Not an independent native corner property on ellipse; its arc/vector/source component already defines the geometry.",
+      "classification": "not-applicable"
+    },
+    {
+      "path": "components/Badge/controls-002/variant=negative;emphasis=weak;size=small;state=disabled/badge/status",
       "field": "radius",
       "value": 4,
       "reason": "Not an independent native corner property on ellipse; its arc/vector/source component already defines the geometry.",

@@ -82,6 +82,26 @@
       #log {
         font-size: 12px;
       }
+      #sync-progress-card {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        background: var(--figma-color-bg, white);
+        box-shadow: 0 2px 8px #0001;
+      }
+      #sync-progress-card p {
+        margin: 6px 0;
+        overflow-wrap: anywhere;
+      }
+      #progress-bar {
+        width: 100%;
+        height: 8px;
+        accent-color: var(--figma-color-bg-brand, #0d99ff);
+      }
+      #progress-timing,
+      #checkpoint {
+        font-size: 11px;
+      }
       [hidden] {
         display: none !important;
       }
@@ -168,6 +188,17 @@
       <button type="button" id="check-updates">Check again</button>
     </div>
     <section id="sync-panel" role="tabpanel" aria-labelledby="sync-tab">
+      <div class="card" id="sync-progress-card" hidden>
+        <strong id="progress-phase" role="status">Working…</strong>
+        <progress
+          id="progress-bar"
+          max="100"
+          aria-label="Current phase progress"
+        ></progress>
+        <p id="progress" class="muted"></p>
+        <p id="progress-timing" class="muted"></p>
+        <p id="checkpoint" role="status" class="muted"></p>
+      </div>
       <div class="card">
         <strong>Library file</strong>
         <p id="status" class="muted">
@@ -184,22 +215,29 @@
         <button data-action="organize">Organize components</button>
       </div>
       <p class="muted">
-        Organize applies category folders to existing components and preserves
-        styling, content and other library edits.
+        Organize applies category folders, arranges source components and adds
+        missing linked overview previews, preserving existing component styling
+        and content.
       </p>
       <div class="row">
         <button data-action="compare">Compare</button
         ><button data-action="update">Update library</button
         ><button data-action="validate">Validate</button>
       </div>
+      <button data-action="update-compatible">
+        Update compatible assets · preserve local edits
+      </button>
+      <p class="muted">
+        This option preserves conflicted assets and dependent recipes. Existing
+        examples and guide copy stay unchanged; missing overview previews are
+        added where safe. Unresolved differences remain reported.
+      </p>
       <p class="muted">
         Import and Update first save a recovery version. If interrupted, close
         the plugin and restore the matching “Before Fondue” version in Figma’s
         Version History. Restoring affects the whole file, including later edits
         by collaborators.
       </p>
-      <p id="checkpoint" role="status" class="muted"></p>
-      <p id="progress" aria-live="polite" class="muted"></p>
       <div id="log" aria-live="polite"></div>
       <details>
         <summary>Compose with slots</summary>
@@ -329,6 +367,17 @@
         to its source.
       </p>
       <button type="button" id="push-scan">Review selected object</button>
+      <details>
+        <summary>Propose a library variant</summary>
+        <p class="muted">
+          The first supported proposal is a compact Card with no banner and an
+          optional icon tile. Insert the proposal on a testing page, then review
+          the selected frame. No library assets are edited or published.
+        </p>
+        <button type="button" id="push-insert-compact">
+          Insert compact Card proposal
+        </button>
+      </details>
       <p id="push-progress" role="status" aria-live="polite"></p>
       <div id="push-selection"></div>
       <div id="push-issues" role="alert"></div>
@@ -595,11 +644,54 @@
           .querySelectorAll("#sync-panel button")
           .forEach((b) => (b.disabled = disabled));
       }
+      let startedAt = 0,
+        lastActivity = 0,
+        progressTimer;
+      function updateTiming() {
+        if (!startedAt) return;
+        const seconds = Math.floor((Date.now() - startedAt) / 1000);
+        const elapsed = `${Math.floor(seconds / 60)}m ${seconds % 60}s`;
+        const ago = Math.floor((Date.now() - lastActivity) / 1000);
+        el("progress-timing").textContent =
+          `Elapsed ${elapsed} · Last activity ${ago}s ago`;
+      }
+      function showProgress(text, details) {
+        el("sync-progress-card").hidden = false;
+        el("progress-bar").hidden = false;
+        el("progress").textContent = text;
+        if (details && details.total > 0) {
+          const percent = Math.floor((100 * details.completed) / details.total);
+          el("progress-phase").textContent =
+            `${details.phase} · ${details.completed}/${details.total} (${percent}%)`;
+          el("progress-bar").value = percent;
+        } else {
+          el("progress-phase").textContent = "Working…";
+          el("progress-bar").removeAttribute("value");
+        }
+        lastActivity = Date.now();
+        updateTiming();
+      }
+      function startProgress() {
+        startedAt = lastActivity = Date.now();
+        el("checkpoint").textContent = "";
+        el("log").replaceChildren();
+        showProgress("Starting…");
+        clearInterval(progressTimer);
+        progressTimer = setInterval(updateTiming, 1000);
+      }
+      function stopProgress() {
+        if (!startedAt) return;
+        clearInterval(progressTimer);
+        updateTiming();
+        startedAt = 0;
+        el("progress-bar").hidden = true;
+        el("progress-phase").textContent = "Operation finished";
+      }
       document.querySelectorAll("[data-action]").forEach(
         (button) =>
           (button.onclick = () => {
             buttons(true);
-            el("progress").textContent = "Working…";
+            startProgress();
             send(button.dataset.action, {
               amount: Number(el("segment-count").value),
               recipeId: el("composition-entry").value,
@@ -611,6 +703,7 @@
         if (!m) return;
         if (m.type === "idle") {
           buttons(false);
+          stopProgress();
           return;
         }
         if (m.type === "status") {
@@ -649,7 +742,7 @@
             m.checkpoint.id +
             ").";
         }
-        if (m.type === "progress") el("progress").textContent = m.text;
+        if (m.type === "progress") showProgress(m.text, m.details);
         if (m.type === "composition-result") {
           el("composition-result").textContent = m.message;
           el("progress").textContent = "Composition updated";
@@ -677,15 +770,31 @@
             r.conflicts.length || r.errors.length
               ? "Organization stopped; review the items below."
               : `Component categories applied: ${r.renamed} renamed, ${r.alreadyOrganized} already organized. Enable Show subfolders in Assets.`;
+          if (r.overview)
+            el("progress").textContent +=
+              ` Overview: ${r.overview.added} new linked previews across ${r.overview.groups} families${r.overview.warnings.length ? "; review remaining warnings" : ""}.`;
           el("log").textContent = JSON.stringify(r, null, 2);
           el("status").textContent =
-            "Category organization only; Compare checks remaining source updates separately.";
+            "Category and overview organization only; Compare checks remaining source updates separately.";
         }
         if (m.type === "report") {
           const r = m.report;
           el("progress").textContent = r.complete
             ? "Managed assets match the bundled recipes. Review coverage before publishing."
-            : "Review required before publishing.";
+            : [
+                "Review required before publishing.",
+                Object.entries(r.counts ?? {})
+                  .map(([key, count]) => `${count} ${key}`)
+                  .join(" · "),
+                r.errors?.length
+                  ? `${r.errors.length} errors. See report below.`
+                  : "",
+                r.warnings?.length
+                  ? `${r.warnings.length} warnings. See report below.`
+                  : "",
+              ]
+                .filter(Boolean)
+                .join("\n");
           el("log").replaceChildren();
           const pre = document.createElement("pre");
           pre.textContent = JSON.stringify(
@@ -724,6 +833,11 @@
     working = false,
     generation = 0;
   let tokenCatalog = [];
+  const upstreamRepository = "Frontify/fondue";
+  const syncRepository = "DannyRuchtie/fondue-sync";
+  const defaultTitle = "fix(components): update selected component styles";
+  const compactTitle = "feat(card): add compact Figma variant";
+  let repositories = [];
   let sourceChoices = {};
   const pending = new Map();
   let sequence = 0;
@@ -751,9 +865,15 @@
   });
   function controls() {
     byId("push-scan").disabled = working;
+    byId("push-insert-compact").disabled = working;
     byId("push-connect").disabled = working;
     byId("push-preview").disabled =
-      working || !paired || !report || !selectedIds().length;
+      working ||
+      !paired ||
+      !report ||
+      !(report.compactCard
+        ? repositories.includes(syncRepository)
+        : repositories.includes(upstreamRepository) && selectedIds().length);
     byId("push-create").disabled =
       working ||
       !preview ||
@@ -819,14 +939,32 @@
     sourceChoices = {};
     invalidate();
     const components = next.components ?? [];
+    const title = byId("push-title");
+    if (next.compactCard && (!title.value || title.value === defaultTitle))
+      title.value = compactTitle;
+    if (!next.compactCard && title.value === compactTitle)
+      title.value = defaultTitle;
     text(
       "push-selection",
-      components.length
-        ? [...new Set(components.map((c) => c.componentName))].join(", ")
-        : "No mapped Fondue component selected.",
+      next.compactCard
+        ? "Card / Compact · proposal to Fondue Sync"
+        : components.length
+          ? [...new Set(components.map((c) => c.componentName))].join(", ")
+          : "No mapped Fondue component selected.",
     );
     const issues = byId("push-issues");
     issues.replaceChildren();
+    if (next.compactCard) {
+      listItem(
+        issues,
+        "No banner. Optional leading Card thumbnail. The title and status stay editable. Existing Card variants are unchanged.",
+      );
+      if (paired && !repositories.includes(syncRepository))
+        listItem(
+          issues,
+          "Connect a PR service configured for the Fondue Sync repository to preview this proposal.",
+        );
+    }
     for (const issue of next.issues ?? []) listItem(issues, issue.message);
     for (const warning of next.warnings ?? []) listItem(issues, warning);
     const changes = byId("push-change-list");
@@ -907,9 +1045,11 @@
     }
     text(
       "push-progress",
-      next.changes?.length
-        ? next.changes.length + " changes found in the selection."
-        : "No changed properties found in the selection.",
+      next.compactCard
+        ? "Compact Card proposal recognized. Preview the recipe diff for Fondue Sync."
+        : next.changes?.length
+          ? next.changes.length + " changes found in the selection."
+          : "No changed properties found in the selection.",
     );
     controls();
   }
@@ -918,7 +1058,11 @@
     byId("push-review").hidden = false;
     text(
       "push-base",
-      "Target: Frontify/fondue · base " + (result.baseSha ?? "").slice(0, 12),
+      "Target: " +
+        (result.repository ?? upstreamRepository) +
+        (result.base ? " · " + result.base : "") +
+        " · base " +
+        (result.baseSha ?? "").slice(0, 12),
     );
     text(
       "push-diff",
@@ -971,10 +1115,11 @@
           ? check + ": pending"
           : (check.name ?? check.id) + ": " + check.status,
       );
-    listItem(
-      checks,
-      "Browser accessibility and visual review must pass before merge. Creating a draft PR does not certify those checks.",
-    );
+    if (result.kind !== "card-compact")
+      listItem(
+        checks,
+        "Browser accessibility and visual review must pass before merge. Creating a draft PR does not certify those checks.",
+      );
     controls();
   }
   byId("push-scan").onclick = () =>
@@ -982,14 +1127,23 @@
       text("push-progress", "Reading the selected object…");
       renderReport(await ask("push-scan"));
     });
+  byId("push-insert-compact").onclick = () =>
+    run(async () => {
+      text("push-progress", "Inserting a separate, editable Card proposal…");
+      await ask("push-insert-compact");
+      text(
+        "push-progress",
+        "Proposal inserted and selected. Choose Review selected object.",
+      );
+    });
   byId("push-connect").onclick = () =>
     run(async () => {
       const status = await service("/status");
       paired = true;
-      text(
-        "push-connection",
-        "Connected · " + (status.repository ?? "Frontify/fondue"),
-      );
+      repositories = status.repositories ?? [
+        status.repository ?? upstreamRepository,
+      ];
+      text("push-connection", "Connected · " + repositories.join(" · "));
       text(
         "push-progress",
         "PR service connected. Review your selection to continue.",
@@ -1019,6 +1173,28 @@
         );
       }
       const revision = generation;
+      if (current.compactCard) {
+        const result = await service("/preview", {
+          kind: "card-compact",
+          selection: current.compactCard,
+          title: byId("push-title").value.trim(),
+          description: byId("push-description").value.trim(),
+        });
+        if (revision !== generation)
+          throw Error(
+            "The selection changed while preparing the diff. Preview again.",
+          );
+        if (
+          result.repository !== syncRepository ||
+          result.kind !== "card-compact"
+        )
+          throw Error(
+            "The proposal must target Fondue Sync. Check the companion build and preview again.",
+          );
+        renderPreview(result);
+        text("push-progress", "Fondue Sync recipe diff ready for review.");
+        return;
+      }
       const replacements = new Map(
         [...document.querySelectorAll("[data-token-choice-id]")]
           .filter((el) => el.value)
@@ -1070,6 +1246,7 @@
       const current = await ask("push-scan");
       if (
         revision !== generation ||
+        !byId("push-ack").checked ||
         JSON.stringify(current) !== JSON.stringify(report)
       ) {
         renderReport(current);
@@ -1081,14 +1258,16 @@
       const result = await service("/pull-request", {
         previewId: reviewed.previewId,
         fingerprint: reviewed.fingerprint,
+        ...(reviewed.kind === "card-compact" ? { approved: true } : {}),
       });
       const url = result.url ?? result.pullRequest?.html_url ?? result.html_url;
       const target = byId("push-result");
       target.replaceChildren();
-      if (
-        url &&
-        /^https:\/\/github\.com\/Frontify\/fondue\/pull\/\d+$/i.test(url)
-      ) {
+      const allowed =
+        reviewed.kind === "card-compact"
+          ? /^https:\/\/github\.com\/DannyRuchtie\/fondue-sync\/pull\/\d+$/i
+          : /^https:\/\/github\.com\/Frontify\/fondue\/pull\/\d+$/i;
+      if (url && allowed.test(url)) {
         const link = document.createElement("a");
         link.href = url;
         link.target = "_blank";

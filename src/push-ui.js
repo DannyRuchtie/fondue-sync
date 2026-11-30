@@ -7,6 +7,11 @@
     working = false,
     generation = 0;
   let tokenCatalog = [];
+  const upstreamRepository = "Frontify/fondue";
+  const syncRepository = "DannyRuchtie/fondue-sync";
+  const defaultTitle = "fix(components): update selected component styles";
+  const compactTitle = "feat(card): add compact Figma variant";
+  let repositories = [];
   let sourceChoices = {};
   const pending = new Map();
   let sequence = 0;
@@ -34,9 +39,15 @@
   });
   function controls() {
     byId("push-scan").disabled = working;
+    byId("push-insert-compact").disabled = working;
     byId("push-connect").disabled = working;
     byId("push-preview").disabled =
-      working || !paired || !report || !selectedIds().length;
+      working ||
+      !paired ||
+      !report ||
+      !(report.compactCard
+        ? repositories.includes(syncRepository)
+        : repositories.includes(upstreamRepository) && selectedIds().length);
     byId("push-create").disabled =
       working ||
       !preview ||
@@ -102,14 +113,32 @@
     sourceChoices = {};
     invalidate();
     const components = next.components ?? [];
+    const title = byId("push-title");
+    if (next.compactCard && (!title.value || title.value === defaultTitle))
+      title.value = compactTitle;
+    if (!next.compactCard && title.value === compactTitle)
+      title.value = defaultTitle;
     text(
       "push-selection",
-      components.length
-        ? [...new Set(components.map((c) => c.componentName))].join(", ")
-        : "No mapped Fondue component selected.",
+      next.compactCard
+        ? "Card / Compact · proposal to Fondue Sync"
+        : components.length
+          ? [...new Set(components.map((c) => c.componentName))].join(", ")
+          : "No mapped Fondue component selected.",
     );
     const issues = byId("push-issues");
     issues.replaceChildren();
+    if (next.compactCard) {
+      listItem(
+        issues,
+        "No banner. Optional leading Card thumbnail. The title and status stay editable. Existing Card variants are unchanged.",
+      );
+      if (paired && !repositories.includes(syncRepository))
+        listItem(
+          issues,
+          "Connect a PR service configured for the Fondue Sync repository to preview this proposal.",
+        );
+    }
     for (const issue of next.issues ?? []) listItem(issues, issue.message);
     for (const warning of next.warnings ?? []) listItem(issues, warning);
     const changes = byId("push-change-list");
@@ -190,9 +219,11 @@
     }
     text(
       "push-progress",
-      next.changes?.length
-        ? next.changes.length + " changes found in the selection."
-        : "No changed properties found in the selection.",
+      next.compactCard
+        ? "Compact Card proposal recognized. Preview the recipe diff for Fondue Sync."
+        : next.changes?.length
+          ? next.changes.length + " changes found in the selection."
+          : "No changed properties found in the selection.",
     );
     controls();
   }
@@ -201,7 +232,11 @@
     byId("push-review").hidden = false;
     text(
       "push-base",
-      "Target: Frontify/fondue · base " + (result.baseSha ?? "").slice(0, 12),
+      "Target: " +
+        (result.repository ?? upstreamRepository) +
+        (result.base ? " · " + result.base : "") +
+        " · base " +
+        (result.baseSha ?? "").slice(0, 12),
     );
     text(
       "push-diff",
@@ -254,10 +289,11 @@
           ? check + ": pending"
           : (check.name ?? check.id) + ": " + check.status,
       );
-    listItem(
-      checks,
-      "Browser accessibility and visual review must pass before merge. Creating a draft PR does not certify those checks.",
-    );
+    if (result.kind !== "card-compact")
+      listItem(
+        checks,
+        "Browser accessibility and visual review must pass before merge. Creating a draft PR does not certify those checks.",
+      );
     controls();
   }
   byId("push-scan").onclick = () =>
@@ -265,14 +301,23 @@
       text("push-progress", "Reading the selected object…");
       renderReport(await ask("push-scan"));
     });
+  byId("push-insert-compact").onclick = () =>
+    run(async () => {
+      text("push-progress", "Inserting a separate, editable Card proposal…");
+      await ask("push-insert-compact");
+      text(
+        "push-progress",
+        "Proposal inserted and selected. Choose Review selected object.",
+      );
+    });
   byId("push-connect").onclick = () =>
     run(async () => {
       const status = await service("/status");
       paired = true;
-      text(
-        "push-connection",
-        "Connected · " + (status.repository ?? "Frontify/fondue"),
-      );
+      repositories = status.repositories ?? [
+        status.repository ?? upstreamRepository,
+      ];
+      text("push-connection", "Connected · " + repositories.join(" · "));
       text(
         "push-progress",
         "PR service connected. Review your selection to continue.",
@@ -302,6 +347,28 @@
         );
       }
       const revision = generation;
+      if (current.compactCard) {
+        const result = await service("/preview", {
+          kind: "card-compact",
+          selection: current.compactCard,
+          title: byId("push-title").value.trim(),
+          description: byId("push-description").value.trim(),
+        });
+        if (revision !== generation)
+          throw Error(
+            "The selection changed while preparing the diff. Preview again.",
+          );
+        if (
+          result.repository !== syncRepository ||
+          result.kind !== "card-compact"
+        )
+          throw Error(
+            "The proposal must target Fondue Sync. Check the companion build and preview again.",
+          );
+        renderPreview(result);
+        text("push-progress", "Fondue Sync recipe diff ready for review.");
+        return;
+      }
       const replacements = new Map(
         [...document.querySelectorAll("[data-token-choice-id]")]
           .filter((el) => el.value)
@@ -353,6 +420,7 @@
       const current = await ask("push-scan");
       if (
         revision !== generation ||
+        !byId("push-ack").checked ||
         JSON.stringify(current) !== JSON.stringify(report)
       ) {
         renderReport(current);
@@ -364,14 +432,16 @@
       const result = await service("/pull-request", {
         previewId: reviewed.previewId,
         fingerprint: reviewed.fingerprint,
+        ...(reviewed.kind === "card-compact" ? { approved: true } : {}),
       });
       const url = result.url ?? result.pullRequest?.html_url ?? result.html_url;
       const target = byId("push-result");
       target.replaceChildren();
-      if (
-        url &&
-        /^https:\/\/github\.com\/Frontify\/fondue\/pull\/\d+$/i.test(url)
-      ) {
+      const allowed =
+        reviewed.kind === "card-compact"
+          ? /^https:\/\/github\.com\/DannyRuchtie\/fondue-sync\/pull\/\d+$/i
+          : /^https:\/\/github\.com\/Frontify\/fondue\/pull\/\d+$/i;
+      if (url && allowed.test(url)) {
         const link = document.createElement("a");
         link.href = url;
         link.target = "_blank";

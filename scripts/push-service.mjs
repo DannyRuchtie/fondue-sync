@@ -8,7 +8,13 @@ import {
   digest,
   validPath,
   REPOSITORY,
+  SYNC_REPOSITORY,
+  COMPACT_RECIPE_PATH,
 } from "./push-github.mjs";
+import {
+  buildCompactCardPatch,
+  validateCompactSelection,
+} from "./push-compact-card.mjs";
 
 const directory = dirname(fileURLToPath(import.meta.url));
 const allowedOrigins = new Set([
@@ -43,6 +49,7 @@ function unifiedDiff(files) {
 export function createPushService({
   sessionSecret,
   github,
+  syncGitHub,
   generatePatch,
   prepareFiles,
   sourceRoot = resolve(directory, "../../source"),
@@ -63,7 +70,107 @@ export function createPushService({
       supplied.length === expected.length && timingSafeEqual(supplied, expected)
     );
   }
+  const clients = new Map([
+    [REPOSITORY, github],
+    [SYNC_REPOSITORY, syncGitHub],
+  ]);
+  function storeReview(review) {
+    reviews.set(review.previewId, review);
+    for (const [id, stored] of reviews)
+      if (stored.expiresAt <= clock()) reviews.delete(id);
+    if (reviews.size > 100) reviews.delete(reviews.keys().next().value);
+    return review;
+  }
+  function validateTitle(title) {
+    if (
+      typeof title !== "string" ||
+      !/^(feat|fix|chore|docs|build|refactor|perf|test|ci)(\([a-zA-Z0-9_/-]+\))?!?: [^\r\n]{1,180}$/.test(
+        title,
+      )
+    )
+      throw Error(
+        "Use a conventional PR title, for example feat(card): add compact Figma variant.",
+      );
+  }
+  async function previewCompact({
+    selection,
+    title = "feat(card): add compact Figma variant",
+    description = "",
+  }) {
+    validateCompactSelection(selection);
+    validateTitle(title);
+    if (typeof description !== "string" || description.length > 10_000)
+      throw Error("Invalid description.");
+    if (!syncGitHub)
+      throw Error(
+        "The companion needs a GitHub token with access to the Fondue Sync repository.",
+      );
+    const baseSha = await syncGitHub.head();
+    const before = await syncGitHub.read(COMPACT_RECIPE_PATH, baseSha);
+    const file = await buildCompactCardPatch(before);
+    const files = [file];
+    // The only supported structural patch is a contiguous insertion. Do not
+    // send a full delete/re-add of the existing component recipe catalog.
+    const marker = "export const patternCoverage = {";
+    const offset = before.indexOf(marker);
+    const line = before.slice(0, offset).split("\n").length;
+    const added = file.after
+      .slice(offset, file.after.indexOf(marker))
+      .trimEnd()
+      .split("\n");
+    const diff = `diff --git a/${file.path} b/${file.path}\n--- a/${file.path}\n+++ b/${file.path}\n@@ -${line},1 +${line},${added.length + 2} @@\n${added.map((l) => "+" + l).join("\n")}\n+\n ${marker}\n`;
+    const fingerprint = digest({
+      repository: SYNC_REPOSITORY,
+      baseSha,
+      title,
+      description,
+      files,
+      selection,
+    });
+    return storeReview({
+      previewId: randomBytes(18).toString("hex"),
+      fingerprint,
+      baseSha,
+      repository: SYNC_REPOSITORY,
+      base: syncGitHub.base,
+      kind: "card-compact",
+      title,
+      files,
+      blockers: [],
+      diff,
+      checks: [
+        {
+          name: "Supported proposal and pinned Fondue release",
+          status: "passed",
+        },
+        {
+          name: "Exact target base, allowed recipe path and insertion point",
+          status: "passed",
+        },
+        {
+          name: "Bundle regeneration, types, tests and build",
+          status: "pending",
+        },
+        {
+          name: "Native Figma visual review with and without thumbnail",
+          status: "pending",
+        },
+        { name: "Maintainer review", status: "required" },
+      ],
+      warnings: [
+        "This is a Figma recipe only. Existing Cards, React code and the published library stay unchanged. Regenerate and review the bundle and plugin artifacts on the PR branch before merging.",
+      ],
+      expiresAt: clock() + ttlMs,
+      body: `## Proposed change\n\n${description || "Add a bannerless Card with optional leading ThumbnailIcon, composed from the released Fondue Card parts."}\n\n## Validation before merge\n\n- [ ] Run \`npm run verify\` from the pinned checkout and include the regenerated bundle, coverage and plugin artifacts.\n- [ ] Verify thumbnail on/off, title and description editing, icon swap and default/hover/active specimens in Figma.\n- [ ] Verify existing Card instances remain linked and unchanged.\n\nThis draft adds a Figma recipe only; it does not modify React or publish the library.`,
+    });
+  }
   async function preview(input) {
+    if (input.kind === "card-compact") return previewCompact(input);
+    if (input.kind !== undefined) throw Error("Unsupported proposal type.");
+    if (!github)
+      throw Error(
+        "The companion is not configured for the Fondue source repository.",
+      );
     const {
       report,
       selectedChangeIds,
@@ -266,6 +373,8 @@ export function createPushService({
       previewId,
       fingerprint,
       baseSha,
+      repository: REPOSITORY,
+      base: github.base,
       title,
       files,
       blockers,
@@ -276,11 +385,7 @@ export function createPushService({
       expiresAt: clock() + ttlMs,
       body: `## Proposed change\n\n${description || title}\n\nSelected Figma changes: ${changes.length}.\n${sourceLinks}\nImported source commit: \`${report.sourceCommit || "unknown"}\`.\nTarget base: \`${baseSha}\`.\nReview fingerprint: \`${fingerprint}\`.\n\n## Validation\n\n${(generated.warnings ?? []).map((warning) => "- " + warning).join("\n")}\n\n${[...preparationChecks, ...checkList].map((item) => "- " + item).join("\n")}\n\nGenerated from a selected-object proposal. Other automated checks remain pending. Review component behavior, token ownership, and affected states before merging.`,
     };
-    reviews.set(previewId, review);
-    for (const [id, stored] of reviews)
-      if (stored.expiresAt <= clock()) reviews.delete(id);
-    if (reviews.size > 100) reviews.delete(reviews.keys().next().value);
-    return review;
+    return storeReview(review);
   }
   async function submit(input) {
     const review = reviews.get(input.previewId);
@@ -290,9 +395,14 @@ export function createPushService({
       throw Error("Review fingerprint does not match.");
     if (review.blockers.length)
       throw Error("Resolve preview blockers before creating a PR.");
+    if (review.kind === "card-compact" && input.approved !== true)
+      throw Error(
+        "Approve the reviewed compact Card diff before creating a draft PR.",
+      );
     if (review.result) return review.result;
     if (review.pending) return review.pending;
-    review.pending = github
+    review.pending = clients
+      .get(review.repository)
       .createDraft(review)
       .then((result) => {
         review.result = result;
@@ -341,8 +451,11 @@ export function createPushService({
       if (req.method === "GET" && req.url === "/status") {
         res.end(
           JSON.stringify({
-            repository: REPOSITORY,
-            base: github.base,
+            repository: github ? REPOSITORY : SYNC_REPOSITORY,
+            repositories: [...clients]
+              .filter(([, client]) => !!client)
+              .map(([repository]) => repository),
+            base: (github ?? syncGitHub)?.base,
             authenticated: true,
             checks: checkList,
           }),
@@ -367,6 +480,8 @@ export function createPushService({
       const result =
         req.url === "/preview" ? await preview(input) : await submit(input);
       const { pending, ...output } = result;
+      // Keep the exact bytes for submission on the paired service; the UI only needs the diff.
+      if (output.kind === "card-compact") delete output.files;
       res.end(JSON.stringify(output));
     } catch (error) {
       res.writeHead(400);
@@ -396,16 +511,33 @@ if (
   );
   const sessionSecret =
     process.env.FONDUE_PUSH_SESSION || randomBytes(32).toString("hex");
-  const github = createGitHubClient({
-    token: process.env.FONDUE_GITHUB_TOKEN || process.env.GITHUB_TOKEN,
-    base: process.env.FONDUE_PUSH_BASE || "main",
-  });
+  const sourceToken =
+    process.env.FONDUE_GITHUB_TOKEN || process.env.GITHUB_TOKEN;
+  const syncToken = process.env.FONDUE_SYNC_GITHUB_TOKEN;
+  if (!sourceToken && !syncToken)
+    throw Error(
+      "Configure a GitHub token for at least one Fondue PR destination.",
+    );
+  const github = sourceToken
+    ? createGitHubClient({
+        token: sourceToken,
+        base: process.env.FONDUE_PUSH_BASE || "main",
+      })
+    : null;
+  const syncGitHub = syncToken
+    ? createGitHubClient({
+        token: syncToken,
+        repository: SYNC_REPOSITORY,
+        base: process.env.FONDUE_SYNC_PUSH_BASE || "main",
+      })
+    : null;
   const port = Number(process.env.FONDUE_PUSH_PORT || 3848);
   if (!Number.isInteger(port) || port < 1024 || port > 65535)
     throw Error("Invalid FONDUE_PUSH_PORT.");
   const { server } = createPushService({
     sessionSecret,
     github,
+    syncGitHub,
     generatePatch: generatePushPatch,
     bundle,
     tokenAuthoring: createTokenAuthoringAdapter({ bundle }),

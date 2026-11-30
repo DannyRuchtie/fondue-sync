@@ -62,6 +62,12 @@ Ask a maintainer for a plugin build containing the new Fondue release. Then:
 3. Choose **Update library**, then **Validate** and check the result visually.
 4. Publish the library. Designers can then review and accept the update in their files.
 
+If Compare reports local edits that must be kept, **Update compatible assets · preserve local edits** applies independent changes and keeps the conflicting assets and their dependent recipes. Existing examples and guide copy remain intact; new linked overview previews are added when safe, without rewriting existing cards. Missing managed assets and collection conflicts still stop the update. The report remains incomplete until the remaining differences are resolved; this option does not mark the whole release as synchronized. It saves the same Figma recovery version as a normal Update.
+
+Every library update refreshes the component overviews: each profile shows every represented property value (including all sizes), with native instance previews rather than every Cartesian combination. **Organize components** also refreshes missing previews without changing source variants.
+
+During operations the progress card shows the current phase, processed asset count, elapsed time and time since the last reported activity. The generated Examples page contains one desktop screen per production scenario. Existing archived alternate viewports are retained, not regenerated; responsive component variants remain available.
+
 ### Propose a change to Fondue
 
 A pull request (PR) is a proposed change that maintainers review before adding it to Fondue.
@@ -81,8 +87,11 @@ After approval, merge and release, a maintainer brings the change back through *
 
 The push workflow is a development feature. Some changes need additional mapping support. Maintainers must review accessibility, component behavior and visual checks before merging. Creating a PR does not publish the library.
 
+**Propose a compact Card.** In a testing file with the Fondue library enabled, open **Push changes → Propose a library variant → Insert compact Card proposal**. The plugin inserts and selects an editable frame showing the bannerless Card with and without the existing leading thumbnail. Choose **Review selected object**, connect the companion for **Fondue Sync**, preview the recipe diff, and explicitly approve the draft PR. This first workflow supports only the reviewed compact Card template; it does not convert arbitrary Figma edits to code. Existing Card components and the published library stay unchanged.
+
 ## For maintainers and developers
 
+- [Agent contributor guide: architecture, compatibility rules, exceptions and validation](AGENTS.md) — start here when contributing with Claude, Qwen, Codex or another coding agent. `CLAUDE.md` and `QWEN.md` point to the same guide.
 - [Designer composition requirements: slots, repeated items and the full component table](docs/designer-composition-requirements.md)
 - [Build and maintain the plugin](docs/maintainer-guide.md)
 - [Set up the PR connection and token builds](docs/push-changes.md)
@@ -90,3 +99,7 @@ The push workflow is a development feature. Some changes need additional mapping
 - [Known gaps](docs/gaps.md)
 
 Fondue assets belong to their upstream authors. See the [illustration credits](docs/illustrations/README.md).
+
+### Variant coverage
+
+Control variants are generated exhaustively across every declared recipe axis, including Button intent, emphasis, size, rounding, aspect and interaction state. The bundle build regenerates [control coverage](docs/control-coverage.json) and a [cross-package finite-property audit](docs/variant-coverage.json). Tests account for each control combination as either generated or an explicit released-source color-token defect. The audit also scans components, charts and rich-text source files for direct/local-alias visual enums; imported/generic types and runtime behavior require separate review. Newly missing finite values fail the bundle build; existing adapter gaps are explicitly bounded in the audit script. This is not a claim of complete native parity for every source API.

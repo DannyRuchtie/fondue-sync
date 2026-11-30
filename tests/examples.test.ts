@@ -508,7 +508,7 @@ test("navigation search composes base input and preserves its keyboard shortcut"
   assert.ok(checked > 0);
 });
 
-test("every production scenario has desktop, tablet and mobile counterparts while all original layouts remain intact", async () => {
+test("authored responsive specimens remain intact but the release bundle generates one desktop example per scenario", async () => {
   const { createHash } = await import("node:crypto");
   const bundle = JSON.parse(
     fs.readFileSync(
@@ -528,6 +528,19 @@ test("every production scenario has desktop, tablet and mobile counterparts whil
     scenarios.set(scenario, [...(scenarios.get(scenario) ?? []), example]);
   }
   assert.equal(scenarios.size, 16);
+  assert.equal(bundle.examples.length, 16);
+  assert.equal(bundle.archivedExampleIds.length, 36);
+  assert.equal(
+    new Set(bundle.examples.map((e: any) => e.name.replace(/ \/ \d+px$/, "")))
+      .size,
+    16,
+  );
+  assert.ok(bundle.examples.every((e: any) => e.width >= 1280));
+  assert.ok(
+    bundle.examples.every(
+      (e: any) => !bundle.archivedExampleIds.includes(e.id),
+    ),
+  );
   for (const [scenario, examples] of scenarios) {
     for (const profile of ["desktop", "tablet", "mobile"]) {
       const found = examples.filter(
@@ -551,7 +564,10 @@ test("every production scenario has desktop, tablet and mobile counterparts whil
   }
   for (const original of manifest.originalExamples) {
     const example = bundle.examples.find((e: any) => e.id === original.id);
-    assert.ok(example, original.id);
+    if (!example) {
+      assert.ok(bundle.archivedExampleIds.includes(original.id), original.id);
+      continue;
+    }
     assert.equal(
       createHash("sha256").update(JSON.stringify(example.root)).digest("hex"),
       original.rootSha256,
@@ -560,6 +576,10 @@ test("every production scenario has desktop, tablet and mobile counterparts whil
   }
   for (const id of manifest.examples) {
     const example = bundle.examples.find((e: any) => e.id === id);
+    if (!example) {
+      assert.ok(bundle.archivedExampleIds.includes(id), id);
+      continue;
+    }
     assert.equal(
       example.productionReference.evidence,
       "designed-adaptation",
