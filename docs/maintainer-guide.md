@@ -121,3 +121,28 @@ After installing the rebuilt plugin, Compare and Update the existing library, in
 ### Organizing a library with local edits
 
 Use **Organize components** for the category migration without a full source refresh. It checks the exact managed set IDs and old names before applying any names; missing sets and custom set names stop the operation. Styling, text, variant IDs, instance connections and existing non-name snapshot fields remain intact. Only `assetName`, `libraryCategory`, and the baseline root `name` are patched. Renderer revision, release fingerprint and other source definitions are not advanced. Non-name conflicts continue to require review in Compare. Per-component `organization-before` records retain the prior name and applied baseline; these complement the normal history checkpoint.
+
+
+## Refresh the Storybook pack
+
+The story catalog follows the deployed Storybook index. The release lock still
+pins the canonical library components and tokens. Refresh the story pack when
+Storybook changes.
+
+1. Run `npm ci` and `npx playwright install chromium`.
+2. Run `npm run storybook:capture` to record the index and the editable layouts
+   from the deployed preview. Use a fresh capture directory when the index
+   changes. A retry reuses captures from the same index.
+3. Run `npm run storybook:pack` to validate coverage, package media and regenerate
+   `bundles/storybook-native.json`. The generator requires a visible default
+   layout for every story. Set `FONDUE_STORYBOOK_SOURCE` to a matching Fondue
+   checkout when author-supplied JSDoc descriptions are available there.
+4. Run `npm run bundle` and `npm run build`. Verify insertion and slots in a
+   test library before syncing the source file and publishing it.
+
+Story components contain editable Figma frames, text and vectors. Story photos
+and canvas media use image fills. Captured breakpoints and inspected interaction
+states appear as variants. Browser behavior, including React callbacks, scrolling,
+and keyboard interactions, remains in the linked Storybook story. Story-specific
+components retain their identities on compatible changes. Locally edited or
+structurally changed components require a separate review.

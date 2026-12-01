@@ -1,5 +1,6 @@
 import { canonical } from "./plan";
 import { read } from "./metadata";
+import { authoredInstanceSlots, instanceSlot } from "./slots";
 const properties = [
   "type",
   "name",
@@ -59,6 +60,8 @@ const properties = [
   "textAlignHorizontal",
   "textAlignVertical",
   "textAutoResize",
+  "textTruncation",
+  "maxLines",
   "clipsContent",
   "primaryAxisAlignItems",
   "counterAxisAlignItems",
@@ -168,7 +171,10 @@ function normalizeAuthoredObject(input: any): any {
   // and may escape the ampersand again after saving/reloading. Compare the
   // authored punctuation, without discarding any other description changes.
   if (typeof node.description === "string")
-    node.description = node.description.replace(/&(?:amp;)*(?:#39;|#x27;|apos;)/gi, "'");
+    node.description = node.description.replace(
+      /&(?:amp;)*(?:#39;|#x27;|apos;)/gi,
+      "'",
+    );
   const bindings = node.boundVariables;
   for (const field of [
     "width",
@@ -271,6 +277,8 @@ function value(node: any, key: string, asset: any) {
   if (["x", "y"].includes(key) && (node === asset || autoPositioned(node)))
     return undefined;
   const original = node[key];
+  if (key === "textTruncation" && original === "DISABLED") return undefined;
+  if (key === "maxLines" && !original) return undefined;
   if (original === undefined || typeof original === "symbol") return undefined;
   const copy = JSON.parse(JSON.stringify(original));
   if (key === "relativeTransform" && (node === asset || autoPositioned(node))) {
@@ -363,6 +371,17 @@ export async function snapshot(asset: any): Promise<string> {
         if (Object.keys(managed).length) fields.managed = managed;
         if (Object.keys(fields).length)
           records.push({ id: override.id, fields });
+      }
+      const authoredSlots = authoredInstanceSlots(node);
+      if (authoredSlots.length) {
+        result.authoredSlots = await Promise.all(
+          authoredSlots.map(async (id) => ({
+            id,
+            children: await Promise.all(
+              instanceSlot(node, id).children.map(visit),
+            ),
+          })),
+        );
       }
       result.overrides = records.sort((a, b) => a.id.localeCompare(b.id));
       // Authored metadata on nested pattern slots must remain inspectable even without

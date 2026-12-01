@@ -61,6 +61,10 @@ test("every bundled profile overview covers each released native option includin
   const { source } = presentationFixture();
   for (const recipe of source.recipes) {
     const previews = overviewVariants(recipe);
+    if (recipe.story?.supporting) {
+      assert.deepEqual(previews, []);
+      continue;
+    }
     assert.equal(previews[0]?.id, recipe.variants[0]?.id);
     for (const variant of recipe.variants)
       for (const [axis, value] of Object.entries(variant.props))

@@ -81,6 +81,7 @@ for (const file of files) {
           const family = rel.split(path.sep)[4];
           const recipes = bundle.recipes.filter(
             (r) =>
+              !r.story &&
               r.package === "@frontify/fondue/" + rel.split(path.sep)[1] &&
               r.source.includes(rel),
           );

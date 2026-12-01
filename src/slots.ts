@@ -16,6 +16,32 @@ export function contentContainer(node: any, definition: Layer): any {
   return matches[0] ?? node;
 }
 
+/** Resolve a slot in the immediate linked component's anatomy. */
+export function instanceSlot(instance: InstanceNode, id: string): SlotNode {
+  const matches: SlotNode[] = [];
+  const visit = (node: SceneNode) => {
+    if (node.type === "INSTANCE") return;
+    if (node.type === "SLOT") {
+      if (read(node, "identity") === "$slot:" + id) matches.push(node);
+      return;
+    }
+    if ("children" in node) node.children.forEach(visit);
+  };
+  instance.children.forEach(visit);
+  if (matches.length !== 1)
+    throw Error("Expected one native instance slot: " + id);
+  return matches[0];
+}
+
+/** Bound to the direct instance ID so inherited metadata cannot authorize writes. */
+export function authoredInstanceSlots(instance: InstanceNode): string[] {
+  if (typeof instance.getSharedPluginData !== "function") return [];
+  const marker = read(instance, "instance-slots");
+  if (!marker) return [];
+  const record: { nodeId: string; slots: string[] } = JSON.parse(marker);
+  return record.nodeId === instance.id ? record.slots : [];
+}
+
 /** Defaults belong to the main; instance contents are never reset by this helper. */
 export async function ensureContentSlot(
   api: PluginAPI,
@@ -27,6 +53,8 @@ export async function ensureContentSlot(
   if (!spec) return node;
   if (!owner || definition.kind !== "frame" || node.type === "INSTANCE")
     throw Error("Content slots require a library-owned frame in a component");
+  if (definition.layout === "NONE")
+    throw Error("Content slots need an auto-layout parent");
   const definitions = owner.componentPropertyDefinitions;
   let key = Object.keys(definitions).find(
     (key) => key.split("#")[0] === spec.name,

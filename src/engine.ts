@@ -1,7 +1,14 @@
+import { orderRecipes, recipeDependencies } from "./recipe-order";
 import { componentPropertyGroups } from "./component-properties.mjs";
-import { contentContainer, ensureContentSlot } from "./slots";
+import {
+  authoredInstanceSlots,
+  contentContainer,
+  ensureContentSlot,
+  instanceSlot,
+} from "./slots";
 import { installCompositions } from "./install-compositions";
 import { installStories } from "./install-stories";
+import { storySourcePage } from "./story-presentation";
 import {
   applyApprovedImageMigration,
   imageMigrationProblems,
@@ -21,6 +28,7 @@ import {
   bundleProblems,
   migrationProblems,
   compositionRemovedChildren,
+  allowsCompositionUpgrade,
 } from "./preflight";
 import { read, write } from "./metadata";
 import { inspectPartialRecipe, partialRecipeProblems } from "./recovery";
@@ -189,13 +197,15 @@ export class SyncEngine {
         ["example", this.bundle.examples ?? []],
         [
           "guide",
-          this.bundle.recipes.map((r) => ({
-            id: r.id,
-            name: r.name,
-            documentation: r.documentation,
-            release: this.bundle.release,
-            limitations: r.limitations,
-          })),
+          this.bundle.recipes
+            .filter((recipe) => !recipe.story)
+            .map((r) => ({
+              id: r.id,
+              name: r.name,
+              documentation: r.documentation,
+              release: this.bundle.release,
+              limitations: r.limitations,
+            })),
         ],
       ] as const
     ).flatMap(([kind, list]) =>
@@ -587,6 +597,8 @@ export class SyncEngine {
           )[node.fontWeight ?? 400] ?? "Regular",
         );
       for (const child of node.children ?? []) visit(child);
+      for (const contents of Object.values(node.slotContents ?? {}))
+        contents.forEach(visit);
     };
     for (const recipe of this.bundle.recipes)
       for (const variant of recipe.variants) visit(variant.root);
@@ -650,10 +662,13 @@ export class SyncEngine {
   }
   paint(hex: string): SolidPaint {
     const clean = hex.replace("#", "");
-    if (!/^[\da-f]{6}$/i.test(clean))
+    if (!/^[\da-f]{6}(?:[\da-f]{2})?$/i.test(clean))
       throw Error("Unsupported recipe paint " + hex);
     return {
       type: "SOLID",
+      ...(clean.length === 8
+        ? { opacity: parseInt(clean.slice(6), 16) / 255 }
+        : {}),
       color: {
         r: parseInt(clean.slice(0, 2), 16) / 255,
         g: parseInt(clean.slice(2, 4), 16) / 255,
@@ -802,6 +817,7 @@ export class SyncEngine {
     );
   }
   async prepareComponentProperties(recipe: Recipe, owner: any) {
+    if (recipe.story?.format === "native") return;
     const icons = new Map<string, string>();
     const collect = async (layer: Layer): Promise<void> => {
       if (layer.kind === "instance")
@@ -1084,6 +1100,14 @@ export class SyncEngine {
           throw Error(
             "Instance override cannot change source structure: " + key,
           );
+        const fields = new Set([
+          ...Object.keys(override),
+          ...Object.keys(previousOverrides[key] ?? {}),
+        ]);
+        if (fields.size === 1 && fields.has("visible")) {
+          native.visible = override.visible ?? source.visible ?? true;
+          continue;
+        }
         const identity = read(native, "identity");
         const name = native.name;
         // Merge with the actual source anatomy so removed overrides restore canonical defaults.
@@ -1101,6 +1125,7 @@ export class SyncEngine {
             id: identity || source.id,
             name,
             children: [],
+            contentSlot: undefined,
           },
           native.parent,
           native,
@@ -1242,7 +1267,7 @@ export class SyncEngine {
       node.textAutoResize = "WIDTH_AND_HEIGHT";
       if (!def.textStyle && (def.textDecoration || previous?.textDecoration))
         node.textDecoration = def.textDecoration ?? "NONE";
-      if (owner) {
+      if (owner && def.exposeText !== false) {
         const label = this.propertyLabel(
           owner,
           "Text",
@@ -1313,8 +1338,8 @@ export class SyncEngine {
       if (!ref) throw Error("Missing effect style " + def.effectStyle);
       await node.setEffectStyleIdAsync(ref.id);
     }
-    if (def.kind === "frame") {
-      node.layoutMode = def.layout ?? "VERTICAL";
+    if (def.kind === "frame") node.layoutMode = def.layout ?? "VERTICAL";
+    if (def.kind === "frame" && def.layout !== "NONE") {
       node.primaryAxisSizingMode = "AUTO";
       node.counterAxisSizingMode = "AUTO";
       node.itemSpacing = def.gap ?? 0;
@@ -1338,8 +1363,8 @@ export class SyncEngine {
         "paddingBottom",
       ] as const)
         if (def[key] !== undefined) node[key] = def[key];
-      node.clipsContent = def.clipContent ?? false;
     }
+    if (def.kind === "frame") node.clipsContent = def.clipContent ?? false;
     if (def.kind === "componentInstance") {
       if (def.layout !== undefined) node.layoutMode = def.layout;
       for (const [field, target] of Object.entries({
@@ -1396,7 +1421,7 @@ export class SyncEngine {
       node.textAutoResize = "HEIGHT";
     if (def.width !== undefined || def.height !== undefined) {
       node.resize(def.width ?? node.width, def.height ?? node.height);
-      if (def.kind === "frame") {
+      if (def.kind === "frame" && def.layout !== "NONE") {
         const horizontal = node.layoutMode === "HORIZONTAL";
         node.primaryAxisSizingMode =
           (horizontal ? def.width : def.height) !== undefined
@@ -1406,6 +1431,19 @@ export class SyncEngine {
           (horizontal ? def.height : def.width) !== undefined
             ? "FIXED"
             : "AUTO";
+      }
+    }
+
+    if (
+      def.kind === "text" &&
+      (def.maxLines !== undefined || previous?.maxLines !== undefined)
+    ) {
+      if (def.maxLines === undefined) {
+        node.textTruncation = "DISABLED";
+        node.maxLines = null;
+      } else {
+        node.textTruncation = "ENDING";
+        node.maxLines = def.maxLines;
       }
     }
 
@@ -1475,6 +1513,48 @@ export class SyncEngine {
         def.contentSlot ? undefined : owner,
         identityPath,
       );
+    }
+    if (def.kind === "componentInstance" && def.slotContents) {
+      const owned = new Set(authoredInstanceSlots(node));
+      const ids = Object.keys(def.slotContents).sort();
+      const slots = ids.map((id) => ({ id, slot: instanceSlot(node, id) }));
+      for (const { id, slot } of slots) {
+        const children = def.slotContents[id];
+        if (owned.has(id)) {
+          if (
+            slot.children.some(
+              (child) =>
+                !children.some((d) => d.id === read(child, "identity")),
+            )
+          )
+            throw Error(
+              "Existing instance slot contents require review: " + id,
+            );
+        } else {
+          // A newly authored slot replaces the core's sample content.
+          for (const child of [...slot.children]) child.remove();
+        }
+        // Record ownership before child construction so partial retries can reuse the same slot.
+        owned.add(id);
+        write(
+          node,
+          "instance-slots",
+          JSON.stringify({ nodeId: node.id, slots: [...owned].sort() }),
+        );
+        for (const [i, child] of children.entries()) {
+          const prior = slot.children.find(
+            (n) => read(n, "identity") === child.id,
+          );
+          const rendered = await this.layer(
+            child,
+            slot,
+            prior,
+            undefined,
+            identityPath + "/$slot:" + id,
+          );
+          if (slot.children[i] !== rendered) slot.insertChild(i, rendered);
+        }
+      }
     }
     const removals = this.compositionRemovals.get(node.id);
     if (removals) {
@@ -1598,6 +1678,17 @@ export class SyncEngine {
           throw Error(
             "Unowned native child requires manual review: " + node.id,
           );
+      }
+      if (def.kind === "componentInstance" && def.slotContents) {
+        for (const id of authoredInstanceSlots(node)) {
+          const definition = def.slotContents[id];
+          if (!definition) throw Error("Unexpected pending slot: " + id);
+          const contents = instanceSlot(node, id).children;
+          if (contents.length > definition.length)
+            throw Error("Unexpected pending slot content: " + id);
+          for (const [i, child] of contents.entries())
+            await visit(child, definition[i]);
+        }
       }
       if (
         def.kind === "componentInstance" ||
@@ -1738,7 +1829,7 @@ export class SyncEngine {
     if (!problems.length)
       validateImageMigrationOwnership(asset, previous, next);
     if (problems.length) throw Error(problems.map((p) => p.message).join(" "));
-    if (next.compositionPolicy === 1 && next.package.includes("fondue-sync")) {
+    if (allowsCompositionUpgrade(next)) {
       const validateOwned = (native: any, source: Layer, root = false) => {
         const types: Record<string, string> = {
           frame: "FRAME",
@@ -1760,13 +1851,19 @@ export class SyncEngine {
         if (["instance", "componentInstance", "svg"].includes(source.kind))
           return;
         const children = source.children ?? [];
-        if ((native.children?.length ?? 0) !== children.length)
+        const container = contentContainer(native, source);
+        if (
+          source.contentSlot &&
+          (container === native || container.type !== "SLOT")
+        )
+          throw Error("Missing managed composition slot: " + source.id);
+        if ((container.children?.length ?? 0) !== children.length)
           throw Error(
             "Foreign or missing child inside composition predecessor: " +
               source.id,
           );
         for (const child of children) {
-          const matches = native.children.filter(
+          const matches = container.children.filter(
             (n: any) => read(n, "identity") === child.id,
           );
           if (matches.length !== 1)
@@ -1786,7 +1883,7 @@ export class SyncEngine {
           this.compositionReplacements.add(native.id);
           return;
         }
-        const retired = compositionRemovedChildren(old, target);
+        const retired = compositionRemovedChildren(old, target, next);
         if (retired.length) {
           validateOwned(native, old, root);
           const ids = new Set<string>();
@@ -1802,11 +1899,26 @@ export class SyncEngine {
           }
           this.compositionRemovals.set(native.id, ids);
         }
+        const container = contentContainer(native, old);
+        for (const [id, children] of Object.entries(old.slotContents ?? {})) {
+          if (!authoredInstanceSlots(native).includes(id))
+            throw Error("Missing authored slot instance: " + id);
+          const holder = instanceSlot(native, id);
+          for (const child of children) {
+            const nextChild = target.slotContents?.[id]?.find(
+              (item) => item.id === child.id,
+            );
+            const current = holder.children.find(
+              (item) => read(item, "identity") === child.id,
+            );
+            if (nextChild && current) visit(current, child, nextChild);
+          }
+        }
         for (const child of old.children ?? []) {
           const nextChild = target.children?.find((n) => n.id === child.id);
           if (!nextChild) continue;
           const matches =
-            native.children?.filter(
+            container.children?.filter(
               (n: any) => read(n, "identity") === child.id,
             ) ?? [];
           if (matches.length === 1) visit(matches[0], child, nextChild);
@@ -2005,6 +2117,16 @@ export class SyncEngine {
         `Compatible update preserves ${conflicts.length} locally edited assets and their recipe dependents. Existing examples and guide copy remain unchanged; missing overview previews are added when safe. Full release synchronization remains pending.`,
       );
     }
+    const ranks = new Map(
+      orderRecipes(this.bundle.recipes).map((recipe, i) => [
+        "recipe:" + recipe.id,
+        i,
+      ]),
+    );
+    const dependencies = recipeDependencies(this.bundle.recipes);
+    const recipes = new Map(
+      this.bundle.recipes.map((recipe) => [recipe.id, recipe]),
+    );
     const runnable = plan.actions.filter(
       (a) =>
         ["create", "update"].includes(a.action) &&
@@ -2012,6 +2134,13 @@ export class SyncEngine {
           (!["guide", "example"].includes(a.kind) &&
             !(a.kind === "recipe" && blockedRecipes.has(a.id.slice(7))))),
     );
+    const firstRecipe = runnable.findIndex((a) => a.kind === "recipe");
+    if (firstRecipe !== -1) {
+      const ordered = runnable
+        .filter((a) => a.kind === "recipe")
+        .sort((a, b) => ranks.get(a.id)! - ranks.get(b.id)!);
+      runnable.splice(firstRecipe, ordered.length, ...ordered);
+    }
     progress?.("Preparing variable collections…");
     try {
       for (const name of new Set(this.bundle.tokens.map((t) => t.collection)))
@@ -2040,6 +2169,25 @@ export class SyncEngine {
         completed: index,
         total: runnable.length,
       });
+      if (action.kind === "recipe") {
+        const recipe = recipes.get(action.id.slice(7))!;
+        if (recipe.story && errors.length) {
+          errors.push(
+            action.id + ": Core or earlier story synchronization failed.",
+          );
+          continue;
+        }
+        if (
+          [...dependencies(recipe)].some(
+            (id) => !this.index.assets["recipe:" + id],
+          )
+        ) {
+          errors.push(
+            action.id + ": Native component dependency did not synchronize.",
+          );
+          continue;
+        }
+      }
       let asset: any = null;
       let previousSnapshot: string | null = null;
       let previousDefinition: string | null = null;
@@ -2137,15 +2285,17 @@ export class SyncEngine {
         }
         if (action.kind === "recipe") {
           const page = await this.page(
-            def.package.includes("fondue-sync")
-              ? "Product patterns"
-              : def.package === "charts" ||
-                  def.package === "@frontify/fondue/charts"
-                ? "Charts"
-                : def.package === "rte" ||
-                    def.package === "@frontify/fondue/rte"
-                  ? "Rich text"
-                  : "Components",
+            def.story?.format === "native"
+              ? storySourcePage(def)
+              : def.package.includes("fondue-sync")
+                ? "Product patterns"
+                : def.package === "charts" ||
+                    def.package === "@frontify/fondue/charts"
+                  ? "Charts"
+                  : def.package === "rte" ||
+                      def.package === "@frontify/fondue/rte"
+                    ? "Rich text"
+                    : "Components",
           );
           if (!asset) {
             const seed = this.api.createComponent();

@@ -1,5 +1,9 @@
+import { removeEditorDiagnostics } from "../src/story-diagnostics.mjs";
+import {
+  composeStorybook,
+  storyCompositionCoverage,
+} from "../recipes/storybook-composition.mjs";
 import { extractStories } from "./story-extract.mjs";
-import { buildStoryRecipes } from "../recipes/stories.mjs";
 import {
   componentCategory,
   componentAssetName,
@@ -424,15 +428,12 @@ export async function build(source = path.join(root, ".cache/release")) {
     ),
     source,
   );
-  const baseForStories = [
-    ...baseRecipes,
-    ...overrides,
-    ...mediaRecipes,
-    ...composableRecipes,
-    ...slotRecipes,
-    ...examplePatterns,
-  ];
-  const storyBuild = buildStoryRecipes(stories, baseForStories, icons);
+  const storyPackBytes = fs.readFileSync(
+    path.join(root, "bundles/storybook-native.json"),
+  );
+  const storyPack = JSON.parse(storyPackBytes);
+  if (storyPack.schema !== 1 || !Array.isArray(storyPack.recipes))
+    throw Error("Unsupported native Storybook pack");
   const recipes = [
     ...baseRecipes.filter(
       (r) => !families.has(normalize(r.package) + ":" + r.name.split("/")[0]),
@@ -442,7 +443,7 @@ export async function build(source = path.join(root, ".cache/release")) {
     ...composableRecipes,
     ...slotRecipes,
     ...examplePatterns,
-    ...storyBuild.recipes,
+    ...storyPack.recipes,
   ];
   for (const r of recipes) {
     const category = componentCategory(r);
@@ -469,6 +470,7 @@ export async function build(source = path.join(root, ".cache/release")) {
   const packageKind = (p) => p.replace("@frontify/fondue/", "");
   const recipeBy = new Map(recipes.map((r) => [r.id, r]));
   for (const r of recipes) {
+    if (r.story) continue; // Catalog sources belong to the independently pinned Storybook pack.
     for (const f of r.source ?? []) {
       if (
         fs.existsSync(path.join(source, f)) &&
@@ -485,7 +487,6 @@ export async function build(source = path.join(root, ".cache/release")) {
           read(path.relative(source, nested).split(path.sep).join("/"));
     }
     if (
-      !r.story &&
       !r.package.includes("fondue-sync") &&
       !inventory.some(
         (i) =>
@@ -506,6 +507,7 @@ export async function build(source = path.join(root, ".cache/release")) {
   for (const i of inventory) {
     const matches = recipes.filter(
       (r) =>
+        !r.story &&
         (r.id === i.id || r.name.split("/")[0] === i.name) &&
         packageKind(r.package) === packageKind(i.package),
     );
@@ -585,9 +587,17 @@ export async function build(source = path.join(root, ".cache/release")) {
           "sha512-e9LsLZWjyIErA1d/WathFYo8qKqLJlOxP6U7nB2I/ef6JX5gsuXQr7un+0XNNczmlUBZ8y2bH/H65zpXcy67PA==",
       },
       sourceLockSha256: sha(JSON.stringify(sourceLock)),
+      storybook: {
+        indexSha256: storyPack.indexSha256,
+        packSha256: sha(storyPackBytes),
+        count: storyPack.count,
+      },
       rendererRevision: sha(
         [
           "engine.ts",
+          "story-presentation.ts",
+          "story-diagnostics.mjs",
+          "recipe-order.ts",
           "plan.ts",
           "preflight.ts",
           "snapshot.ts",
@@ -643,7 +653,8 @@ export async function build(source = path.join(root, ".cache/release")) {
             "slot-collections",
             "slot-content",
             "slot-layouts",
-            "stories",
+            "storybook-native",
+            "storybook-composition",
           ]
             .concat(
               fs.existsSync(additionalFile) ? ["additional-examples"] : [],
@@ -681,23 +692,43 @@ export async function build(source = path.join(root, ".cache/release")) {
     compounds,
     stories,
     storyCoverage: {
-      rendered: storyBuild.recipes.map((r) => r.id),
-      skipped: storyBuild.skipped,
+      indexed: storyPack.count,
+      rendered: storyPack.recipes
+        .filter((r) => !r.story.supporting)
+        .map((r) => r.id),
+      skipped: storyPack.missing,
     },
     gaps,
   };
-  const imageCoverage = enrichImageReferences(
-    bundle,
-    loadImageAssets(path.join(root, "fixtures/media/manifest.json")),
-  );
-  const tokenBindingCoverage = augmentTokenBindings(bundle);
-  const paintBindingCoverage = augmentPaintBindings(bundle, {
+  const imageCoverage = enrichImageReferences(bundle, [
+    ...loadImageAssets(path.join(root, "fixtures/media/manifest.json")),
+    ...storyPack.images,
+  ]);
+  const releaseDesign = {
+    ...bundle,
+    recipes: bundle.recipes.filter((r) => r.story?.format !== "native"),
+  };
+  const tokenBindingCoverage = augmentTokenBindings(releaseDesign);
+  const paintBindingCoverage = augmentPaintBindings(releaseDesign, {
     sourceRoot: source,
   });
   bundle.paintBindingCoverage = paintBindingCoverage;
-  const typographyBindingCoverage = augmentTypographyBindings(bundle);
-  for (const recipe of bundle.recipes) normalizeRecipeDocumentation(recipe);
-  const componentPropertyCoverage = augmentComponentPropertyPolicies(bundle);
+  const typographyBindingCoverage = augmentTypographyBindings(releaseDesign);
+  for (const recipe of releaseDesign.recipes)
+    normalizeRecipeDocumentation(recipe);
+  const componentPropertyCoverage =
+    augmentComponentPropertyPolicies(releaseDesign);
+  const storyRecipes = composeStorybook(
+    storyPack.recipes.map(removeEditorDiagnostics),
+    {
+      tokens: bundle.tokens,
+      icons: bundle.icons,
+      coreRecipes: releaseDesign.recipes,
+    },
+  );
+  bundle.recipes = [...releaseDesign.recipes, ...storyRecipes];
+  bundle.storyCoverage.composition = storyCompositionCoverage(bundle.recipes);
+  bundle.examples = releaseDesign.examples;
   const compositionIssues = auditProductPatternComposition(bundle.recipes);
   if (compositionIssues.length)
     throw new Error(
@@ -750,7 +781,10 @@ export async function build(source = path.join(root, ".cache/release")) {
           token.provenance && token.provenance.kind !== "brand-adaptation",
       ).length,
       compoundSourceSymbols: compounds.length,
-      stories: stories.reduce((n, s) => n + s.names.length, 0),
+      stories: storyPack.count,
+      storyViews: storyPack.recipes
+        .filter((recipe) => !recipe.story.supporting)
+        .reduce((count, recipe) => count + recipe.variants.length, 0),
       styles: styles.length,
       sourceDerivedEffectStyles: styles.filter(
         (style) => style.type === "EFFECT" && style.provenance,

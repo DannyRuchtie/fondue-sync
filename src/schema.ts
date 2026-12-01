@@ -39,6 +39,8 @@ export type Layer = {
     maxChildren?: number;
   };
   text?: string;
+  exposeText?: false;
+  maxLines?: number;
   imageAssetId?: string;
   imageAssetSha256?: string;
   imageScaleMode?: "FILL" | "FIT" | "CROP" | "TILE";
@@ -58,6 +60,8 @@ export type Layer = {
   componentRole?: string;
   /** Overrides target unique, existing source anatomy; they never insert or detach children. */
   instanceOverrides?: Record<string, Partial<Layer>>;
+  /** Authored defaults for named native slots in linked core components. */
+  slotContents?: Record<string, Layer[]>;
   recipeId?: string;
   variantProps?: Record<string, string>;
   textOverrides?: Record<string, string>;
@@ -92,7 +96,7 @@ export type Layer = {
   height?: number;
   layoutSizingHorizontal?: "FIXED" | "HUG" | "FILL";
   layoutSizingVertical?: "FIXED" | "HUG" | "FILL";
-  layout?: "HORIZONTAL" | "VERTICAL";
+  layout?: "HORIZONTAL" | "VERTICAL" | "NONE";
   gap?: number;
   padding?: number;
   paddingLeft?: number;
@@ -119,7 +123,14 @@ export type Recipe = {
   compositionPolicy?: 1;
   componentPropertyPolicy?: 2;
   /** Present when this recipe is the native composition of a Storybook story. */
-  story?: { id: string; title: string; name: string; link: string };
+  story?: {
+    id: string;
+    title: string;
+    name: string;
+    link: string;
+    format?: "native";
+    supporting?: true;
+  };
   id: string;
   name: string;
   package: string;
@@ -160,6 +171,15 @@ export type Bundle = {
   }[];
   recipes: Recipe[];
   imageAssets?: ImageAsset[];
+  storyCoverage?: {
+    indexed?: number | null;
+    rendered: string[];
+    skipped: unknown[];
+    composition?: {
+      id: string;
+      views: { id: string; components: string[] }[];
+    }[];
+  };
   examples?: {
     id: string;
     name: string;

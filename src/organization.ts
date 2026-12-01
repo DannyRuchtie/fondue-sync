@@ -28,7 +28,7 @@ export async function organizeComponentNames(
     savedSnapshot: any;
   }[] = [];
   for (const recipe of bundle.recipes) {
-    if (!recipe.assetName || !recipe.libraryCategory) continue;
+    if (recipe.story || !recipe.assetName || !recipe.libraryCategory) continue;
     const ref = index.assets["recipe:" + recipe.id];
     const node = ref ? await api.getNodeByIdAsync(ref.id) : null;
     if (!node || node.type !== "COMPONENT_SET") {
@@ -121,7 +121,7 @@ export async function organizeComponentNames(
       report.mutatedNodeIds.push(change.node.id);
   }
   for (const recipe of bundle.recipes) {
-    if (!recipe.libraryCategory) continue;
+    if (recipe.story || !recipe.libraryCategory) continue;
     const family = recipe.name.split("/")[0];
     const id = index.sections?.["components/" + family];
     if (!id || report.mutatedNodeIds.includes(id)) continue;

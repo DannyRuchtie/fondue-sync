@@ -10,6 +10,7 @@ const PAGE_NAMES: Record<string, string> = {
   Icons: "🔣 Library / Icons",
   Charts: "📊 Library / Charts",
   Components: "🧩 Library / Components",
+  Storybook: "📖 Library / Storybook",
   "Rich text": "✍️ Library / Rich text",
   Colors: "🎨 Library / Colors",
   "Product patterns": "🗂️ Library / Product patterns",
@@ -135,6 +136,7 @@ export class Presentation {
   warnings: string[] = [];
   variables = new Map<string, Variable>();
   styles = new Map<string, TextStyle>();
+  private localTextStyles?: Promise<TextStyle[]>;
   nodes = new Map<string, SceneNode>();
   mutated = new Set<string>();
   created = new Set<string>();
@@ -159,7 +161,19 @@ export class Presentation {
     const ref = this.index.assets["style:" + id];
     if (!ref || ref.kind !== "style")
       throw Error("Missing exact presentation style " + id);
-    const style = await this.api.getStyleByIdAsync(ref.id);
+    let style = await this.api.getStyleByIdAsync(ref.id);
+    if (!style && typeof this.api.getLocalTextStylesAsync === "function") {
+      // A Figma file duplicate can assign new IDs to existing managed styles.
+      // Use a unique copied style with the same recorded identity.
+      this.localTextStyles ??= this.api.getLocalTextStylesAsync();
+      const matches = (await this.localTextStyles).filter((candidate) => {
+        const mapping = read(candidate, "mapping");
+        return mapping && JSON.parse(mapping).id === "style:" + id;
+      });
+      if (matches.length > 1)
+        throw Error("Multiple local copies of presentation style " + id);
+      style = matches[0] ?? null;
+    }
     if (!style || style.type !== "TEXT")
       throw Error("Wrong/missing native presentation style " + id);
     if (!["Diatype", "ABC Diatype", "Cranny"].includes(style.fontName.family))

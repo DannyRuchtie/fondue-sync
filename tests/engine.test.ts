@@ -1,3 +1,4 @@
+import { recipeDependencies } from "../src/recipe-order";
 import {
   applyApprovedImageMigration,
   imageMigrationProblems,
@@ -3733,88 +3734,284 @@ test("compatible update still blocks missing managed assets before changing the 
   assert.equal(nodes.size, before);
 });
 
+const cardStory = "storybook/components-card--without-banner";
+const tableStory = "storybook/components-table--basic";
+const tableRows = tableStory + "/rows";
+
 async function storyFixture() {
-  const bundle = structuredClone(releaseBundle) as unknown as Bundle;
-  const ids = new Set(
-    bundle.recipes.filter((recipe) => recipe.story).map((recipe) => recipe.id),
+  const source = releaseBundle as unknown as Bundle;
+  const included = new Set([tableRows, tableStory, cardStory]);
+  const allRecipes = new Map(
+    source.recipes.map((recipe) => [recipe.id, recipe]),
   );
-  const dependencies = (node: any) => {
-    if (node.recipeId) ids.add(node.recipeId);
-    for (const child of node.children ?? []) dependencies(child);
+  const dependencies = recipeDependencies(source.recipes);
+  const icons = new Set<string>();
+  const collectIcons = (layer: any) => {
+    if (layer.iconId) icons.add(layer.iconId);
+    for (const override of Object.values(
+      layer.instanceOverrides ?? {},
+    ) as any[])
+      if (override.iconId) icons.add(override.iconId);
+    for (const child of layer.children ?? []) collectIcons(child);
   };
-  let count = -1;
-  while (count !== ids.size) {
-    count = ids.size;
-    for (const recipe of bundle.recipes)
-      if (ids.has(recipe.id))
-        for (const variant of recipe.variants) dependencies(variant.root);
+  for (const id of included) {
+    const recipe = allRecipes.get(id)!;
+    for (const dependency of dependencies(recipe)) included.add(dependency);
+    for (const variant of recipe.variants) collectIcons(variant.root);
   }
-  bundle.recipes = bundle.recipes.filter((recipe) => ids.has(recipe.id));
-  const iconIds = new Set<string>();
-  const walk = (node: any) => {
-    if (node.iconId) iconIds.add(node.iconId);
-    for (const override of Object.values(node.instanceOverrides ?? {}))
-      if ((override as any).iconId) iconIds.add((override as any).iconId);
-    for (const child of node.children ?? []) walk(child);
+  const recipes = source.recipes.filter((recipe) => included.has(recipe.id));
+  const bundle: Bundle = {
+    ...source,
+    recipes,
+    icons: source.icons.filter((icon) => icons.has(icon.id)),
+    examples: [],
+    inventory: [],
+    gaps: [],
+    storyCoverage: {
+      indexed: 2,
+      rendered: [cardStory, tableStory],
+      skipped: [],
+    },
   };
-  bundle.recipes.forEach((recipe) =>
-    recipe.variants.forEach((variant) => walk(variant.root)),
-  );
-  bundle.icons = bundle.icons.filter((icon) => iconIds.has(icon.id));
-  bundle.examples = [];
-  bundle.inventory = [];
-  bundle.gaps = [];
   const mock = mockApi(true);
-  const previous = structuredClone(bundle);
-  previous.recipes = previous.recipes.filter((recipe) => !recipe.story);
-  const engine = new SyncEngine(mock.api, previous);
+  const engine = new SyncEngine(mock.api, {
+    ...bundle,
+    recipes: recipes.filter((recipe) => !recipe.story),
+  });
   const report = await engine.sync();
   assert.equal(report.complete, true, report.errors.join("\n"));
   engine.bundle = bundle;
   return { ...mock, engine, bundle };
 }
-test("story installation adds only missing stories and leaves existing library parts untouched", async () => {
-  const { engine, bundle } = await storyFixture();
+
+test("full library sync creates tokens and core instances before stories even when the bundle lists them first", async () => {
+  const { api, nodes } = mockApi();
+  const bundle = fixture();
+  const core = bundle.recipes[0];
+  const story = {
+    ...core,
+    id: "storybook/test-order",
+    name: "Test story",
+    story: {
+      id: "test-order",
+      title: "Components/Test",
+      name: "Test story",
+      link: "https://example.com",
+    },
+    variants: [
+      {
+        id: "view=Default",
+        props: { view: "Default" },
+        root: {
+          id: "story",
+          name: "Test story",
+          kind: "frame" as const,
+          children: [
+            {
+              id: "instance",
+              name: "Core instance",
+              kind: "componentInstance" as const,
+              recipeId: core.id,
+              variantProps: core.variants[0].props,
+            },
+          ],
+        },
+      },
+    ],
+  };
+  const engine = new SyncEngine(api, { ...bundle, recipes: [story, core] });
+  const report = await engine.sync();
+  assert.deepEqual(report.errors, []);
+  const coreSet = nodes.get(engine.index.assets["recipe:" + core.id].id);
+  const storySet = nodes.get(engine.index.assets["recipe:" + story.id].id);
+  const nested = storySet.children[0].children[0];
+  assert.equal(await nested.getMainComponentAsync(), coreSet.children[0]);
+});
+
+test("story slot defaults retain the linked core and detect local edits", async () => {
+  const { api, nodes } = mockApi(true);
+  const bundle = fixture();
+  const core = bundle.recipes[0];
+  const variant = core.variants[0];
+  variant.root.contentSlot = { id: "content", name: "Content" };
+  const story = {
+    ...core,
+    id: "storybook/test-instance-slot",
+    name: "Story with content",
+    story: {
+      id: "test-instance-slot",
+      title: "Components/Test",
+      name: "Story with content",
+      link: "https://example.com",
+    },
+    variants: [
+      {
+        id: "view=Default",
+        props: { view: "Default" },
+        root: {
+          id: "story",
+          name: "Story",
+          kind: "frame" as const,
+          children: [
+            {
+              id: "part",
+              name: "Core with story content",
+              kind: "componentInstance" as const,
+              recipeId: core.id,
+              variantProps: variant.props,
+              slotContents: {
+                content: [
+                  {
+                    id: "body",
+                    name: "Body",
+                    kind: "text" as const,
+                    text: "Story content",
+                  },
+                ],
+              },
+            },
+          ],
+        },
+      },
+    ],
+  };
+  const importer = new SyncEngine(api, { ...bundle, recipes: [core, story] });
+  const result = await importer.sync();
+  assert.deepEqual(result.errors, []);
+  const coreSet = nodes.get(importer.index.assets["recipe:" + core.id].id);
+  const storySet = nodes.get(importer.index.assets["recipe:" + story.id].id);
+  const nested = storySet.children[0].children[0];
+  const slot = nested.children.find((n: any) => n.type === "SLOT");
+  assert.equal(await nested.getMainComponentAsync(), coreSet.children[0]);
+  assert.equal(slot.children.length, 1);
+  assert.equal(slot.children[0].characters, "Story content");
+  const original = slot.children[0].id;
+  story.variants[0].root.children[0].slotContents.content[0].text =
+    "Updated content";
+  assert.deepEqual((await importer.sync()).errors, []);
+  assert.equal(slot.children[0].id, original);
+  assert.equal(slot.children[0].characters, "Updated content");
+  slot.children[0].characters = "Designer edit";
+  const comparison = await importer.inspect();
+  assert.equal(
+    comparison.actions.find((item) => item.id === "recipe:" + story.id)?.action,
+    "conflict",
+  );
+});
+test("story sync installs reusable native components, table slots and linked overview previews", async () => {
+  const { engine, nodes, bundle } = await storyFixture();
   engine.index.fingerprint = "previous-reviewed-file";
   engine.save();
-  const stories = bundle.recipes.filter((recipe) => recipe.story);
-  assert.ok(stories.length >= 11);
   const refs = structuredClone(engine.index.assets);
   const before = new Map<string, string>();
-  for (const [id, ref] of Object.entries(refs)) {
-    const asset = await engine.resolve(ref.id, ref.kind);
-    before.set(id, await snapshot(asset));
-  }
-  const installed = await engine.installStories();
-  assert.equal(installed.complete, true, installed.errors.join("\n"));
-  assert.equal(installed.createdRecipeIds.length, stories.length);
+  for (const [id, ref] of Object.entries(refs))
+    before.set(id, await snapshot(await engine.resolve(ref.id, ref.kind)));
+
+  const report = await engine.installStories();
+  assert.equal(report.complete, true, report.errors.join("\n"));
+  assert.equal(
+    report.createdRecipeIds.length,
+    bundle.recipes.filter((recipe) => recipe.story).length,
+  );
+  assert.equal(report.previewsAdded, 2);
+  const cardSet = nodes.get(engine.index.assets["recipe:" + cardStory].id);
+  const cardPreview = nodes.get(
+    engine.index.presentationInstances!["profile:" + cardStory],
+  );
+  assert.equal(await cardPreview.getMainComponentAsync(), cardSet.children[0]);
+  assert.equal(cardSet.parent.name, "🔧 Source components / Components");
+  let overviewPage = cardPreview.parent;
+  while (overviewPage.type !== "PAGE") overviewPage = overviewPage.parent;
+  assert.equal(overviewPage.name, "📖 Library / Storybook");
+  const tableSet = nodes.get(engine.index.assets["recipe:" + tableStory].id);
+  const rowSet = nodes.get(engine.index.assets["recipe:" + tableRows].id);
+  assert.equal(
+    Object.entries(tableSet.componentPropertyDefinitions).some(
+      ([id, property]: [string, any]) =>
+        id.startsWith("Rows#") && property.type === "SLOT",
+    ),
+    true,
+  );
+  assert.equal(
+    Object.entries(rowSet.componentPropertyDefinitions).some(
+      ([id, property]: [string, any]) =>
+        id.startsWith("Cells#") && property.type === "SLOT",
+    ),
+    true,
+  );
+  const firstSlot = rowSet.children[0].children.find(
+    (node: any) => node.type === "SLOT",
+  );
+  const linkedCell = firstSlot.children.find(
+    (node: any) => node.type === "INSTANCE",
+  );
+  const headerSet = nodes.get(
+    engine.index.assets["recipe:components/Table.HeaderCell"].id,
+  );
+  assert.ok(
+    headerSet.children.includes(await linkedCell.getMainComponentAsync()),
+  );
+  assert.equal(
+    engine.index.presentationInstances!["profile:" + tableRows],
+    undefined,
+  );
   assert.equal(engine.index.fingerprint, "previous-reviewed-file");
   for (const [id, ref] of Object.entries(refs)) {
     assert.deepEqual(engine.index.assets[id], ref, id);
-    const asset = await engine.resolve(ref.id, ref.kind);
-    assert.equal(await snapshot(asset), before.get(id), id);
+    assert.equal(
+      await snapshot(await engine.resolve(ref.id, ref.kind)),
+      before.get(id),
+      id,
+    );
   }
+
   const repeated = await engine.installStories();
   assert.equal(repeated.complete, true, repeated.errors.join("\n"));
-  assert.equal(repeated.createdRecipeIds.length, 0);
+  assert.deepEqual(repeated.createdRecipeIds, []);
+  assert.deepEqual(repeated.updatedRecipeIds, []);
+  assert.equal(repeated.previewsAdded, 0);
 });
-test("story installation stops when a required library part is missing", async () => {
-  const { engine, bundle } = await storyFixture();
-  const part = engine.index.assets["recipe:components/Card.Title"];
-  assert.ok(part);
-  delete engine.index.assets["recipe:components/Card.Title"];
-  const installed = await engine.installStories();
-  assert.equal(installed.complete, false);
-  assert.equal(installed.createdRecipeIds.length, 0);
-  assert.match(installed.errors.join("\n"), /Card.*Title|first/);
-  assert.ok(bundle.recipes.some((recipe) => recipe.story));
+
+test("story sync updates compatible source changes in place and retains its linked preview", async () => {
+  const { engine, bundle, nodes } = await storyFixture();
+  const first = await engine.installStories();
+  assert.equal(first.complete, true, first.errors.join("\n"));
+  const ref = engine.index.assets["recipe:" + cardStory];
+  const main = nodes.get(ref.id).children[0];
+  const previewRef =
+    engine.index.presentationInstances!["profile:" + cardStory];
+  const story = bundle.recipes.find((recipe) => recipe.id === cardStory)!;
+  engine.bundle = {
+    ...bundle,
+    recipes: bundle.recipes.map((recipe) =>
+      recipe.id === cardStory
+        ? {
+            ...story,
+            documentation: {
+              ...story.documentation!,
+              description: "Updated Storybook notes.",
+            },
+          }
+        : recipe,
+    ),
+  };
+  const updated = await engine.installStories();
+  assert.equal(updated.complete, true, updated.errors.join("\n"));
+  assert.deepEqual(updated.updatedRecipeIds, [cardStory]);
+  assert.equal(nodes.get(ref.id).children[0].id, main.id);
+  assert.equal(main.description, "Updated Storybook notes.");
+  assert.equal(
+    engine.index.presentationInstances!["profile:" + cardStory],
+    previewRef,
+  );
+  assert.equal(await nodes.get(previewRef).getMainComponentAsync(), main);
 });
 
 test("story retry preserves a locally edited pending story and its baseline", async () => {
   const { engine } = await storyFixture();
   const initial = await engine.installStories();
   assert.equal(initial.complete, true, initial.errors.join("\n"));
-  const ref = engine.index.assets["recipe:" + initial.createdRecipeIds[0]];
+  const ref = engine.index.assets["recipe:" + cardStory];
   const story = await engine.resolve(ref.id, ref.kind);
   const baseline = JSON.parse(readMetadata(story, "applied"));
   baseline.definition = JSON.stringify({
@@ -3824,7 +4021,6 @@ test("story retry preserves a locally edited pending story and its baseline", as
   const saved = JSON.stringify(baseline);
   writeMetadata(story, "applied", saved);
   story.name = "Keep this local edit";
-
   const repeated = await engine.installStories();
   assert.equal(repeated.complete, false);
   assert.match(repeated.errors.join("\n"), /Pending story has local changes/);

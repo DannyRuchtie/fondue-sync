@@ -18,8 +18,9 @@ export function compositionOverview(
       entry,
     ]),
   );
+  const recipes = bundle.recipes.filter((recipe) => !recipe.story);
   const keys = new Set([...inventory.keys(), ...Object.keys(familyPolicies)]);
-  for (const recipe of bundle.recipes) {
+  for (const recipe of recipes) {
     const pkg = normalize(recipe.package);
     if (["components", "charts", "rte"].includes(pkg))
       keys.add(pkg + ":" + recipe.name.split("/")[0]);
@@ -36,7 +37,7 @@ export function compositionOverview(
     .map(({ entry, key, sourcePresent }) => {
       const family = entry.name.split("/")[0];
       const policy = familyPolicies[key];
-      const matches = bundle.recipes.filter(
+      const matches = recipes.filter(
         (r) =>
           normalize(r.package) === normalize(entry.package) &&
           r.name.split("/")[0] === family,

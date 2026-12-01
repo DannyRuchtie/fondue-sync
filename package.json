@@ -11,6 +11,8 @@
     "verify": "npm run bundle && npm run typecheck && npm test && npm run build",
     "responsive:export": "node scripts/export-responsive-examples.mjs",
     "source": "node scripts/prepare-source.mjs",
+    "storybook:capture": "node scripts/capture-storybook.mjs",
+    "storybook:pack": "node scripts/build-storybook-pack.mjs .cache/storybook-capture",
     "push:service": "node scripts/push-service.mjs",
     "format": "prettier --write src scripts tests recipes fixtures .github package.json tsconfig.json",
     "format:check": "prettier --check src scripts tests recipes fixtures .github package.json tsconfig.json"
@@ -19,6 +21,7 @@
     "@figma/plugin-typings": "^1.117.0",
     "@types/node": "^22.0.0",
     "esbuild": "^0.25.0",
+    "playwright": "^1.65.1",
     "prettier": "^3.9.10",
     "tsx": "^4.20.0",
     "typescript": "^5.9.3"

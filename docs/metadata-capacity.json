@@ -1,31 +1,31 @@
 {
   "release": "13.11.1",
-  "bundleFingerprint": "3b751f946ca7ab0050646209206fc3732002c43310ac0008ce3df1eddbd661c8",
+  "bundleFingerprint": "c381e50118d6c6611fa04df07b89431cbca51fab883d481c1671791d033354b9",
   "nativeLimitBytes": 100000,
   "measurement": "UTF-8 bytes of namespace + key + value per setSharedPluginData call; enforced by native API model.",
-  "assets": 1695,
+  "assets": 2262,
   "nativeOpticalIconVariants": 2099,
-  "sceneAndMetadataObjects": 112764,
+  "sceneAndMetadataObjects": 194077,
   "logicalRecords": {
-    "rootIndexBytes": 1459894,
-    "assembledIndexBytes": 1570375,
-    "maxIndexShardBytes": 8119,
-    "largestAppliedBytes": 608405,
-    "maxLogicalRecordBytes": 1459894
+    "rootIndexBytes": 1691579,
+    "assembledIndexBytes": 1852461,
+    "maxIndexShardBytes": 11999,
+    "largestAppliedBytes": 2459194,
+    "maxLogicalRecordBytes": 2459194
   },
   "import": {
-    "writes": 1057044,
-    "totalBytes": 10215488816,
-    "maxWriteBytes": 24056,
+    "writes": 1553936,
+    "totalBytes": 14412763968,
+    "maxWriteBytes": 24057,
     "maxWriteKey": "fondue_sync:layer-definition",
     "maxValueBytes": 24000,
     "rootMaxWriteBytes": 24046,
-    "rootWrites": 861001,
-    "rootTotalBytes": 10072398014
+    "rootWrites": 1197959,
+    "rootTotalBytes": 14071934245
   },
   "repeat": {
     "writes": 0,
     "totalBytes": 0
   },
-  "maximumWriteBytes": 24056
+  "maximumWriteBytes": 24057
 }

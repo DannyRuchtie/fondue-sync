@@ -1,11 +1,22 @@
+import { isEditorStory, isEditorJsonPanel } from "./story-diagnostics.mjs";
+import { orderRecipes } from "./recipe-order";
 import { validatedImageBytes } from "./images";
 import type { Bundle, Layer, Recipe } from "./schema";
 import { canonical } from "./plan";
 export type MigrationProblem = { code: string; message: string };
+
+export function allowsCompositionUpgrade(recipe: Recipe): boolean {
+  return (
+    recipe.compositionPolicy === 1 &&
+    (recipe.package?.includes("fondue-sync") ||
+      recipe.story?.format === "native")
+  );
+}
 /** Container recomposition may retire old anatomy only when a newly composed base control replaces it. */
 export function compositionRemovedChildren(
   previous: Layer,
   next: Layer,
+  owner?: Recipe,
 ): Layer[] {
   if (previous.kind !== "frame" || next.kind !== "frame") return [];
   const introducedControl = (next.children ?? []).some((child) => {
@@ -33,16 +44,17 @@ export function compositionRemovedChildren(
       changedReference || prior.componentRole !== child.componentRole,
     );
   });
-  if (!introducedControl) return [];
   return (previous.children ?? []).filter(
     (child) =>
-      [
-        "instance",
-        "componentInstance",
-        "text",
-        "rectangle",
-        "ellipse",
-      ].includes(child.kind) &&
+      ((owner && isEditorStory(owner) && isEditorJsonPanel(child)) ||
+        (introducedControl &&
+          [
+            "instance",
+            "componentInstance",
+            "text",
+            "rectangle",
+            "ellipse",
+          ].includes(child.kind))) &&
       !(next.children ?? []).some((current) => current.id === child.id),
   );
 }
@@ -92,6 +104,9 @@ export function migrationProblems(
     return new Map([
       [key, layer],
       ...(layer.children ?? []).flatMap((child) => [...collect(child, key)]),
+      ...Object.entries(layer.slotContents ?? {}).flatMap(([id, children]) =>
+        children.flatMap((child) => [...collect(child, key + "/$slot:" + id)]),
+      ),
     ]);
   };
   for (const oldVariant of previous.variants ?? []) {
@@ -107,30 +122,23 @@ export function migrationProblems(
     }
     const oldLayers = collect(oldVariant.root),
       layers = collect(target.root);
-    const compositionRoots =
-      next.compositionPolicy === 1 &&
-      typeof next.package === "string" &&
-      next.package.includes("fondue-sync")
-        ? [...oldLayers]
-            .filter(
-              ([key, prior]) =>
-                key !== "/" + oldVariant.root.id &&
-                ["frame", "text", "rectangle", "ellipse", "instance"].includes(
-                  prior.kind,
-                ) &&
-                layers.get(key)?.kind === "componentInstance",
-            )
-            .map(([key]) => key)
-        : [];
-    if (
-      next.compositionPolicy === 1 &&
-      typeof next.package === "string" &&
-      next.package.includes("fondue-sync")
-    ) {
+    const compositionRoots = allowsCompositionUpgrade(next)
+      ? [...oldLayers]
+          .filter(
+            ([key, prior]) =>
+              key !== "/" + oldVariant.root.id &&
+              ["frame", "text", "rectangle", "ellipse", "instance"].includes(
+                prior.kind,
+              ) &&
+              layers.get(key)?.kind === "componentInstance",
+          )
+          .map(([key]) => key)
+      : [];
+    if (allowsCompositionUpgrade(next)) {
       for (const [path, prior] of oldLayers) {
         const current = layers.get(path);
         if (!current) continue;
-        for (const child of compositionRemovedChildren(prior, current))
+        for (const child of compositionRemovedChildren(prior, current, next))
           compositionRoots.push(path + "/" + child.id);
       }
     }
@@ -167,6 +175,18 @@ export function migrationProblems(
         problem(
           "slot-adoption",
           `Existing content requires explicit slot migration to preserve overrides: ${oldVariant.id}${key}`,
+        );
+      if (
+        prior.slotContents &&
+        (Object.keys(prior.slotContents).some(
+          (id) => !layer.slotContents?.[id],
+        ) ||
+          canonical([prior.recipeId, prior.variantProps]) !==
+            canonical([layer.recipeId, layer.variantProps]))
+      )
+        problem(
+          "instance-slot-migration",
+          "Instance slot source or identity changed: " + oldVariant.id + key,
         );
       if (layer.kind !== prior.kind)
         problem(
@@ -471,6 +491,7 @@ export function bundleProblems(bundle: Bundle): MigrationProblem[] {
               "recipeId",
               "variantProps",
               "instanceOverrides",
+              "slotContents",
             ].some((field) => field in override)
           ) {
             problem(
@@ -483,6 +504,31 @@ export function bundleProblems(bundle: Bundle): MigrationProblem[] {
             { ...matches[0].source, ...override, children: [] },
             context + "/" + node.id + "/override",
           );
+        }
+      }
+      if (choices.length && node.slotContents) {
+        const slots = new Map<string, number>();
+        const visit = (item: Layer) => {
+          if (item.contentSlot)
+            slots.set(
+              item.contentSlot.id,
+              (slots.get(item.contentSlot.id) ?? 0) + 1,
+            );
+          item.children?.forEach(visit);
+        };
+        visit(choices[0].variant.root);
+        for (const [id, children] of Object.entries(node.slotContents)) {
+          const path = context + "/" + node.id + "/$slot:" + id;
+          if (slots.get(id) !== 1)
+            problem("instance-slot", "Expected one source slot: " + path);
+          if (
+            new Set(children.map((child) => child.id)).size !== children.length
+          )
+            problem(
+              "duplicate-layer",
+              "Duplicate slot child identity: " + path,
+            );
+          for (const child of children) layer(child, path);
         }
       }
       if (!choices.length)
@@ -514,6 +560,14 @@ export function bundleProblems(bundle: Bundle): MigrationProblem[] {
             );
       }
     }
+    if (node.slotContents && node.kind !== "componentInstance")
+      problem(
+        "instance-slot",
+        "Slot contents require a linked component instance: " +
+          context +
+          "/" +
+          node.id,
+      );
     if (node.iconId && !icons.has(node.iconId))
       problem(
         "missing-icon",
@@ -572,37 +626,10 @@ export function bundleProblems(bundle: Bundle): MigrationProblem[] {
   }
   for (const example of bundle.examples ?? [])
     layer(example.root, "example:" + example.id);
-  const dependencyEdges = new Map<string, Set<string>>();
-  for (const recipe of bundle.recipes) {
-    const edges = new Set<string>();
-    const inspect = (node: Layer) => {
-      if (node.kind === "componentInstance") {
-        const candidate = bundle.recipes.find((r) =>
-          node.recipeId
-            ? r.id === node.recipeId
-            : r.name.split("/")[0] === node.componentName,
-        );
-        if (candidate) edges.add(candidate.id);
-      }
-      for (const child of node.children ?? []) inspect(child);
-    };
-    recipe.variants.forEach((v) => inspect(v.root));
-    dependencyEdges.set(recipe.id, edges);
+  try {
+    orderRecipes(bundle.recipes);
+  } catch (error) {
+    problem("component-cycle", String(error));
   }
-  const completed = new Set<string>();
-  const visitRecipe = (id: string, ancestors: string[]) => {
-    if (ancestors.includes(id)) {
-      problem(
-        "component-cycle",
-        `Cyclic native component dependency: ${[...ancestors, id].join(" -> ")}`,
-      );
-      return;
-    }
-    if (completed.has(id)) return;
-    for (const child of dependencyEdges.get(id) ?? [])
-      visitRecipe(child, [...ancestors, id]);
-    completed.add(id);
-  };
-  for (const recipe of bundle.recipes) visitRecipe(recipe.id, []);
   return errors;
 }

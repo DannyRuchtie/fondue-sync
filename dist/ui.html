@@ -149,6 +149,31 @@
       .steps button {
         text-align: left;
       }
+      .workflow {
+        margin: 10px 0 0;
+        padding: 0 0 0 16px;
+        list-style: none;
+        border-left: 1px solid var(--figma-color-border, #ddd);
+      }
+      .workflow li {
+        position: relative;
+      }
+      .workflow li + li {
+        margin-top: 10px;
+      }
+      .workflow li::before {
+        content: "";
+        position: absolute;
+        top: 7px;
+        left: -20px;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--figma-color-text-secondary, #666);
+      }
+      .workflow span {
+        display: block;
+      }
       .more {
         margin: 16px 0;
       }
@@ -292,8 +317,8 @@
       <div class="card step" id="first-run" hidden>
         <h2>Start here</h2>
         <p class="muted">
-          This file has no Fondue library yet. Import creates the variables,
-          styles, icons and components.
+          Import builds the library and Storybook pages from the packaged
+          release.
         </p>
         <button class="primary" data-action="import">Import Fondue</button>
       </div>
@@ -310,7 +335,8 @@
           <li>
             <button data-action="update">2 · Apply update</button>
             <span class="muted"
-              >Applies the changes. A recovery version is saved first.</span
+              >Saves a recovery version, then updates foundations, core
+              components and stories in order.</span
             >
           </li>
           <li>
@@ -321,19 +347,46 @@
           </li>
         </ol>
         <p class="muted small">
-          Then publish the library through Figma. Designers accept the update in
-          their own files.
+          Review preview links and editable slots in the test file before
+          publishing through Figma.
         </p>
       </div>
 
+      <section class="card" aria-labelledby="workflow-heading">
+        <h2 id="workflow-heading">How the plugin builds the library</h2>
+        <ol class="workflow" role="list">
+          <li><strong>Packaged Fondue release</strong></li>
+          <li>
+            <strong>Foundations</strong>
+            <span class="muted"
+              >Imports tokens as variables, shared styles and icons.</span
+            >
+          </li>
+          <li>
+            <strong>Core Figma components</strong>
+            <span class="muted">
+              Builds masters with variants and editable slots on Source
+              components pages. Library / Components shows core previews.
+            </span>
+          </li>
+          <li>
+            <strong>Storybook stories</strong>
+            <span class="muted">
+              Builds reusable stories with linked core instances where mapped
+              and adds linked previews to Library / Storybook.
+            </span>
+          </li>
+        </ol>
+      </section>
+
       <div class="card step">
-        <h2>Add Storybook stories</h2>
+        <h2>Sync Storybook stories</h2>
         <p class="muted">
-          Adds the available Card pilot stories to the source components as
-          reusable Figma components. The plugin saves a recovery version first.
+          Updates stories and previews using the installed core components. The
+          plugin saves a recovery version first.
         </p>
         <button class="primary" data-action="install-stories">
-          Add stories
+          Sync stories
         </button>
         <p id="story-result" class="muted"></p>
       </div>
@@ -793,9 +846,9 @@
           el("result-counts").appendChild(dd);
         }
         el("result-next").textContent = r.complete
-          ? "Next: publish the library through Figma."
+          ? "Review the previews and editable slots in the test file before publishing."
           : problems
-            ? "Tip: “Update, keep my local edits” under More tools skips edited items. To add only the stories, use “Add stories”."
+            ? "Tip: “Update, keep my local edits” under More tools skips edited items. To add only the stories, use “Sync stories”."
             : "Next: apply the update, then verify it.";
       }
       function buttons(disabled) {
@@ -926,19 +979,24 @@
           el("progress").textContent = "Composition updated";
         }
         if (m.type === "story-install-report") {
-          el("story-result").textContent = m.report.complete
-            ? "Stories installed: " +
-              m.report.createdRecipeIds.length +
-              " added, " +
-              m.report.resumedRecipeIds.length +
-              " resumed. Review them in Library masters - Components."
-            : m.report.errors.join("\n");
-          el("progress").textContent =
-            "Story installation: " +
-            m.report.createdRecipeIds.length +
-            " created, " +
-            m.report.resumedRecipeIds.length +
-            " resumed.";
+          const r = m.report;
+          const coverage =
+            r.indexedStories === null
+              ? ""
+              : `Bundle coverage ${r.indexedStories - r.missingStories}/${r.indexedStories} stories. `;
+          const linked =
+            r.viewsWithCoreInstances === null
+              ? ""
+              : `${r.viewsWithCoreInstances}/${r.indexedStoryViews} bundled views contain core component instances. `;
+          el("story-result").textContent = [
+            coverage +
+              linked +
+              `${r.createdRecipeIds.length} components added, ${r.updatedRecipeIds.length} updated, ${r.resumedRecipeIds.length} resumed. ${r.previewsAdded} overview previews added.`,
+            ...r.errors,
+          ].join("\n");
+          el("progress").textContent = r.complete
+            ? "Storybook sync complete"
+            : "Storybook sync needs review";
         }
         if (m.type === "composition-install-report") {
           el("composition-result").textContent = m.report.complete

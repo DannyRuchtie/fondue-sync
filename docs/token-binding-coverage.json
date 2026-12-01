@@ -45,14 +45,14 @@
     "constantOrigin": "Reviewed source-controlled native recipe definitions, not additional exported upstream CSS variables."
   },
   "counts": {
-    "layers": 27112,
-    "existingBindings": 3086,
-    "addedReleasedBindings": 12314,
-    "addedConstantBindings": 57491,
-    "framePaddingBindings": 45492,
-    "gapBindings": 11358,
-    "radiusBindings": 11471,
-    "borderWidthBindings": 1484,
+    "layers": 27002,
+    "existingBindings": 3065,
+    "addedReleasedBindings": 12234,
+    "addedConstantBindings": 57289,
+    "framePaddingBindings": 45304,
+    "gapBindings": 11311,
+    "radiusBindings": 11445,
+    "borderWidthBindings": 1463,
     "derivedVariables": 37,
     "exceptions": 0,
     "notApplicable": 519
@@ -229,7 +229,6 @@
           "packages/components/src/components/Box/Box.tsx",
           "packages/components/src/components/Box/styles/box.module.scss",
           "packages/components/src/components/Button/Button.tsx",
-          "packages/components/src/components/Card/Card.stories.tsx",
           "packages/components/src/components/Card/Card.ts",
           "packages/components/src/components/Card/CardBanner.tsx",
           "packages/components/src/components/Card/CardContent.tsx",
@@ -645,7 +644,7 @@
             "role": "radius"
           }
         ],
-        "occurrences": 10009
+        "occurrences": 9983
       }
     },
     {
@@ -1291,7 +1290,6 @@
           "packages/components/src/components/Button/Button.metadata.json",
           "packages/components/src/components/Button/Button.tsx",
           "packages/components/src/components/Button/styles/button.module.scss",
-          "packages/components/src/components/Card/Card.stories.tsx",
           "packages/components/src/components/Card/Card.ts",
           "packages/components/src/components/Card/CardAction.tsx",
           "packages/components/src/components/Card/CardBanner.tsx",
@@ -1725,7 +1723,7 @@
             "role": "spacing"
           }
         ],
-        "occurrences": 44331
+        "occurrences": 44155
       }
     },
     {

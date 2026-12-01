@@ -193,3 +193,122 @@ test("all released optical SVGs retain exact source geometry and hashes instead 
   assert.equal(recordedSvgInputs.length, sources.size);
   assert.ok(recordedSvgInputs.every((source) => sources.has(source)));
 });
+
+test("published Storybook index is fully represented by editable native recipes", async () => {
+  const { readFileSync } = await import("node:fs");
+  const pack = JSON.parse(
+    readFileSync(
+      new URL("../bundles/storybook-native.json", import.meta.url),
+      "utf8",
+    ),
+  );
+  const bundle = JSON.parse(
+    readFileSync(
+      new URL("../bundles/fondue-13.11.1.json", import.meta.url),
+      "utf8",
+    ),
+  );
+  const expected = pack.stories.map(({ id }: { id: string }) => id);
+  const recipes = bundle.recipes.filter(
+    (recipe: any) => recipe.story?.format === "native",
+  );
+  const storyRecipes = recipes.filter(
+    (recipe: any) => !recipe.story.supporting,
+  );
+  assert.equal(
+    new Set(recipes.map((recipe: any) => recipe.assetName)).size,
+    recipes.length,
+  );
+  assert.equal(bundle.storyCoverage.indexed, pack.count);
+  assert.deepEqual(bundle.storyCoverage.skipped, []);
+  assert.equal(expected.length, new Set(expected).size);
+  assert.deepEqual(
+    storyRecipes.map((recipe: any) => recipe.story.id),
+    expected,
+  );
+  assert.equal(bundle.provenance.storybook.indexSha256, pack.indexSha256);
+  const story = (id: string) =>
+    storyRecipes.find((recipe: any) => recipe.story.id === id);
+  const layers = (node: any): any[] => [
+    node,
+    ...(node.children ?? []).flatMap(layers),
+  ];
+  const editor = story("rich-text-editor-editor--default");
+  const editorPack = pack.recipes.find(
+    (recipe: any) => recipe.id === editor.id,
+  );
+  assert.ok(
+    layers(editorPack.variants[0].root).some((layer) => layer.name === "pre"),
+  );
+  assert.ok(
+    layers(editor.variants[0].root).every((layer) => layer.name !== "pre"),
+  );
+  const tag = story("components-tag--label-only");
+  assert.ok(
+    layers(tag.variants[0].root).some((layer) =>
+      layer.recipeId?.startsWith("components/Tag/"),
+    ),
+  );
+  const lazyScroll = story("components-scroll-area--lazy-loading");
+  const viewport = layers(lazyScroll.variants[0].root).find(
+    (layer) => layer.recipeId === "components/ScrollArea/auto.Editable",
+  );
+  const row = viewport.slotContents.content
+    .flatMap(layers)
+    .find((layer: any) => layer.name === "li");
+  assert.equal(row.layout, "HORIZONTAL");
+  assert.equal(row.bindings.paddingLeft, "spacing-small");
+  assert.equal(row.bindings.paddingTop, "spacing-x-small");
+  assert.equal(row.children[0].bindings.fills, "color-primary-default");
+  assert.equal(
+    row.children.find((layer: any) => layer.name === "Border").bindings.fills,
+    "color-line-subtle",
+  );
+  const card = story("components-card--banner-description-variants");
+  const hover = layers(
+    card.variants.find((v: any) => v.props.view === "Hover").root,
+  );
+  assert.equal(
+    hover.filter((layer) => layer.bindings?.fills === "color-surface-dim")
+      .length,
+    6,
+  );
+  assert.equal(hover.find((layer) => layer.maxLines)?.maxLines, 5);
+  const picker = story("components-colorpicker--default");
+  assert.deepEqual(
+    layers(picker.variants[0].root).flatMap((layer) => layer.recipeId ?? []),
+    ["components/ColorPicker.Values", "components/ColorPicker"],
+  );
+  const dialog = story("components-dialog--with-full-layout");
+  const opened = dialog.variants.find((v: any) => v.props.view === "Open");
+  assert.ok(opened.root.height > dialog.variants[0].root.height);
+  assert.equal(
+    layers(opened.root).filter((layer) => layer.id === "dialog-divider").length,
+    2,
+  );
+  function inspect(layer: any, inSlot = false) {
+    if (layer.kind === "text" && layer.fontFamily === "Diatype")
+      assert.notEqual(layer.fontWeight, 600, "ABC Diatype has no 600 face");
+    if (layer.contentSlot) {
+      assert.equal(
+        inSlot,
+        false,
+        "Native slot defaults cannot contain another slot",
+      );
+      assert.notEqual(layer.layout, "NONE");
+    }
+    for (const child of layer.children ?? [])
+      inspect(child, inSlot || !!layer.contentSlot);
+  }
+  for (const recipe of recipes) {
+    assert.ok(recipe.variants.length > 0);
+    for (const variant of recipe.variants) {
+      assert.ok(variant.root.children?.length, recipe.id);
+      inspect(variant.root);
+    }
+    if (!recipe.story.supporting) {
+      const url = new URL(recipe.story.link);
+      assert.equal(url.searchParams.get("path"), "/story/" + recipe.story.id);
+    }
+  }
+});

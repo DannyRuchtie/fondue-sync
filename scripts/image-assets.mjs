@@ -48,6 +48,23 @@ function info(bytes) {
     "Unsupported or malformed offline image; expected PNG, JPEG or GIF",
   );
 }
+export function offlineImage(id, bytes, source) {
+  const actual = info(bytes);
+  if (
+    actual.width < 1 ||
+    actual.height < 1 ||
+    actual.width > 4096 ||
+    actual.height > 4096
+  )
+    throw Error("Offline image exceeds native dimensions: " + id);
+  return {
+    id,
+    sha256: crypto.createHash("sha256").update(bytes).digest("hex"),
+    base64: bytes.toString("base64"),
+    ...actual,
+    ...(source ? { source } : {}),
+  };
+}
 /** Manifest paths resolve beneath its own directory; no remote retrieval at build/import. */
 export function loadImageAssets(manifestPath) {
   if (!fs.existsSync(manifestPath)) return [];

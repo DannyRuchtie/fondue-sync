@@ -240,3 +240,36 @@ test("registered Foundations documentation grows with its custom text and reflow
   assert.equal(f.stats().nodeCount, count);
   assert.equal(f.index.presentationNodes![key], panel.id);
 });
+
+test("presentation resolves a uniquely owned copied text style with a new native ID", async () => {
+  const f = presentationFixture();
+  const id = "text-body-medium-default";
+  const original = (await f.api.getStyleByIdAsync(
+    f.index.assets["style:" + id].id,
+  )) as TextStyle;
+  const copied = (nativeId: string, owner: string) => ({
+    ...original,
+    id: nativeId,
+    getSharedPluginData: (_namespace: string, key: string) =>
+      key === "mapping" ? JSON.stringify({ id: owner }) : "",
+  });
+  const exact = copied("copied-style", "style:" + id);
+  f.index.assets["style:" + id] = { id: "old-style", kind: "style" };
+  f.api.getLocalTextStylesAsync = async () => [
+    copied("unmanaged-style", ""),
+    exact,
+  ];
+  assert.equal(
+    (await new Presentation(f.api, f.index, f.save).style(id)).id,
+    exact.id,
+  );
+  assert.equal(f.index.assets["style:" + id].id, "old-style");
+  f.api.getLocalTextStylesAsync = async () => [
+    exact,
+    copied("second-copy", "style:" + id),
+  ];
+  await assert.rejects(
+    () => new Presentation(f.api, f.index, f.save).style(id),
+    /Multiple local copies/,
+  );
+});

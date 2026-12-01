@@ -1,4 +1,5 @@
 import type { Bundle, Recipe } from "./schema";
+import { storyOverviewPage, storySourcePage } from "./story-presentation";
 import {
   Presentation,
   managedPageKey,
@@ -30,11 +31,13 @@ export type GalleryPreview = {
   mainId: string;
   caption: string;
   icon?: boolean;
+  story?: { link: string; description?: string };
 };
 export type GalleryGroup = {
   key: string;
   family: string;
   category?: string;
+  story?: true;
   consumerPage: string;
   masterPage: string;
   sectionId: string | null;
@@ -59,6 +62,11 @@ export type GalleryPlan = {
   warnings: string[];
 };
 function route(recipe: Recipe) {
+  if (recipe.story)
+    return {
+      domain: "storybook",
+      page: storyOverviewPage,
+    };
   if (recipe.package.endsWith("/charts"))
     return { domain: "charts", page: "Charts" };
   if (recipe.package.endsWith("/rte"))
@@ -128,6 +136,8 @@ export async function reflowSourcePages(
  * for each otherwise unrepresented option. Keys use the stable variant ID,
  * never a size label or ordinal, so later releases never replace old previews. */
 export function overviewVariants(recipe: Recipe) {
+  if (recipe.story?.supporting) return [];
+  if (recipe.story) return recipe.variants;
   const first = recipe.variants[0];
   if (!first) return [];
   const selected = [first],
@@ -208,18 +218,24 @@ export async function planCuratedGalleries(
     warnings: string[] = [],
     conflicts: GalleryPlan["conflicts"] = [];
   for (const recipe of bundle.recipes) {
+    if (recipe.story?.supporting) continue;
     const target = route(recipe),
-      family = recipe.name.split("/")[0],
-      key = target.domain + "/" + family;
+      family =
+        recipe.story?.title.split("/").slice(1).join(" / ") ||
+        recipe.name.split("/")[0],
+      key = target.domain + "/" + (recipe.story?.title ?? family);
     if (wanted && !wanted.has(key)) continue;
     let group = groups.get(key);
     if (!group) {
       group = {
         key,
         family,
-        category: recipe.libraryCategory,
+        category: recipe.story ? "Storybook" : recipe.libraryCategory,
+        ...(recipe.story ? { story: true } : {}),
         consumerPage: target.page,
-        masterPage: "Library masters - " + target.page,
+        masterPage: recipe.story
+          ? storySourcePage(recipe)
+          : "Library masters - " + target.page,
         sectionId: index.sections?.[key] ?? null,
         previews: [],
         recipeIds: [],
@@ -269,9 +285,21 @@ export async function planCuratedGalleries(
         key: overviewKey(recipe, variant),
         sourceAssetId: master.id,
         mainId: main.id,
-        caption: first
-          ? profileCaption(recipe)
-          : variantCaption(recipe, variant),
+        caption: recipe.story
+          ? [recipe.story.name, first ? "" : variant.props.view]
+              .filter(Boolean)
+              .join(" · ")
+          : first
+            ? profileCaption(recipe)
+            : variantCaption(recipe, variant),
+        ...(recipe.story
+          ? {
+              story: {
+                link: recipe.story.link,
+                description: recipe.documentation?.purpose,
+              },
+            }
+          : {}),
       });
     }
     const guideRef = index.assets["guide:" + recipe.id];
@@ -451,6 +479,39 @@ export async function planCuratedGalleries(
   );
   return { groups: result, moves, warnings, conflicts };
 }
+async function previewCaption(
+  ctx: Presentation,
+  key: string,
+  tile: FrameNode,
+  preview: GalleryPreview,
+) {
+  const width = preview.icon ? 112 : preview.story ? 320 : 192;
+  const caption = await ctx.text(
+    key + "/caption",
+    tile,
+    preview.caption,
+    preview.icon ? "text-body-x-small-strong" : "text-body-medium-strong",
+    "color-primary-default",
+    width,
+  );
+  if (preview.story)
+    caption.hyperlink = { type: "URL", value: preview.story.link };
+  const description = preview.story
+    ? preview.story.description
+    : preview.icon
+      ? ""
+      : "Representative configuration";
+  if (description)
+    await ctx.text(
+      key + "/hint",
+      tile,
+      description,
+      "text-body-x-small-default",
+      "color-secondary-default",
+      width,
+    );
+}
+
 export type CuratedGalleryReport = {
   complete: boolean;
   plan: GalleryPlan;
@@ -478,6 +539,7 @@ export async function refreshGalleryPreviews(
   index: GalleryIndex,
   save: () => void,
   progress?: (message: string) => void,
+  reflowExisting = false,
 ) {
   const plan = await planCuratedGalleries(api, bundle, index);
   const warnings = [...plan.warnings];
@@ -490,7 +552,7 @@ export async function refreshGalleryPreviews(
     const pending = group.previews.filter(
       (preview) => !index.presentationInstances?.[preview.key],
     );
-    if (!pending.length) continue;
+    if (!pending.length && !reflowExisting) continue;
     const relatedConflict = plan.conflicts.some(
       (c) =>
         c.key === group.key ||
@@ -564,23 +626,7 @@ export async function refreshGalleryPreviews(
       const tile = await ctx.frame(key, grid, "", "card");
       ctx.auto(tile, "VERTICAL", "spacing-large", "spacing-medium");
       await ctx.instance(preview.key, tile, main);
-      await ctx.text(
-        key + "/caption",
-        tile,
-        preview.caption,
-        preview.icon ? "text-body-x-small-strong" : "text-body-medium-strong",
-        "color-primary-default",
-        preview.icon ? 112 : 192,
-      );
-      if (!preview.icon)
-        await ctx.text(
-          key + "/hint",
-          tile,
-          "Representative configuration",
-          "text-body-x-small-default",
-          "color-secondary-default",
-          192,
-        );
+      await previewCaption(ctx, key, tile, preview);
       added++;
     }
     // Keep the existing grid width and native wrapping, and only enlarge its section.
@@ -597,6 +643,8 @@ export async function refreshGalleryPreviews(
             n.type === "SECTION" &&
             n.id !== section.id &&
             owned.has(n.id) &&
+            (!group.story ||
+              read(n, "section-group").startsWith("storybook/")) &&
             n.y >= previousBottom &&
             n.x < section.x + section.width &&
             n.x + n.width > section.x,
@@ -765,19 +813,24 @@ export async function syncCuratedGalleries(
       group.recipeIds.includes(r.id),
     );
     const doc = recipes.length ? familyDocumentation(recipes) : null;
-    const guideCopy = doc
+    const guideCopy = group.story
       ? [
-          doc.purpose,
-          doc.usage,
-          doc.controls.join("\n"),
-          doc.notes.join("\n"),
-          "Select a preview to adjust native variant properties. This is a representative source configuration, not a claim that it is the default. Complete definitions and profile notes remain on the Source components page.",
+          "Storybook previews",
+          "Copy a linked preview into a design, or insert its component from Assets. Open the story title for controls and live interactions.",
         ]
-      : [
-          "Use native icon instances rather than detached vectors.",
-          "Each preview uses the exact 24px optical source. Other optical sizes remain available on the Source components page.",
-          "Select an instance to change supported properties.",
-        ];
+      : doc
+        ? [
+            doc.purpose,
+            doc.usage,
+            doc.controls.join("\n"),
+            doc.notes.join("\n"),
+            "Select a preview to adjust native variant properties. This is a representative source configuration, not a claim that it is the default. Complete definitions and profile notes remain on the Source components page.",
+          ]
+        : [
+            "Use native icon instances rather than detached vectors.",
+            "Each preview uses the exact 24px optical source. Other optical sizes remain available on the Source components page.",
+            "Select an instance to change supported properties.",
+          ];
     for (let i = 0; i < guideCopy.length; i++) {
       if (!guideCopy[i]) continue;
       await ctx.text(
@@ -810,23 +863,7 @@ export async function syncCuratedGalleries(
         );
       previews.push(instance.id);
       known.add(instance.id);
-      await ctx.text(
-        key + "/caption",
-        tile,
-        preview.caption,
-        preview.icon ? "text-body-x-small-strong" : "text-body-medium-strong",
-        "color-primary-default",
-        preview.icon ? 112 : 192,
-      );
-      if (!preview.icon)
-        await ctx.text(
-          key + "/hint",
-          tile,
-          "Representative configuration",
-          "text-body-x-small-default",
-          "color-secondary-default",
-          192,
-        );
+      await previewCaption(ctx, key, tile, preview);
       // Never rescale an instance or its text. Natural source size determines the row.
       tiles.push(tile);
       known.add(tile.id);
